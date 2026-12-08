@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDEN — VISTA A SUA FÉ. | Christian Streetwear</title>
+  <meta name="description"
+    content="EDEN — Christian Streetwear. Camisetas com estampas cristãs. DROP 001 — THE BEGINNING. FÉ. PROPÓSITO. IDENTIDADE.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Inter+Tight:wght@400;500;700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --black: #111111;
+      --off: #F1F0EC;
+      --red: #E52B24;
+      --gray: #777777;
+      --white: #FFFFFF;
+      --line: #111111;
+      --line-l: #d8d5cd
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--off);
+      color: var(--black);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: inherit
+    }
+
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+      display: block
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 2px
+    }
+
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: var(--black);
+      color: #fff;
+      padding: 10px 14px;
+      z-index: 200
+    }
+
+    .skip:focus {
+      left: 8px;
+      top: 8px
+    }
+
+    .mono {
+      font-family: "IBM Plex Mono", ui-monospace, monospace
+    }
+
+    .grotesk {
+      font-family: "Space Grotesk", system-ui, sans-serif
+    }
+
+    /* ---------- Header: transparent, ABSOLUTE (not fixed), scrolls away ---------- */
+    .site-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 18px 28px;
+      color: var(--off);
+      background: transparent;
+      transition: color .3s
+    }
+
+    .site-header.on-light {
+      color: var(--black)
+    }
+
+    .site-header .h-left,
+    .site-header .h-right {
+      display: flex;
+      gap: 26px;
+      align-items: center
+    }
+
+    .site-header .h-right {
+      justify-content: flex-end
+    }
+
+    .h-link {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      padding: 6px 2px;
+      border-bottom: 1px solid transparent
+    }
+
+    .h-link:hover {
+      border-bottom-color: currentColor
+    }
+
+    .logo {
+      text-align: center;
+      line-height: .85;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 30px;
+      letter-spacing: .04em
+    }
+
+    .logo small {
+      display: block;
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 400;
+      font-size: 9px;
+      letter-spacing: .55em;
+      margin-top: 4px
+    }
+
+    .bag-count {
+      display: inline-block;
+      min-width: 20px;
+      text-align: center;
+      background: var(--red);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 11px;
+      padding: 1px 5px;
+      margin-left: 4px
+    }
+
+    .menu-btn {
+      display: none;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      background: var(--black);
+      color: var(--off);
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 120px 28px 0;
+      overflow: hidden
+    }
+
+    .hero-word {
+      font-family: "Archivo Black", sans-serif;
+      font-size: clamp(72px, 17vw, 280px);
+      line-height: .78;
+      letter-spacing: -.02em;
+      white-space: nowrap
+    }
+
+    .hero-word .r {
+      color: var(--red)
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 24px;
+      align-items: end;
+      padding: 34px 0 44px;
+      border-top: 1px solid #333
+    }
+
+    .hero h1 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 700;
+      font-size: clamp(40px, 6vw, 84px);
+      line-height: .92;
+      text-transform: uppercase;
+      letter-spacing: -.01em
+    }
+
+    .hero p.sub {
+      margin-top: 12px;
+      font-size: 15px;
+      letter-spacing: .06em;
+      color: #cfcdc6;
+      max-width: 44ch
+    }
+
+    .hero-meta {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #a9a69e;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+      text-align: right
+    }
+
+    .cta {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      padding: 14px 22px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-top: 20px
+    }
+
+    .cta:hover {
+      background: #c81f19
+    }
+
+    .cta.ghost {
+      background: transparent;
+      border: 1px solid currentColor;
+      color: inherit
+    }
+
+    .hero-art {
+      position: absolute;
+      right: 4%;
+      top: 16%;
+      width: min(300px, 32vw);
+      opacity: .95;
+      pointer-events: none
+    }
+
+    @media(max-width:900px) {
+      .hero-grid {
+        grid-template-columns: 1fr
+      }
+
+      .hero-meta {
+        align-items: flex-start;
+        text-align: left
+      }
+
+      .hero-art {
+        display: none
+      }
+    }
+
+    /* ---------- Marquee ---------- */
+    .marquee {
+      background: var(--red);
+      color: #fff;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 12px 0;
+      border-top: 1px solid var(--black);
+      border-bottom: 1px solid var(--black)
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: scroll 22s linear infinite;
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding-left: 0
+    }
+
+    @keyframes scroll {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .marquee-track {
+        animation: none
+      }
+
+      html {
+        scroll-behavior: auto
+      }
+
+      * {
+        transition: none !important
+      }
+    }
+
+    /* ---------- Sections ---------- */
+    .wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 28px
+    }
+
+    section.block {
+      padding: 64px 0
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      border-bottom: 1px solid var(--black);
+      padding-bottom: 14px;
+      flex-wrap: wrap
+    }
+
+    .sec-head h2 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 700;
+      font-size: clamp(30px, 4.5vw, 52px);
+      line-height: 1;
+      text-transform: uppercase
+    }
+
+    .sec-head .num {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .18em;
+      color: var(--gray)
+    }
+
+    .kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gray)
+    }
+
+    /* ---------- Catalog (minimalist) ---------- */
+    .filters {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 18px 0;
+      font-size: 13px
+    }
+
+    .filters .grp {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .filters .lbl {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gray)
+    }
+
+    .fbtn {
+      padding: 4px 2px;
+      border-bottom: 1px solid transparent;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 13px
+    }
+
+    .fbtn[aria-pressed="true"] {
+      border-bottom-color: var(--red);
+      font-weight: 700
+    }
+
+    .fbtn:hover {
+      border-bottom-color: var(--black)
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid var(--gray);
+      display: inline-block;
+      vertical-align: middle
+    }
+
+    .dot.preto {
+      background: #111
+    }
+
+    .dot.off-white {
+      background: #F1F0EC
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px 28px;
+      margin-top: 8px
+    }
+
+    @media(max-width:1000px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:560px) {
+      .grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .prod .tee {
+      aspect-ratio: 4/5;
+      background: #e7e4dd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative
+    }
+
+    .prod .tee svg {
+      width: 82%;
+      height: auto;
+      transition: transform .35s
+    }
+
+    .prod:hover .tee svg {
+      transform: scale(1.03)
+    }
+
+    .prod .tee .zoomed svg {
+      transform: scale(1.6)
+    }
+
+    .prod-name {
+      font-weight: 700;
+      font-size: 17px;
+      margin-top: 12px;
+      letter-spacing: .01em
+    }
+
+    .prod-price {
+      font-size: 14px;
+      color: #444;
+      margin-top: 2px
+    }
+
+    .prod-meta {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      letter-spacing: .14em;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-top: 6px
+    }
+
+    .prod-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px
+    }
+
+    .fav {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      border-bottom: 1px solid transparent;
+      white-space: nowrap;
+      padding: 4px 0
+    }
+
+    .fav[aria-pressed="true"] {
+      color: var(--red);
+      border-bottom-color: var(--red)
+    }
+
+    .sizes {
+      display: flex;
+      gap: 14px;
+      margin-top: 10px;
+      flex-wrap: wrap
+    }
+
+    .size-btn {
+      font-size: 13px;
+      letter-spacing: .08em;
+      padding: 4px 1px;
+      border-bottom: 1px solid transparent
+    }
+
+    .size-btn:hover {
+      border-bottom-color: var(--black)
+    }
+
+    .size-btn:disabled {
+      color: #b7b4ac;
+      text-decoration: line-through;
+      cursor: not-allowed
+    }
+
+    .colors {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      align-items: center
+    }
+
+    .color-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 4px 2px;
+      border-bottom: 1px solid transparent
+    }
+
+    .color-btn[aria-pressed="true"] {
+      border-bottom-color: var(--black);
+      font-weight: 700
+    }
+
+    .prod-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--black)
+    }
+
+    .empty {
+      padding: 40px 0;
+      color: var(--gray)
+    }
+
+    /* ---------- Campaign / Manifesto ---------- */
+    .campaign {
+      background: var(--black);
+      color: var(--off)
+    }
+
+    .campaign h2 {
+      font-family: "Archivo Black", sans-serif;
+      font-size: clamp(48px, 9vw, 140px);
+      line-height: .85;
+      text-transform: uppercase
+    }
+
+    .campaign h2 .r {
+      color: var(--red)
+    }
+
+    .campaign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center
+    }
+
+    @media(max-width:800px) {
+      .campaign-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .manifesto {
+      background: var(--red);
+      color: #fff
+    }
+
+    .manifesto h2 {
+      font-family: "Archivo Black", sans-serif;
+      font-size: clamp(48px, 9vw, 140px);
+      line-height: .85;
+      text-transform: uppercase
+    }
+
+    .manifesto p {
+      max-width: 62ch;
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.6;
+      margin-top: 24px
+    }
+
+    .manifesto .ref {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      margin-top: 24px
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--black);
+      color: var(--off);
+      padding: 64px 0 24px
+    }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      padding-bottom: 48px
+    }
+
+    @media(max-width:800px) {
+      .foot-grid {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    .foot-grid h3 {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #a9a69e;
+      margin-bottom: 12px
+    }
+
+    .foot-grid a,
+    .foot-grid button {
+      display: block;
+      padding: 4px 0;
+      font-size: 14px;
+      text-align: left
+    }
+
+    .foot-grid a:hover,
+    .foot-grid button:hover {
+      color: #fff;
+      text-decoration: underline
+    }
+
+    .giant {
+      font-family: "Archivo Black", sans-serif;
+      font-size: clamp(72px, 18vw, 300px);
+      line-height: .8;
+      text-align: center;
+      letter-spacing: -.01em;
+      border-top: 1px solid #333;
+      padding-top: 28px;
+      overflow: hidden
+    }
+
+    .foot-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #a9a69e;
+      margin-top: 24px
+    }
+
+    .news {
+      display: flex;
+      gap: 0;
+      max-width: 420px;
+      margin-top: 10px
+    }
+
+    .news input {
+      flex: 1;
+      background: transparent;
+      border: 1px solid #555;
+      color: #fff;
+      padding: 12px
+    }
+
+    .news button {
+      background: var(--red);
+      color: #fff;
+      padding: 12px 16px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase
+    }
+
+    /* ---------- Views / panels ---------- */
+    .view {
+      display: none
+    }
+
+    .view.active {
+      display: block
+    }
+
+    .panel {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none
+    }
+
+    .panel.open {
+      display: block
+    }
+
+    .scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, .55)
+    }
+
+    .drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(460px, 100%);
+      background: var(--off);
+      overflow: auto;
+      padding: 24px;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, .25)
+    }
+
+    .drawer h2 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 34px;
+      text-transform: uppercase
+    }
+
+    .close-x {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase
+    }
+
+    .bag-item {
+      display: grid;
+      grid-template-columns: 76px 1fr auto;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line-l)
+    }
+
+    .bag-item .thumb {
+      background: #e7e4dd;
+      aspect-ratio: 4/5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden
+    }
+
+    .qty {
+      display: inline-flex;
+      gap: 0;
+      border: 1px solid var(--black)
+    }
+
+    .qty button {
+      width: 34px;
+      height: 34px;
+      font-size: 16px
+    }
+
+    .qty span {
+      width: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .totals {
+      margin-top: 20px;
+      font-size: 14px
+    }
+
+    .totals .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--line-l)
+    }
+
+    .totals .row.big {
+      font-weight: 800;
+      font-size: 18px;
+      border-bottom: none
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--black);
+      color: #fff;
+      padding: 14px 22px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      text-align: center;
+      width: 100%
+    }
+
+    .btn.red {
+      background: var(--red)
+    }
+
+    .btn.line {
+      background: transparent;
+      color: var(--black);
+      border: 1px solid var(--black)
+    }
+
+    .btn:disabled {
+      opacity: .45;
+      cursor: not-allowed
+    }
+
+    .field {
+      margin-bottom: 14px
+    }
+
+    .field label {
+      display: block;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 6px
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--black);
+      background: #fff
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 16px
+    }
+
+    @media(max-width:640px) {
+      .form-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .test-banner {
+      background: #fff3cd;
+      border: 1px solid #d9a400;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 18px
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 40px
+    }
+
+    @media(max-width:900px) {
+      .detail-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .gallery {
+      background: #e7e4dd;
+      aspect-ratio: 4/5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden
+    }
+
+    .gallery.zoomed svg {
+      transform: scale(1.7)
+    }
+
+    .gallery svg {
+      width: 80%;
+      transition: transform .3s
+    }
+
+    .thumbs {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px
+    }
+
+    .thumbs button {
+      border: 1px solid var(--black);
+      padding: 8px 14px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase
+    }
+
+    .thumbs button[aria-pressed="true"] {
+      background: var(--black);
+      color: #fff
+    }
+
+    .sel-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 8px 0 4px
+    }
+
+    .sel {
+      border: 1px solid var(--black);
+      padding: 10px 14px;
+      min-width: 44px;
+      min-height: 44px
+    }
+
+    .sel[aria-pressed="true"] {
+      background: var(--black);
+      color: #fff
+    }
+
+    .sel:disabled {
+      opacity: .4;
+      text-decoration: line-through;
+      cursor: not-allowed
+    }
+
+    table.guide {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px
+    }
+
+    table.guide th,
+    table.guide td {
+      border: 1px solid var(--black);
+      padding: 8px;
+      text-align: center
+    }
+
+    .related {
+      margin-top: 48px
+    }
+
+    .overlay-full {
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      color: var(--off);
+      z-index: 80;
+      overflow: auto;
+      display: none;
+      padding: 90px 28px 40px
+    }
+
+    .overlay-full.open {
+      display: block
+    }
+
+    .overlay-full a.big {
+      display: block;
+      font-family: "Archivo Black", sans-serif;
+      font-size: clamp(36px, 7vw, 72px);
+      text-transform: uppercase;
+      line-height: 1.05;
+      padding: 10px 0;
+      border-bottom: 1px solid #333
+    }
+
+    .search-box {
+      display: flex;
+      gap: 10px;
+      max-width: 720px;
+      margin: 0 auto
+    }
+
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: 1px solid #555;
+      color: #fff;
+      padding: 14px;
+      font-size: 18px
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--black);
+      padding-bottom: 10px;
+      margin-bottom: 20px
+    }
+
+    .admin-tabs button {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent
+    }
+
+    .admin-tabs button[aria-pressed="true"] {
+      border-bottom-color: var(--red)
+    }
+
+    table.admin {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px
+    }
+
+    table.admin th,
+    table.admin td {
+      border-bottom: 1px solid var(--line-l);
+      padding: 8px;
+      text-align: left;
+      vertical-align: top
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: var(--black);
+      color: #fff;
+      padding: 12px 18px;
+      z-index: 120;
+      display: none;
+      font-size: 14px;
+      max-width: 92vw;
+      text-align: center
+    }
+
+    .toast.show {
+      display: block
+    }
+
+    .pix-code {
+      word-break: break-all;
+      background: #fff;
+      border: 1px dashed var(--black);
+      padding: 12px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px
+    }
+
+    .note {
+      font-size: 13px;
+      color: #555
+    }
+
+    .stock-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px
+    }
+
+    /* Vitrine editorial */
+    .hero {
+      height: 100svh;
+      min-height: 650px;
+      max-height: 1100px;
+      padding: 120px 2% 0;
+      justify-content: space-between
+    }
+
+    .hero-art {
+      display: block;
+      inset: 0;
+      width: auto;
+      opacity: 1;
+      background: linear-gradient(90deg, #111 0%, #111 37%, transparent 65%), url('imagens/secoes/hero.jpg') right 25%/auto 130% no-repeat
+    }
+
+    .hero> :not(.hero-art) {
+      position: relative
+    }
+
+    .hero-intro {
+      margin-top: auto
+    }
+
+    .hero-intro .kicker {
+      color: var(--red);
+      margin-bottom: 20px
+    }
+
+    .hero h1 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(62px, 8.5vw, 150px);
+      line-height: 1;
+      max-width: 7ch
+    }
+
+    .hero p.sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--off)
+    }
+
+    .hero-word {
+      font-size: clamp(100px, 25vw, 450px);
+      line-height: .78;
+      letter-spacing: -.065em;
+      margin: 45px 0 22px
+    }
+
+    .hero-word .r {
+      color: inherit
+    }
+
+    .hero-word:after,
+    .giant:after {
+      content: '';
+      display: inline-block;
+      background: var(--red);
+      width: .16em;
+      height: .16em;
+      margin-left: .06em
+    }
+
+    .hero-meta {
+      flex-direction: row;
+      justify-content: space-between;
+      border-top: 1px solid #333;
+      padding: 12px 0;
+      font-size: 9px
+    }
+
+    .marquee {
+      padding: 3px 0
+    }
+
+    .marquee-track {
+      font-size: 16px;
+      letter-spacing: .02em
+    }
+
+    .wrap {
+      max-width: none;
+      padding-left: 2%;
+      padding-right: 2%
+    }
+
+    #catalogo {
+      padding-top: 90px;
+      padding-bottom: 90px
+    }
+
+    #catalogo h2 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(30px, 4vw, 60px);
+      text-transform: none
+    }
+
+    #catalogo h2 span {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 400;
+      color: #777
+    }
+
+    .grid {
+      gap: 45px 24px
+    }
+
+    .prod-name {
+      text-transform: uppercase;
+      font-size: 13px
+    }
+
+    .prod-price {
+      font-size: 12px
+    }
+
+    .campaign {
+      background: var(--off);
+      color: var(--black)
+    }
+
+    section.campaign {
+      padding: 100px 0
+    }
+
+    .campaign-grid {
+      grid-template-columns: 1fr .8fr;
+      gap: 8%
+    }
+
+    .campaign h2 {
+      font-size: clamp(58px, 8vw, 140px)
+    }
+
+    .campaign h2 .r {
+      color: transparent;
+      -webkit-text-stroke: 1px #111
+    }
+
+    .campaign .kicker {
+      color: var(--red);
+      margin-bottom: 18px
+    }
+
+    .campaign .cta.ghost {
+      border-color: #111 !important
+    }
+
+    .campaign-image {
+      width: 100%
+    }
+
+    .campaign-photos {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      align-items: center
+    }
+
+    .campaign-photos figure {
+      min-width: 0
+    }
+
+    .campaign-photos img {
+      width: 100%;
+      height: auto
+    }
+
+    .campaign-photos figcaption {
+      font: 10px 'IBM Plex Mono', monospace;
+      letter-spacing: .12em;
+      color: #777;
+      margin-top: 8px;
+      text-transform: uppercase
+    }
+
+    .collection-story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #111;
+      color: var(--off)
+    }
+
+    .collection-story img {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      object-fit: cover
+    }
+
+    .collection-copy {
+      padding: 60px 6%;
+      align-self: center
+    }
+
+    .collection-copy h2 {
+      font: clamp(45px, 6vw, 92px)/.88 'Archivo Black', sans-serif;
+      margin: 18px 0
+    }
+
+    .collection-copy p {
+      max-width: 45ch
+    }
+
+    .collection-copy .cta {
+      background: var(--off);
+      color: #111
+    }
+
+    section.manifesto {
+      padding: 0
+    }
+
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr
+    }
+
+    .manifesto-copy {
+      padding: 70px 4%
+    }
+
+    .manifesto p {
+      font-size: 16px;
+      max-width: 55ch
+    }
+
+    .manifesto-image {
+      width: 100%;
+      height: 100%;
+      min-height: 450px;
+      object-fit: cover
+    }
+
+    .giant {
+      font-size: clamp(90px, 21vw, 350px);
+      letter-spacing: -.06em;
+      white-space: nowrap;
+      text-align: left
+    }
+
+    @media(max-width:800px) {
+      .hero {
+        height: 90svh;
+        min-height: 650px;
+        padding: 100px 5% 0
+      }
+
+      .hero-art {
+        background: linear-gradient(90deg, rgba(0, 0, 0, .85), rgba(0, 0, 0, .15)), url('imagens/secoes/hero.jpg') 62% center/cover
+      }
+
+      .hero h1 {
+        font-size: clamp(55px, 11vw, 90px)
+      }
+
+      .hero-word {
+        font-size: 25vw
+      }
+
+      .hero-meta span:last-child {
+        display: none
+      }
+
+      .campaign-grid,
+      .collection-story,
+      .manifesto-grid {
+        grid-template-columns: 1fr
+      }
+
+      .collection-story img {
+        min-height: 260px;
+        max-height: 480px
+      }
+
+      .manifesto-image {
+        min-height: 260px;
+        max-height: 420px
+      }
+
+      .giant {
+        font-size: 22vw
+      }
+    }
+
+    @media(max-width:640px) {
+      .site-header {
+        padding: 14px 16px
+      }
+
+      .h-left .h-link,
+      .h-right .h-link {
+        display: none
+      }
+
+      .menu-btn {
+        display: block
+      }
+
+      .logo {
+        font-size: 22px
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0
+    }
+
+    .prod .tee {
+      width: 100%
+    }
+
+    .overlay-full button.big {
+      display: block;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(36px, 7vw, 72px);
+      text-transform: uppercase;
+      line-height: 1.05;
+      padding: 10px 0;
+      border-bottom: 1px solid #333;
+      text-align: left;
+      width: 100%
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid #e52b24;
+      outline-offset: 3px
+    }
+
+    .hero :focus-visible,
+    footer :focus-visible,
+    .overlay-full :focus-visible {
+      outline-color: #fff
+    }
+
+    .kicker {
+      color: #666
+    }
+
+    .campaign .kicker {
+      color: #a91c17
+    }
+
+    .foot-grid h3 {
+      color: #bdbbb5
+    }
+
+    @media(max-width:640px) {
+      .h-right #bagOpen {
+        display: inline-block;
+        font-size: 0
+      }
+
+      .h-right #bagOpen:before {
+        content: 'Sacola';
+        font-size: 11px
+      }
+
+      .h-right #bagOpen .bag-count {
+        font-size: 11px
+      }
+
+      .site-header .h-right {
+        gap: 8px
+      }
+
+      .news input {
+        min-width: 0
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#catalogo">Pular para o catálogo</a>
+
+  <!-- Header: transparent, absolute, scrolls away with the page -->
+  <header class="site-header" id="siteHeader">
+    <nav class="h-left" aria-label="Navegação principal">
+      <button class="menu-btn" id="menuOpen" aria-haspopup="true">Menu</button>
+      <a class="h-link" href="#colecoes" data-nav="home">Coleções</a>
+      <a class="h-link" href="#catalogo" data-nav="home">Shop</a>
+      <a class="h-link" href="#manifesto" data-nav="home">Manifesto</a>
+    </nav>
+    <a class="logo" href="#" data-nav="home" aria-label="EDEN — início">EDEN<small>STREETWEAR</small></a>
+    <nav class="h-right" aria-label="Conta e sacola">
+      <button class="h-link" id="searchOpen">Pesquisa</button>
+      <button class="h-link" id="accountOpen">Conta</button>
+      <button class="h-link" id="bagOpen" aria-label="Abrir sacola">Sacola<span class="bag-count"
+          id="bagCount">0</span></button>
+    </nav>
+  </header>
+
+  <!-- Full-screen mobile menu -->
+  <div class="overlay-full" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="close-x" id="menuClose" style="position:absolute;top:20px;right:28px">Fechar ×</button>
+    <p class="kicker">EDEN — Menu</p>
+    <a class="big" href="#catalogo" data-nav="home">Shop ↗</a>
+    <a class="big" href="#colecoes" data-nav="home">Coleções ↗</a>
+    <a class="big" href="#manifesto" data-nav="home">Manifesto ↗</a>
+    <button class="big" id="menuSearch" type="button">Pesquisa ↗</button>
+    <button class="big" id="menuAccount" type="button">Conta ↗</button>
+    <a class="big" href="#" id="menuTracking">Rastrear pedido ↗</a>
+    <a class="big" href="#" id="menuAdmin">Área da loja ↗</a>
+    <p class="mono" style="margin-top:28px;font-size:11px;letter-spacing:.18em;color:#a9a69e">FÉ. PROPÓSITO. IDENTIDADE.
+    </p>
+  </div>
+
+  <!-- Search -->
+  <div class="overlay-full" id="searchPanel" role="dialog" aria-modal="true" aria-label="Pesquisa">
+    <button class="close-x" id="searchClose" style="position:absolute;top:20px;right:28px">Fechar ×</button>
+    <p class="kicker">Pesquisa</p>
+    <div class="search-box" style="margin-top:20px">
+      <input id="searchInput" type="search" placeholder="Buscar camiseta, referência, modelagem…"
+        aria-label="Buscar produtos">
+      <button class="btn red" id="searchGo" style="width:auto">Buscar</button>
+    </div>
+    <div id="searchResults" aria-live="polite" style="max-width:720px;margin:24px auto 0"></div>
+  </div>
+
+  <main>
+    <!-- ============ HOME VIEW ============ -->
+    <div class="view active" id="view-home">
+      <section class="hero" id="topo" aria-label="Apresentação">
+        <div class="hero-art" aria-hidden="true" id="heroArt"></div>
+        <div class="hero-intro">
+          <p class="kicker">Christian streetwear — 001</p>
+          <h1 id="heroTitle">VISTA A SUA FÉ.</h1>
+          <p class="sub" id="heroSub">MAIS QUE UMA ESTAMPA. UMA IDENTIDADE ETERNA.</p>
+          <a class="cta" href="#catalogo">Explorar coleção ↗</a>
+        </div>
+        <div class="hero-word" aria-hidden="true">ED<span class="r">E</span>N</div>
+        <div class="hero-meta">
+          <span>CREATED WITH PURPOSE.</span>
+          <span>FÉ. PROPÓSITO. IDENTIDADE.</span>
+          <span>NOT OF THIS WORLD.</span>
+        </div>
+      </section>
+
+      <div class="marquee" aria-label="Faixa EDEN"><span class="marquee-track" id="marqueeTrack"></span></div>
+
+      <section class="block wrap" id="catalogo" aria-label="Catálogo">
+        <div class="sec-head" id="colecoes">
+          <div>
+            <p class="kicker" id="dropLabel">DROP 001 / THE BEGINNING</p>
+            <h2>DROP 001 <span>— The Beginning</span></h2>
+          </div>
+          <span class="num">02 / CATÁLOGO — 06 PEÇAS</span>
+        </div>
+        <div class="filters" aria-label="Filtros do catálogo">
+          <div class="grp"><span class="lbl">Tamanho</span><span id="filterSizes"></span></div>
+          <div class="grp"><span class="lbl">Cor</span><span id="filterColors"></span></div>
+          <div class="grp"><span class="lbl">Modelagem</span><span id="filterFits"></span></div>
+          <button class="fbtn" id="filterClear">Limpar filtros</button>
+          <span class="note" id="filterCount" style="margin-left:auto"></span>
+        </div>
+        <div class="grid" id="catalogGrid"></div>
+        <p class="empty" id="catalogEmpty" hidden>Nenhuma peça encontrada com esses filtros. <button class="prod-link"
+            id="filterClear2">Limpar filtros</button></p>
+      </section>
+
+      <section class="block campaign" aria-label="Campanha editorial">
+        <div class="wrap campaign-grid">
+          <div>
+            <p class="kicker">Campanha — 001</p>
+            <h2>FAITH IS<br>NOT A<br><span class="r">TREND.</span></h2>
+            <p style="margin-top:20px;max-width:46ch">É sobre quem somos, aquilo em que acreditamos e o propósito que
+              carregamos.</p>
+            <a class="cta ghost" href="#catalogo">Conhecer a coleção ↗</a>
+          </div>
+          <div class="campaign-photos">
+            <figure><img src="imagens/secoes/referencias-enviadas/fig01-costas-separada.png"
+                alt="Dois modelos de costas usando camisetas em um terraço" loading="lazy">
+              <figcaption>Fig. 01 — Costas</figcaption>
+            </figure>
+            <figure><img src="imagens/secoes/referencias-enviadas/fig02-rua-separada.png"
+                alt="Modelo usando camiseta branca em uma rua" loading="lazy">
+              <figcaption>Fig. 02 — Rua</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="collection-story" aria-label="Coleção The Beginning">
+        <img src="imagens/secoes/referencias-enviadas/fig02-rua-separada.png"
+          alt="Modelo vestindo camiseta branca nas ruas da cidade" loading="lazy">
+        <div class="collection-copy">
+          <p class="kicker" style="color:var(--red)">Coleção — 001</p>
+          <h2>THE<br>BEGINNING</h2>
+          <p>Seis estampas. Um começo. De volta à essência: fé expressa em cada peça.</p><a class="cta"
+            href="#catalogo">Ver o drop ↗</a>
+        </div>
+      </section>
+
+      <section class="block manifesto" id="manifesto" aria-label="Manifesto">
+        <div class="manifesto-grid">
+          <div class="manifesto-copy">
+            <p class="kicker" style="color:#fff">04 / Manifesto</p>
+            <h2>NOT OF<br>THIS WORLD.</h2>
+            <p>Antes de qualquer tendência, existe um propósito. Vestimos o que cremos sem pedir licença ao mundo, sem
+              diluir a fé para caber em uma vitrine. Cada estampa é um lembrete: fomos feitos à imagem de Deus, criados
+              com propósito, chamados para viver de volta à essência — fé, propósito e identidade, todos os dias, em
+              cada lugar.</p>
+            <p class="ref">GÊNESIS 1:27 &nbsp;·&nbsp; CREATED WITH PURPOSE.</p>
+          </div><img class="manifesto-image" src="imagens/secoes/manifesto.jpg" alt="Modelos vestindo camisetas EDEN"
+            loading="lazy">
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ PRODUCT VIEW ============ -->
+    <div class="view" id="view-product">
+      <section class="block wrap" style="padding-top:110px">
+        <button class="prod-link" data-nav="home">← Voltar ao catálogo</button>
+        <div class="detail-grid" style="margin-top:24px" id="productDetail"></div>
+        <div class="related">
+          <div class="sec-head">
+            <h2>Relacionadas</h2><span class="num">DROP 001</span>
+          </div>
+          <div class="grid" id="relatedGrid" style="margin-top:24px"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ CHECKOUT VIEW ============ -->
+    <div class="view" id="view-checkout">
+      <section class="block wrap" style="padding-top:110px">
+        <div class="sec-head">
+          <h2>Checkout</h2><span class="num">Ambiente de testes</span>
+        </div>
+        <div class="test-banner"><strong>MODO DE TESTE.</strong> Nenhuma cobrança real é feita. Pix e cartão são
+          simulados neste arquivo. Não informe dados reais de cartão.</div>
+        <div class="detail-grid">
+          <form id="checkoutForm" novalidate>
+            <h3
+              style="font-family:'Barlow Condensed',sans-serif;font-size:24px;text-transform:uppercase;margin-bottom:14px">
+              01 — Identificação</h3>
+            <div class="form-grid">
+              <div class="field"><label for="coName">Nome completo *</label><input id="coName" required
+                  autocomplete="name"></div>
+              <div class="field"><label for="coEmail">E-mail *</label><input id="coEmail" type="email" required
+                  autocomplete="email"></div>
+              <div class="field"><label for="coPhone">Telefone</label><input id="coPhone" autocomplete="tel"></div>
+              <div class="field"><label for="coCpf">CPF</label><input id="coCpf" inputmode="numeric"
+                  placeholder="Somente números (teste)"></div>
+            </div>
+            <h3
+              style="font-family:'Barlow Condensed',sans-serif;font-size:24px;text-transform:uppercase;margin:18px 0 14px">
+              02 — Entrega</h3>
+            <div class="form-grid">
+              <div class="field"><label for="coCep">CEP *</label><input id="coCep" required inputmode="numeric"
+                  placeholder="00000-000"></div>
+              <div class="field"><label for="coAddress">Endereço *</label><input id="coAddress" required
+                  autocomplete="street-address"></div>
+              <div class="field"><label for="coNumber">Número *</label><input id="coNumber" required></div>
+              <div class="field"><label for="coCity">Cidade / UF *</label><input id="coCity" required></div>
+            </div>
+            <div class="field"><label for="coFreight">Frete (simulação — tabela fixa)</label>
+              <select id="coFreight">
+                <option value="pac">PAC — R$ 14,90 — 5 a 8 dias úteis</option>
+                <option value="sedex">SEDEX — R$ 24,90 — 2 a 3 dias úteis</option>
+                <option value="retirada">Retirada — R$ 0,00</option>
+              </select>
+              <p class="note" style="margin-top:6px">Frete grátis acima de <span id="freeAboveLabel">R$ 199,00</span> em
+                produtos (PAC/SEDEX), nesta simulação. Valores reais dependem de integração com transportadora.</p>
+            </div>
+            <h3
+              style="font-family:'Barlow Condensed',sans-serif;font-size:24px;text-transform:uppercase;margin:18px 0 14px">
+              03 — Pagamento (teste)</h3>
+            <div class="field"><label><input type="radio" name="pay" value="pix" checked> Pix (teste)</label><br>
+              <label><input type="radio" name="pay" value="card"> Cartão (teste)</label>
+            </div>
+            <div id="cardFields" hidden>
+              <div class="field"><label for="cardNum">Número do cartão (teste)</label><input id="cardNum"
+                  inputmode="numeric" placeholder="0000 0000 0000 0000"></div>
+              <div class="form-grid">
+                <div class="field"><label for="cardExp">Validade</label><input id="cardExp" placeholder="MM/AA"></div>
+                <div class="field"><label for="cardCvv">CVV</label><input id="cardCvv" inputmode="numeric"
+                    placeholder="000"></div>
+              </div>
+            </div>
+            <p id="checkoutError" role="alert" style="color:var(--red);font-size:14px;margin-bottom:10px"></p>
+            <button class="btn red" type="submit">Confirmar pedido (teste)</button>
+            <button class="btn line" type="button" data-nav="home" style="margin-top:10px">Continuar comprando</button>
+          </form>
+          <div>
+            <h3
+              style="font-family:'Barlow Condensed',sans-serif;font-size:24px;text-transform:uppercase;margin-bottom:14px">
+              Resumo do pedido</h3>
+            <div id="checkoutSummary"></div>
+            <div class="field" style="margin-top:16px"><label for="coCoupon">Cupom de desconto</label>
+              <div style="display:flex;gap:8px"><input id="coCoupon" placeholder="Ex.: EDEN10"
+                  style="flex:1;padding:12px;border:1px solid #111;background:#fff"><button class="btn" type="button"
+                  id="coCouponBtn" style="width:auto">Aplicar</button></div>
+              <p class="note" id="coCouponMsg"></p>
+            </div>
+          </div>
+        </div>
+        <div id="orderDone" hidden style="margin-top:32px;border:1px solid #111;padding:24px">
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:28px;text-transform:uppercase">Pedido
+            confirmado (teste)</h3>
+          <p id="orderDoneText" style="margin:10px 0"></p>
+          <p class="pix-code" id="pixCode" hidden></p>
+          <button class="btn" id="copyPix" hidden style="margin-top:10px;width:auto">Copiar código Pix (teste)</button>
+          <button class="btn line" data-nav="home" style="margin-top:14px">Voltar à loja</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ TRACKING VIEW ============ -->
+    <div class="view" id="view-tracking">
+      <section class="block wrap" style="padding-top:110px;max-width:760px">
+        <div class="sec-head">
+          <h2>Rastrear pedido</h2><span class="num">Pedidos deste navegador</span>
+        </div>
+        <p class="note" style="margin:16px 0">Consulta apenas os pedidos feitos neste navegador, salvos localmente.
+          Informe o código e o e-mail usados no pedido.</p>
+        <form id="trackForm">
+          <div class="field"><label for="trCode">Código do pedido</label><input id="trCode" required
+              placeholder="EDEN-XXXXXX"></div>
+          <div class="field"><label for="trEmail">E-mail</label><input id="trEmail" type="email" required></div>
+          <button class="btn" type="submit">Consultar</button>
+        </form>
+        <div id="trackResult" aria-live="polite" style="margin-top:20px"></div>
+      </section>
+    </div>
+
+    <!-- ============ ACCOUNT VIEW ============ -->
+    <div class="view" id="view-account">
+      <section class="block wrap" style="padding-top:110px;max-width:760px">
+        <div class="sec-head">
+          <h2>Conta</h2><span class="num">Somente neste navegador</span>
+        </div>
+        <p class="note" style="margin:16px 0">Seus dados ficam salvos apenas neste navegador (localStorage). Não há
+          conta compartilhada nesta versão estática.</p>
+        <form id="accountForm">
+          <div class="field"><label for="acName">Nome</label><input id="acName" autocomplete="name"></div>
+          <div class="field"><label for="acEmail">E-mail</label><input id="acEmail" type="email" autocomplete="email">
+          </div>
+          <div class="field"><label for="acPhone">Telefone</label><input id="acPhone" autocomplete="tel"></div>
+          <button class="btn" type="submit">Salvar</button>
+        </form>
+        <h3
+          style="font-family:'Barlow Condensed',sans-serif;font-size:24px;text-transform:uppercase;margin:28px 0 10px">
+          Meus pedidos</h3>
+        <div id="accountOrders"></div>
+        <h3
+          style="font-family:'Barlow Condensed',sans-serif;font-size:24px;text-transform:uppercase;margin:28px 0 10px">
+          Favoritos</h3>
+        <div id="accountFavs"></div>
+      </section>
+    </div>
+
+    <!-- ============ ADMIN VIEW ============ -->
+    <div class="view" id="view-admin">
+      <section class="block wrap" style="padding-top:110px">
+        <div class="sec-head">
+          <h2>Área da loja</h2><span class="num">Admin local — este navegador</span>
+        </div>
+        <div id="adminLoginBox" style="max-width:480px;margin-top:24px">
+          <p class="note">Primeiro uso: crie uma senha local (mínimo 6 caracteres). Ela fica salva apenas neste
+            navegador. Não é a senha de nenhum outro sistema.</p>
+          <form id="adminLoginForm" style="margin-top:14px">
+            <div class="field"><label for="adminPw">Senha do admin local</label><input id="adminPw" type="password"
+                required autocomplete="current-password"></div>
+            <button class="btn" type="submit" id="adminPwBtn">Entrar / criar senha</button>
+          </form>
+          <p id="adminPwMsg" role="alert" style="color:var(--red);font-size:14px;margin-top:8px"></p>
+        </div>
+        <div id="adminPanel" hidden style="margin-top:24px">
+          <div class="admin-tabs" role="group" aria-label="Seções da área da loja">
+            <button data-atab="products" aria-pressed="true">Produtos</button>
+            <button data-atab="orders" aria-pressed="false">Pedidos</button>
+            <button data-atab="customers" aria-pressed="false">Clientes</button>
+            <button data-atab="coupons" aria-pressed="false">Cupons</button>
+            <button data-atab="showcase" aria-pressed="false">Vitrine</button>
+            <button data-atab="report" aria-pressed="false">Relatório</button>
+            <button id="adminLogout" style="margin-left:auto">Sair</button>
+          </div>
+          <div id="adminContent"></div>
+          <div style="margin-top:28px;border-top:1px solid #111;padding-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn line" id="adminReset" style="width:auto">Restaurar catálogo padrão</button>
+            <button class="btn line" id="adminChangePw" style="width:auto">Trocar senha local</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Bag drawer -->
+  <div class="panel" id="bagPanel" role="dialog" aria-modal="true" aria-label="Sacola">
+    <div class="scrim" data-close-bag></div>
+    <aside class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2>Sacola <span class="mono" id="bagDrawerCount" style="font-size:12px"></span></h2>
+        <button class="close-x" data-close-bag>Fechar ×</button>
+      </div>
+      <div id="bagItems" style="margin-top:8px"></div>
+      <div class="field" style="margin-top:18px"><label for="bagCoupon">Cupom de desconto</label>
+        <div style="display:flex;gap:8px"><input id="bagCoupon" placeholder="Ex.: EDEN10"
+            style="flex:1;padding:12px;border:1px solid #111;background:#fff"><button class="btn" id="bagCouponBtn"
+            style="width:auto">Aplicar</button></div>
+        <p class="note" id="bagCouponMsg"></p>
+      </div>
+      <div class="totals" id="bagTotals"></div>
+      <button class="btn red" id="goCheckout" style="margin-top:18px">Ir para o checkout</button>
+      <button class="btn line" data-close-bag style="margin-top:10px">Continuar comprando</button>
+      <p class="note" style="margin-top:12px">Frete calculado no checkout (simulação). Frete grátis acima de <span
+          class="freeAboveLabel2">R$ 199,00</span>.</p>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <h3>Navegação</h3><a href="#catalogo" data-nav="home">Shop</a><a href="#colecoes"
+            data-nav="home">Coleções</a><a href="#manifesto" data-nav="home">Manifesto</a><button
+            data-nav="tracking">Rastrear pedido</button>
+        </div>
+        <div>
+          <h3>Atendimento</h3><button data-nav="tracking">Rastrear pedido</button><button data-nav="checkout">Checkout
+            (teste)</button>
+          <p class="note" style="color:#a9a69e">Sem contatos comerciais cadastrados nesta versão.</p>
+        </div>
+        <div>
+          <h3>Conta</h3><button data-nav="account">Minha conta</button><button data-nav="admin">Área da loja</button>
+        </div>
+        <div>
+          <h3>Newsletter</h3>
+          <form class="news" id="newsForm"><input id="newsEmail" type="email" required placeholder="Seu e-mail"
+              aria-label="E-mail para newsletter"><button type="submit">Assinar</button></form>
+          <p class="note" role="status" id="newsMsg" style="color:#a9a69e;margin-top:8px"></p>
+        </div>
+      </div>
+      <div class="giant" aria-hidden="true">EDEN</div>
+      <div class="foot-bottom"><span>EDEN — CREATED WITH PURPOSE.</span><span>FAITH IS NOT A TREND.</span><span>Versão
+          estática — modo de teste</span></div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+    /* ===== Exact catalog data (from eden-banco.json) — prices in cents ===== */
+    const DEFAULT_PRODUCTS = [
+      { id: 1, slug: "kingdom", name: "Kingdom", category: "Camisetas", collection: "DROP 001 — THE BEGINNING", fit: "Oversized", description: "Camiseta oversized em algodão pesado com estampa frontal em gravura e tipografia. Gola careca reforçada, ombro caído e caimento amplo.", meaning: "Buscai primeiro o Reino. A coroa não é status: é rendição a um Rei que não passa.", bibleRef: "MATEUS 6:33", priceCents: 9990, compareAtCents: null, colors: ["Preto", "Off-white"], printKey: "kingdom", imageUrl: null, active: true, sort: 1, variants: [["Preto", "P", 12], ["Preto", "M", 12], ["Preto", "G", 12], ["Preto", "GG", 12], ["Preto", "XG", 12], ["Off-white", "P", 12], ["Off-white", "M", 12], ["Off-white", "G", 12], ["Off-white", "GG", 12], ["Off-white", "XG", 12]].map(v => ({ color: v[0], size: v[1], stock: v[2] })) },
+      { id: 2, slug: "saved-by-grace", name: "Saved by Grace", category: "Camisetas", collection: "DROP 001 — THE BEGINNING", fit: "Boxy", description: "Modelagem boxy de comprimento ajustado, algodão encorpado e estampa tipográfica nas costas com símbolo no peito.", meaning: "Salvos pela graça, não por mérito. Um lembrete vestível de que o dom veio antes do esforço.", bibleRef: "EFÉSIOS 2:8", priceCents: 8990, compareAtCents: null, colors: ["Preto", "Off-white"], printKey: "grace", imageUrl: null, active: true, sort: 2, variants: [["Preto", "P", 12], ["Preto", "M", 12], ["Preto", "G", 12], ["Preto", "GG", 12], ["Preto", "XG", 12], ["Off-white", "P", 12], ["Off-white", "M", 12], ["Off-white", "G", 12], ["Off-white", "GG", 12], ["Off-white", "XG", 12]].map(v => ({ color: v[0], size: v[1], stock: v[2] })) },
+      { id: 3, slug: "faith-over-fear", name: "Faith Over Fear", category: "Camisetas", collection: "DROP 001 — THE BEGINNING", fit: "Oversized", description: "Oversized de manga ampla com estampa monumental frontal. Tecido pesado, toque macio e estrutura que mantém a forma.", meaning: "Não temas, porque Eu sou contigo. Fé acima do medo, em letras que não pedem licença.", bibleRef: "ISAÍAS 41:10", priceCents: 9990, compareAtCents: null, colors: ["Preto", "Off-white"], printKey: "fear", imageUrl: null, active: true, sort: 3, variants: [["Preto", "P", 12], ["Preto", "M", 12], ["Preto", "G", 12], ["Preto", "GG", 12], ["Preto", "XG", 0], ["Off-white", "P", 12], ["Off-white", "M", 12], ["Off-white", "G", 12], ["Off-white", "GG", 12], ["Off-white", "XG", 12]].map(v => ({ color: v[0], size: v[1], stock: v[2] })) },
+      { id: 4, slug: "the-good-shepherd", name: "The Good Shepherd", category: "Camisetas", collection: "DROP 001 — THE BEGINNING", fit: "Regular", description: "Modelagem regular com gravura central em alto contraste e referência bordada na barra. Algodão premium de fio penteado.", meaning: "O Bom Pastor dá a vida pelas ovelhas. Gravura original em traço de xilogravura contemporânea.", bibleRef: "JOÃO 10:11", priceCents: 9990, compareAtCents: null, colors: ["Preto", "Off-white"], printKey: "shepherd", imageUrl: null, active: true, sort: 4, variants: [["Preto", "P", 12], ["Preto", "M", 12], ["Preto", "G", 12], ["Preto", "GG", 12], ["Preto", "XG", 12], ["Off-white", "P", 12], ["Off-white", "M", 12], ["Off-white", "G", 12], ["Off-white", "GG", 12], ["Off-white", "XG", 12]].map(v => ({ color: v[0], size: v[1], stock: v[2] })) },
+      { id: 5, slug: "it-is-finished", name: "It Is Finished", category: "Camisetas", collection: "DROP 001 — THE BEGINNING", fit: "Boxy", description: "Boxy com tipografia condensada em vermelho sobre o peito e cruz geométrica nas costas. Caimento curto e estruturado.", meaning: "Está consumado. Três palavras que encerram a dívida e abrem a eternidade.", bibleRef: "JOÃO 19:30", priceCents: 8990, compareAtCents: null, colors: ["Preto", "Off-white"], printKey: "finished", imageUrl: null, active: true, sort: 5, variants: [["Preto", "P", 12], ["Preto", "M", 12], ["Preto", "G", 12], ["Preto", "GG", 12], ["Preto", "XG", 12], ["Off-white", "P", 12], ["Off-white", "M", 12], ["Off-white", "G", 12], ["Off-white", "GG", 12], ["Off-white", "XG", 12]].map(v => ({ color: v[0], size: v[1], stock: v[2] })) },
+      { id: 6, slug: "new-creation", name: "New Creation", category: "Camisetas", collection: "DROP 001 — THE BEGINNING", fit: "Oversized", description: "Oversized com arte de criação em linhas concêntricas e tipografia editorial. Ombro caído e gola canelada reforçada.", meaning: "Se alguém está em Cristo, nova criatura é. De volta à essência, feito novo outra vez.", bibleRef: "2 CORÍNTIOS 5:17", priceCents: 8990, compareAtCents: null, colors: ["Preto", "Off-white"], printKey: "creation", imageUrl: null, active: true, sort: 6, variants: [["Preto", "P", 12], ["Preto", "M", 12], ["Preto", "G", 12], ["Preto", "GG", 12], ["Preto", "XG", 12], ["Off-white", "P", 12], ["Off-white", "M", 12], ["Off-white", "G", 12], ["Off-white", "GG", 12], ["Off-white", "XG", 12]].map(v => ({ color: v[0], size: v[1], stock: v[2] })) }];
+    const DEFAULT_SETTINGS = { dropLabel: "DROP 001 — THE BEGINNING", freeAboveCents: 19900, heroSub: "MAIS QUE UMA ESTAMPA. UMA IDENTIDADE ETERNA.", heroTitle: "VISTA A SUA FÉ.", marquee: "EDEN ✳ FAITH OVER FEAR ✳ CREATED WITH PURPOSE ✳ GENESIS 1:27 ✳ " };
+    const SIZES = ["P", "M", "G", "GG", "XG"], COLORS = ["Preto", "Off-white"], FITS = ["Oversized", "Boxy", "Regular"];
+    const FREIGHT = { pac: { label: "PAC", cents: 1490, days: "5 a 8 dias úteis" }, sedex: { label: "SEDEX", cents: 2490, days: "2 a 3 dias úteis" }, retirada: { label: "Retirada", cents: 0, days: "—" } };
+    /* ===== State (localStorage only) ===== */
+    const store = {
+      get(k, d) { try { const v = localStorage.getItem("eden_" + k); return v ? JSON.parse(v) : d } catch (e) { return d } },
+      set(k, v) { try { localStorage.setItem("eden_" + k, JSON.stringify(v)) } catch (e) { } }
+    };
+    let products = store.get("products", null) || JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    let settings = Object.assign({}, DEFAULT_SETTINGS, store.get("settings", {}));
+    let cart = store.get("cart", []), favs = store.get("favs", []), orders = store.get("orders", []),
+      customers = store.get("customers", []), coupons = store.get("coupons", null) || [{ code: "EDEN10", percent: 10, active: true }],
+      newsletter = store.get("newsletter", []), account = store.get("account", { name: "", email: "", phone: "" }),
+      appliedCoupon = store.get("coupon", null);
+    if (!store.get("coupons", null)) store.set("coupons", coupons);
+    const saveProducts = () => store.set("products", products), saveCart = () => store.set("cart", cart),
+      saveFavs = () => store.set("favs", favs), saveOrders = () => store.set("orders", orders),
+      saveCustomers = () => store.set("customers", customers), saveCoupons = () => store.set("coupons", coupons),
+      saveSettings = () => store.set("settings", settings);
+    const money = c => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    const stockOf = (p, color, size) => { const v = p.variants.find(v => v.color === color && v.size === size); return v ? v.stock : 0 };
+    const getProduct = id => products.find(p => p.id === Number(id));
+    const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+    function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3200) }
+    /* ===== Original SVG tee art per printKey ===== */
+    function printArt(p, view, dark) {
+      const ink = dark ? "#F1F0EC" : "#111111", red = "#E52B24";
+      const big = (t, y, s, fill) => `<text x="200" y="${y}" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="${s}" fill="${fill || ink}" letter-spacing="1">${t}</text>`;
+      const sm = (t, y, s, fill) => `<text x="200" y="${y}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="${s}" fill="${fill || ink}" letter-spacing="3">${t}</text>`;
+      const cross = (x, y, s, fill) => `<g fill="${fill || ink}"><rect x="${x - s * 0.18}" y="${y - s}" width="${s * 0.36}" height="${s * 2}"/><rect x="${x - s * 0.7}" y="${y - s * 0.45}" width="${s * 1.4}" height="${s * 0.36}"/></g>`;
+      if (view === "back") {
+        switch (p.printKey) {
+          case "kingdom": return cross(200, 190, 26, red) + big("KINGDOM", 280, 34) + sm("MATEUS 6:33", 310, 13) + sm("EDEN ✳ 001", 335, 11, red);
+          case "grace": return big("SAVED", 220, 40) + big("BY GRACE", 265, 40, red) + sm("EFÉSIOS 2:8", 300, 13);
+          case "fear": return big("FAITH", 200, 44) + big("OVER", 245, 44, red) + big("FEAR", 290, 44) + sm("ISAÍAS 41:10", 325, 13);
+          case "shepherd": return `<circle cx="200" cy="230" r="62" fill="none" stroke="${ink}" stroke-width="3"/><path d="M200 180 Q235 230 200 280 Q165 230 200 180" fill="none" stroke="${red}" stroke-width="4"/>` + sm("JOÃO 10:11", 320, 13);
+          case "finished": return cross(200, 200, 44, ink) + big("IT IS", 300, 34) + big("FINISHED", 340, 34, red);
+          default: return `<circle cx="200" cy="235" r="70" fill="none" stroke="${ink}" stroke-width="3"/><circle cx="200" cy="235" r="48" fill="none" stroke="${red}" stroke-width="3"/><circle cx="200" cy="235" r="26" fill="none" stroke="${ink}" stroke-width="3"/>` + big("NEW", 310, 30) + sm("2 CORÍNTIOS 5:17", 335, 12);
+        }
+      }
+      switch (p.printKey) {
+        case "kingdom": return `<path d="M150 210 L170 160 L200 195 L230 160 L250 210 Z" fill="none" stroke="${red}" stroke-width="4"/>` + big("KINGDOM", 280, 26) + sm("MATEUS 6:33", 305, 12);
+        case "grace": return cross(200, 190, 18) + big("GRACE", 270, 30) + sm("EFÉSIOS 2:8", 296, 12);
+        case "fear": return big("FAITH", 230, 34) + big("OVER FEAR", 272, 34, red) + sm("ISAÍAS 41:10", 300, 12);
+        case "shepherd": return `<path d="M160 300 Q200 210 240 300" fill="none" stroke="${ink}" stroke-width="4"/><path d="M185 270 Q200 240 215 270" fill="none" stroke="${red}" stroke-width="4"/>` + sm("O BOM PASTOR", 325, 12);
+        case "finished": return big("IT IS", 230, 26, red) + big("FINISHED", 262, 26) + cross(200, 300, 14);
+        default: return `<circle cx="200" cy="225" r="52" fill="none" stroke="${ink}" stroke-width="3"/><circle cx="200" cy="225" r="32" fill="none" stroke="${red}" stroke-width="3"/>` + big("NEW", 300, 26) + sm("CREATION", 322, 12);
+      }
+    }
+    let clipCounter = 0;
+    function teeSVG(p, color, view, zoom) {
+      const localProducts = ["kingdom", "saved-by-grace", "faith-over-fear", "the-good-shepherd", "it-is-finished", "new-creation"];
+      if (!p.imageUrl && localProducts.includes(p.slug) && (color === "Preto" || color === "Off-white")) {
+        const side = view === "back" ? "back" : "front", colorFile = color === "Preto" ? "preto" : "off-white";
+        return `<svg viewBox="0 0 400 420" role="img" aria-label="Camiseta ${esc(p.name)} — ${esc(color)} — ${side === "back" ? "costas" : "frente"}"><image href="imagens/${p.slug}-${colorFile}-${side}.svg" width="400" height="420"/></svg>`;
+      }
+      const clipId = "teeClip" + (++clipCounter);
+      const isBlack = color === "Preto", g = isBlack ? "#1b1b1b" : "#ece9e2", seam = isBlack ? "#2c2c2c" : "#d5d1c8", dark = isBlack;
+      const body = `<path d="M120 60 L80 90 L55 165 L105 185 L115 150 L115 360 L285 360 L285 150 L295 185 L345 165 L320 90 L280 60 Q240 88 200 88 Q160 88 120 60 Z" fill="${g}" stroke="${seam}" stroke-width="2"/>
+  <path d="M160 62 Q200 92 240 62 Q200 78 160 62" fill="none" stroke="${seam}" stroke-width="2"/>`;
+      const art = p.imageUrl ? `` : `<g>${printArt(p, view, dark)}</g>`;
+      const img = p.imageUrl ? `<image href="${esc(p.imageUrl)}" x="110" y="120" width="180" height="220" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clipId})"/>` : "";
+      return `<svg viewBox="0 0 400 420" role="img" aria-label="Camiseta ${esc(p.name)} — ${esc(color)} — ${view === "back" ? "costas" : "frente"}" style="${zoom ? "transform:scale(1.55)" : ""}"><defs><clipPath id="${clipId}"><path d="M115 90 L115 360 L285 360 L285 90 Z"/></clipPath></defs>${body}${img}${art}<text x="200" y="392" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="${dark ? "#8a887f" : "#777777"}" letter-spacing="4">EDEN — ${esc(p.bibleRef)}</text></svg>`;
+    }
+    /* ===== Filters + catalog ===== */
+    const filters = { size: null, color: null, fit: null, query: "" };
+    function renderFilters() {
+      $("#filterSizes").innerHTML = SIZES.map(s => `<button class="fbtn" data-fsize="${s}" aria-pressed="${filters.size === s}">${s}</button>`).join("");
+      $("#filterColors").innerHTML = COLORS.map(c => `<button class="color-btn" data-fcolor="${c}" aria-pressed="${filters.color === c}"><span class="dot ${c === "Preto" ? "preto" : "off-white"}"></span>${c}</button>`).join("");
+      $("#filterFits").innerHTML = FITS.map(f => `<button class="fbtn" data-ffit="${f}" aria-pressed="${filters.fit === f}">${f}</button>`).join("");
+      $$("[data-fsize]").forEach(b => b.onclick = () => { filters.size = filters.size === b.dataset.fsize ? null : b.dataset.fsize; renderFilters(); renderCatalog() });
+      $$("[data-fcolor]").forEach(b => b.onclick = () => { filters.color = filters.color === b.dataset.fcolor ? null : b.dataset.fcolor; renderFilters(); renderCatalog() });
+      $$("[data-ffit]").forEach(b => b.onclick = () => { filters.fit = filters.fit === b.dataset.ffit ? null : b.dataset.ffit; renderFilters(); renderCatalog() });
+    }
+    function filteredProducts() {
+      return products.filter(p => p.active).filter(p => {
+        if (filters.fit && p.fit !== filters.fit) return false;
+        if (filters.color && !p.colors.includes(filters.color)) return false;
+        if (filters.size && !p.variants.some(v => v.size === filters.size && (filters.color ? v.color === filters.color : true) && v.stock > 0)) return false;
+        if (filters.query) { const q = filters.query.toLowerCase(); if (!(p.name + " " + p.bibleRef + " " + p.fit + " " + p.meaning).toLowerCase().includes(q)) return false }
+        return true;
+      }).sort((a, b) => a.sort - b.sort);
+    }
+    function productCard(p) {
+      const fav = favs.includes(p.id);
+      const sizes = SIZES.map(s => { const st = p.colors.some(c => stockOf(p, c, s) > 0); return `<button class="size-btn" data-quick="${p.id}" data-size="${s}" ${st ? "" : "disabled"}>${s}</button>` }).join("");
+      const colors = p.colors.map(c => `<button class="color-btn" data-open="${p.id}" aria-pressed="false"><span class="dot ${c === "Preto" ? "preto" : "off-white"}"></span>${c}</button>`).join("");
+      return `<article class="prod">
+    <button type="button" class="tee" data-open="${p.id}" aria-label="Ver ${esc(p.name)}">${teeSVG(p, p.colors[0], "front", false)}</button>
+    <div class="prod-row"><div><p class="prod-name">${esc(p.name)}</p><p class="prod-price">${money(p.priceCents)}</p></div>
+    <button class="fav" data-fav="${p.id}" aria-pressed="${fav}">${fav ? "Favoritado ★" : "Favoritar"}</button></div>
+    <p class="prod-meta">0${p.sort} · ${esc(p.fit)} · ${esc(p.bibleRef)}</p>
+    <div class="colors">${colors}</div>
+    <div class="sizes" aria-label="Adicionar rápido por tamanho">${sizes}</div>
+    <button class="prod-link" data-open="${p.id}">Ver produto ↗</button>
+  </article>`;
+    }
+    function renderCatalog() {
+      const list = filteredProducts();
+      $("#catalogGrid").innerHTML = list.map(productCard).join("");
+      $("#catalogEmpty").hidden = list.length > 0;
+      $("#filterCount").textContent = list.length + " peça(s)";
+      $$("#catalogGrid [data-open]").forEach(el => { el.onclick = () => openProduct(Number(el.dataset.open)) });
+      $$("#catalogGrid [data-fav]").forEach(b => b.onclick = e => { e.stopPropagation(); toggleFav(Number(b.dataset.fav)) });
+      $$("#catalogGrid [data-quick]").forEach(b => b.onclick = e => { e.stopPropagation(); addToCart(Number(b.dataset.quick), b.dataset.size, null, 1) });
+    }
+    function toggleFav(id) { favs = favs.includes(id) ? favs.filter(f => f !== id) : [...favs, id]; saveFavs(); renderCatalog(); renderAccount(); toast(favs.includes(id) ? "Adicionado aos favoritos." : "Removido dos favoritos.") }
+    /* ===== Cart ===== */
+    function cartCount() { return cart.reduce((n, i) => n + i.qty, 0) }
+    function cartSubtotal() { return cart.reduce((n, i) => { const p = getProduct(i.id); return n + (p ? p.priceCents * i.qty : 0) }, 0) }
+    function couponFor(code) { return coupons.find(c => c.code.toUpperCase() === String(code || "").trim().toUpperCase() && c.active) }
+    function discountCents(sub) { const c = appliedCoupon && couponFor(appliedCoupon); return c ? Math.round(sub * c.percent / 100) : 0 }
+    function updateBagUI() { $("#bagCount").textContent = cartCount(); $("#bagDrawerCount").textContent = cartCount() ? `(${cartCount()} item/ns)` : ""; renderBag() }
+    function addToCart(id, size, color, qty) {
+      const p = getProduct(id); if (!p) return;
+      color = color || p.colors[0]; size = size || "M";
+      const st = stockOf(p, color, size); if (st <= 0) { toast("Sem estoque para essa combinação."); return }
+      const key = id + "|" + color + "|" + size, ex = cart.find(i => i.key === key);
+      const cur = ex ? ex.qty : 0; if (cur + qty > st) { toast("Quantidade acima do estoque disponível (" + st + ")."); return }
+      if (ex) ex.qty += qty; else cart.push({ key, id, color, size, qty });
+      saveCart(); updateBagUI(); toast(p.name + " (" + size + " / " + color + ") na sacola."); openBag();
+    }
+    function renderBag() {
+      const box = $("#bagItems"); if (!box) return;
+      if (!cart.length) { box.innerHTML = '<p class="empty">Sua sacola está vazia.</p>'; $("#bagTotals").innerHTML = ""; return }
+      box.innerHTML = cart.map(i => {
+        const p = getProduct(i.id); if (!p) return ""; return `<div class="bag-item">
+    <div class="thumb">${teeSVG(p, i.color, "front", false)}</div>
+    <div><strong>${esc(p.name)}</strong><br><span class="note">${esc(i.color)} · ${esc(i.size)} · ${money(p.priceCents)}</span>
+    <div class="qty" style="margin-top:8px"><button data-dec="${i.key}" aria-label="Diminuir">−</button><span>${i.qty}</span><button data-inc="${i.key}" aria-label="Aumentar">+</button></div></div>
+    <div style="text-align:right"><strong>${money(p.priceCents * i.qty)}</strong><br><button class="fav" data-rem="${i.key}">Remover</button></div></div>`
+      }).join("");
+      const sub = cartSubtotal(), disc = discountCents(sub);
+      $("#bagTotals").innerHTML = `<div class="row"><span>Subtotal</span><span>${money(sub)}</span></div>
+    ${disc ? `<div class="row"><span>Desconto (${esc(appliedCoupon)})</span><span>− ${money(disc)}</span></div>` : ""}
+    <div class="row"><span>Frete</span><span>Calculado no checkout</span></div>
+    <div class="row big"><span>Total parcial</span><span>${money(sub - disc)}</span></div>`;
+      $$("#bagItems [data-inc]").forEach(b => b.onclick = () => changeQty(b.dataset.inc, 1));
+      $$("#bagItems [data-dec]").forEach(b => b.onclick = () => changeQty(b.dataset.dec, -1));
+      $$("#bagItems [data-rem]").forEach(b => b.onclick = () => { cart = cart.filter(i => i.key !== b.dataset.rem); saveCart(); updateBagUI() });
+    }
+    function changeQty(key, d) { const i = cart.find(x => x.key === key); if (!i) return; const p = getProduct(i.id); const st = stockOf(p, i.color, i.size); i.qty += d; if (i.qty > st) { i.qty = st; toast("Limite de estoque: " + st + ".") } if (i.qty <= 0) cart = cart.filter(x => x.key !== key); saveCart(); updateBagUI() }
+    let activeDialog = null, dialogOpener = null;
+    function openDialog(panel) { if (activeDialog) closeDialog(false); dialogOpener = document.activeElement; activeDialog = panel; panel.classList.add("open"); panel.querySelector('button, input, a[href]')?.focus() }
+    function closeDialog(restore = true) { if (!activeDialog) return; activeDialog.classList.remove("open"); activeDialog = null; if (restore && dialogOpener?.isConnected) dialogOpener.focus() }
+    function openBag() { openDialog($("#bagPanel")) }
+    function closeBag() { if (activeDialog === $("#bagPanel")) closeDialog() }
+  </script>
+
+  <script>
+    "use strict";
+    /* ===== Product detail ===== */
+    let detail = { id: null, color: null, size: null, view: "front", qty: 1 };
+    function openProduct(id) {
+      const p = getProduct(id); if (!p) return;
+      detail = { id, color: p.colors[0], size: "M", view: "front", qty: 1 };
+      renderDetail(); showView("product"); window.scrollTo({ top: 0 });
+    }
+    function renderDetail() {
+      const p = getProduct(detail.id); if (!p) return;
+      const st = stockOf(p, detail.color, detail.size);
+      const related = products.filter(x => x.active && x.id !== p.id).slice(0, 3);
+      $("#productDetail").innerHTML = `
+  <div>
+    <div class="gallery" id="detailGallery">${teeSVG(p, detail.color, detail.view, false)}</div>
+    <div class="thumbs" role="group" aria-label="Visualizações">
+      <button data-view="front" aria-pressed="${detail.view === "front"}">Frente</button>
+      <button data-view="back" aria-pressed="${detail.view === "back"}">Costas</button>
+      <button id="zoomBtn" aria-pressed="false">Zoom da estampa</button>
+    </div>
+    <p class="note" style="margin-top:10px">Zoom amplia a arte da estampa (conceito de zoom). Frente/costas são representações vetoriais da peça; fotos reais podem ser enviadas no admin local.</p>
+  </div>
+  <div>
+    <p class="kicker">0${p.sort} · ${esc(p.collection)} · ${esc(p.fit)}</p>
+    <h2 style="font-family:'Archivo Black',sans-serif;font-size:clamp(34px,5vw,56px);line-height:.95;text-transform:uppercase;margin:8px 0">${esc(p.name)}</h2>
+    <p style="font-size:22px;font-weight:700">${money(p.priceCents)}</p>
+    <p class="mono" style="font-size:11px;letter-spacing:.16em;margin-top:8px">${esc(p.bibleRef)}</p>
+    <p style="margin-top:14px"><strong>Significado da estampa:</strong> ${esc(p.meaning)}</p>
+    <p style="margin-top:10px">${esc(p.description)}</p>
+    <div style="margin-top:18px"><span class="lbl mono" style="font-size:10px;letter-spacing:.2em;color:#777">COR</span>
+      <div class="sel-row">${p.colors.map(c => `<button class="sel" data-dcolor="${c}" aria-pressed="${detail.color === c}">${c}</button>`).join("")}</div></div>
+    <div><span class="lbl mono" style="font-size:10px;letter-spacing:.2em;color:#777">TAMANHO</span>
+      <div class="sel-row">${SIZES.map(s => { const st2 = stockOf(p, detail.color, s); return `<button class="sel" data-dsize="${s}" aria-pressed="${detail.size === s}" ${st2 <= 0 ? "disabled" : ""}>${s}</button>` }).join("")}</div>
+      <button class="prod-link" id="sizeGuideBtn">Guia de medidas</button>
+      <div id="sizeGuide" hidden><table class="guide"><tr><th>Tam.</th><th>Largura</th><th>Comprimento</th></tr><tr><td>P</td><td>52 cm</td><td>68 cm</td></tr><tr><td>M</td><td>54 cm</td><td>70 cm</td></tr><tr><td>G</td><td>57 cm</td><td>73 cm</td></tr><tr><td>GG</td><td>60 cm</td><td>75 cm</td></tr><tr><td>XG</td><td>63 cm</td><td>77 cm</td></tr></table><p class="note">Medidas aproximadas, em cm, da peça estendida. Guia de referência desta versão estática.</p></div></div>
+    <p style="margin-top:12px" class="note">Estoque (${esc(detail.color)} / ${esc(detail.size)}): <strong>${st > 0 ? st + " unidade(s)" : "Esgotado"}</strong></p>
+    <div class="field" style="margin-top:14px"><span id="detailQtyLabel">Quantidade</span>
+      <div class="qty" role="group" aria-labelledby="detailQtyLabel"><button id="qtyDec" aria-label="Diminuir quantidade">−</button><span id="qtyVal" aria-live="polite">1</span><button id="qtyInc" aria-label="Aumentar quantidade">+</button></div></div>
+    <div style="display:grid;gap:10px;margin-top:14px">
+      <button class="btn red" id="detailAdd" ${st <= 0 ? "disabled" : ""}>Adicionar à sacola — ${money(p.priceCents)}</button>
+      <button class="btn" id="detailBuy" ${st <= 0 ? "disabled" : ""}>Comprar agora</button>
+      <button class="btn line" id="detailFav">${favs.includes(p.id) ? "Remover dos favoritos" : "Adicionar aos favoritos"}</button>
+    </div>
+    <div class="field" style="margin-top:18px"><label for="detailCep">Calcular frete (simulação)</label>
+      <div style="display:flex;gap:8px"><input id="detailCep" inputmode="numeric" placeholder="CEP 00000-000" style="flex:1;padding:12px;border:1px solid #111;background:#fff"><button class="btn" id="detailCepBtn" style="width:auto">Calcular</button></div>
+      <p class="note" role="status" id="detailCepMsg"></p></div>
+  </div>`;
+      $("#relatedGrid").innerHTML = related.map(productCard).join("");
+      $$("#relatedGrid [data-open]").forEach(el => el.onclick = () => openProduct(Number(el.dataset.open)));
+      $$("#relatedGrid [data-fav]").forEach(b => b.onclick = e => { e.stopPropagation(); toggleFav(Number(b.dataset.fav)); renderDetail() });
+      $$("#relatedGrid [data-quick]").forEach(b => b.onclick = e => { e.stopPropagation(); addToCart(Number(b.dataset.quick), b.dataset.size, null, 1) });
+      $$("#productDetail [data-view]").forEach(b => b.onclick = () => { detail.view = b.dataset.view; $("#detailGallery").classList.remove("zoomed"); renderDetail() });
+      $("#zoomBtn").onclick = e => { const g = $("#detailGallery"), on = g.classList.toggle("zoomed"); e.currentTarget.setAttribute("aria-pressed", on) };
+      $$("#productDetail [data-dcolor]").forEach(b => b.onclick = () => { detail.color = b.dataset.dcolor; renderDetail() });
+      $$("#productDetail [data-dsize]").forEach(b => b.onclick = () => { detail.size = b.dataset.dsize; renderDetail() });
+      $("#sizeGuideBtn").onclick = () => { $("#sizeGuide").hidden = !$("#sizeGuide").hidden };
+      $("#qtyDec").onclick = () => { detail.qty = Math.max(1, detail.qty - 1); $("#qtyVal").textContent = detail.qty };
+      $("#qtyInc").onclick = () => { detail.qty = Math.min(stockOf(p, detail.color, detail.size) || 1, detail.qty + 1); $("#qtyVal").textContent = detail.qty };
+      $("#detailAdd").onclick = () => addToCart(p.id, detail.size, detail.color, detail.qty);
+      $("#detailBuy").onclick = () => { addToCart(p.id, detail.size, detail.color, detail.qty); closeBag(); showView("checkout"); renderCheckout() };
+      $("#detailFav").onclick = () => { toggleFav(p.id); renderDetail() };
+      $("#detailCepBtn").onclick = () => {
+        const cep = $("#detailCep").value.replace(/\D/g, "");
+        if (cep.length !== 8) { $("#detailCepMsg").textContent = "Informe um CEP com 8 dígitos (simulação)."; return }
+        const sub = p.priceCents * detail.qty, free = sub >= settings.freeAboveCents;
+        $("#detailCepMsg").textContent = free ? "Frete grátis (simulação) — subtotal acima de " + money(settings.freeAboveCents) + "." : "PAC R$ 14,90 (5–8 dias) · SEDEX R$ 24,90 (2–3 dias) — valores fixos de simulação.";
+      };
+    }
+    /* ===== Views / navigation ===== */
+    function showView(name) {
+      $$(".view").forEach(v => v.classList.remove("active"));
+      const map = { home: "view-home", product: "view-product", checkout: "view-checkout", tracking: "view-tracking", account: "view-account", admin: "view-admin" };
+      const el = document.getElementById(map[name] || "view-home"); if (el) { el.classList.add("active"); el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }) }
+      closeDialog(false);
+      if (name === "checkout") renderCheckout(); if (name === "account") renderAccount(); if (name === "admin") renderAdminGate();
+      window.scrollTo({ top: 0 });
+    }
+    document.addEventListener("click", e => {
+      const nav = e.target.closest("[data-nav]"); if (!nav) return; e.preventDefault();
+      const n = nav.dataset.nav; showView(n === "home" ? "home" : n);
+      const href = nav.getAttribute("href"); if (n === "home" && href && href.startsWith("#") && href.length > 1) { const target = document.getElementById(href.slice(1)); if (target) { target.scrollIntoView(); target.setAttribute("tabindex", "-1"); target.focus({ preventScroll: true }) } }
+    });
+    /* ===== Search ===== */
+    function doSearch() {
+      const q = $("#searchInput").value.trim().toLowerCase();
+      const list = q ? products.filter(p => p.active && (p.name + " " + p.bibleRef + " " + p.fit + " " + p.meaning + " " + p.description).toLowerCase().includes(q)) : products.filter(p => p.active);
+      $("#searchResults").innerHTML = list.length ? list.map(p => `<button data-sres="${p.id}" style="display:flex;justify-content:space-between;width:100%;padding:14px 0;border-bottom:1px solid #333;text-align:left"><span>${esc(p.name)} <span class="mono" style="font-size:11px;color:#a9a69e">${esc(p.bibleRef)}</span></span><span>${money(p.priceCents)}</span></button>`).join("") : '<p style="color:#a9a69e">Nenhum resultado.</p>';
+      $$("#searchResults [data-sres]").forEach(b => b.onclick = () => openProduct(Number(b.dataset.sres)));
+    }
+    /* ===== Checkout ===== */
+    function freightCents() {
+      const method = $("#coFreight") ? $("#coFreight").value : "pac";
+      if (method === "retirada") return 0;
+      if (cartSubtotal() - discountCents(cartSubtotal()) >= settings.freeAboveCents) return 0;
+      return FREIGHT[method].cents;
+    }
+    function renderCheckout() {
+      $("#checkoutSummary").innerHTML = cart.length ? cart.map(i => { const p = getProduct(i.id); return `<div class="bag-item"><div class="thumb">${teeSVG(p, i.color, "front", false)}</div><div><strong>${esc(p.name)}</strong><br><span class="note">${esc(i.color)} · ${esc(i.size)} · ${i.qty}x</span></div><div style="text-align:right"><strong>${money(p.priceCents * i.qty)}</strong></div></div>` }).join("") : '<p class="empty">Sacola vazia. Adicione uma peça antes de finalizar.</p>';
+      const sub = cartSubtotal(), disc = discountCents(sub), fr = freightCents();
+      $("#checkoutSummary").insertAdjacentHTML("beforeend", `<div class="totals"><div class="row"><span>Subtotal</span><span>${money(sub)}</span></div>${disc ? `<div class="row"><span>Desconto</span><span>− ${money(disc)}</span></div>` : ""}<div class="row"><span>Frete (simulação)</span><span>${fr ? money(fr) : "Grátis"}</span></div><div class="row big"><span>Total</span><span>${money(sub - disc + fr)}</span></div></div>`);
+      $("#freeAboveLabel").textContent = money(settings.freeAboveCents);
+      if (account.email && !$("#coEmail").value) { $("#coName").value = account.name || ""; $("#coEmail").value = account.email; $("#coPhone").value = account.phone || "" }
+    }
+    function applyCoupon(code, msgEl) {
+      const c = couponFor(code);
+      if (!c) { if (msgEl) msgEl.textContent = "Cupom inválido ou inativo."; return false }
+      appliedCoupon = c.code; store.set("coupon", appliedCoupon);
+      if (msgEl) msgEl.textContent = "Cupom " + c.code + " aplicado: " + c.percent + "% de desconto.";
+      updateBagUI(); renderCheckout(); return true;
+    }
+    /* ===== Tracking / account ===== */
+    function renderAccount() {
+      $("#acName").value = account.name || ""; $("#acEmail").value = account.email || ""; $("#acPhone").value = account.phone || "";
+      const mine = orders.filter(o => account.email && o.email.toLowerCase() === account.email.toLowerCase());
+      $("#accountOrders").innerHTML = mine.length ? mine.map(o => `<p style="padding:10px 0;border-bottom:1px solid #d8d5cd"><strong>${esc(o.code)}</strong> — ${money(o.totalCents)} — ${esc(o.status)} — ${esc(o.date)}</p>`).join("") : '<p class="note">Nenhum pedido neste navegador para este e-mail.</p>';
+      const favList = products.filter(p => favs.includes(p.id));
+      $("#accountFavs").innerHTML = favList.length ? favList.map(p => `<button data-open="${p.id}" class="prod-link" style="margin-right:18px">${esc(p.name)} ↗</button>`).join("") : '<p class="note">Nenhum favorito ainda.</p>';
+      $$("#accountFavs [data-open]").forEach(b => b.onclick = () => openProduct(Number(b.dataset.open)));
+    }
+    /* ===== Admin (local only) ===== */
+    let adminAuthed = false, adminTab = "products";
+    function hashPw(s) { let h = 5381; for (let i = 0; i < s.length; i++)h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return "h" + h.toString(16) }
+    function renderAdminGate() {/* panel rendering handled by tab renderer when authed */ }
+    function renderAdmin() {
+      if (!adminAuthed) return;
+      $("#adminLoginBox").hidden = true; $("#adminPanel").hidden = false;
+      $$("[data-atab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.atab === adminTab));
+      const box = $("#adminContent");
+      if (adminTab === "products") {
+        box.innerHTML = `<button class="btn" id="newProduct" style="width:auto;margin-bottom:16px">Novo produto</button>
+    <table class="admin"><tr><th>Produto</th><th>Preço</th><th>Ativo</th><th>Ações</th></tr>${products.map(p => `<tr><td><strong>${esc(p.name)}</strong><br><span class="note">${esc(p.fit)} · ${esc(p.bibleRef)}</span></td><td>${money(p.priceCents)}</td><td>${p.active ? "Sim" : "Não"}</td><td><button data-edit="${p.id}">Editar</button> <button data-del="${p.id}">Excluir</button></td></tr>`).join("")}</table>
+    <div id="prodForm"></div>`;
+        $("#newProduct").onclick = () => editProductForm(null);
+        $$("#adminContent [data-edit]").forEach(b => b.onclick = () => editProductForm(Number(b.dataset.edit)));
+        $$("#adminContent [data-del]").forEach(b => b.onclick = () => { if (!confirm("Excluir este produto?")) return; products = products.filter(p => p.id !== Number(b.dataset.del)); saveProducts(); renderAdmin(); renderCatalog(); renderFilters() });
+      }
+      if (adminTab === "orders") {
+        box.innerHTML = orders.length ? `<table class="admin"><tr><th>Código</th><th>Cliente</th><th>Total</th><th>Status</th><th>Itens</th></tr>${orders.map((o, ix) => `<tr><td>${esc(o.code)}</td><td>${esc(o.name)}<br><span class="note">${esc(o.email)}</span></td><td>${money(o.totalCents)}</td><td><select aria-label="Status do pedido ${esc(o.code)}" data-ostatus="${ix}">${["Pendente", "Pago (teste)", "Enviado", "Entregue", "Cancelado"].map(s => `<option ${o.status === s ? "selected" : ""}>${s}</option>`).join("")}</select></td><td>${o.items.map(i => esc(i.name) + " " + esc(i.size) + "/" + esc(i.color) + " x" + i.qty).join("<br>")}</td></tr>`).join("")}</table>` : '<p class="note">Nenhum pedido neste navegador.</p>';
+        $$("#adminContent [data-ostatus]").forEach(s => s.onchange = () => { orders[Number(s.dataset.ostatus)].status = s.value; saveOrders() });
+      }
+      if (adminTab === "customers") {
+        box.innerHTML = customers.length ? `<table class="admin"><tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Pedidos</th></tr>${customers.map(c => `<tr><td>${esc(c.name || "—")}</td><td>${esc(c.email)}</td><td>${esc(c.phone || "—")}</td><td>${orders.filter(o => o.email === c.email).length}</td></tr>`).join("")}</table>` : '<p class="note">Nenhum cliente neste navegador.</p>';
+      }
+      if (adminTab === "coupons") {
+        box.innerHTML = `<form id="couponForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><input id="cpCode" aria-label="C?digo do cupom" placeholder="CÓDIGO" required style="padding:12px;border:1px solid #111"><input id="cpPct" aria-label="Percentual de desconto" type="number" min="1" max="100" placeholder="%" required style="padding:12px;border:1px solid #111;width:90px"><button class="btn" style="width:auto" type="submit">Salvar cupom</button></form>
+    <table class="admin"><tr><th>Código</th><th>%</th><th>Ativo</th><th>Ações</th></tr>${coupons.map((c, ix) => `<tr><td>${esc(c.code)}</td><td>${c.percent}%</td><td>${c.active ? "Sim" : "Não"}</td><td><button data-cptoggle="${ix}">${c.active ? "Desativar" : "Ativar"}</button> <button data-cpdel="${ix}">Excluir</button></td></tr>`).join("")}</table>`;
+        $("#couponForm").onsubmit = e => { e.preventDefault(); const code = $("#cpCode").value.trim().toUpperCase(), pct = Number($("#cpPct").value); if (!code || !pct) return; const ex = coupons.find(c => c.code === code); if (ex) ex.percent = pct; else coupons.push({ code, percent: pct, active: true }); saveCoupons(); renderAdmin() };
+        $$("#adminContent [data-cptoggle]").forEach(b => b.onclick = () => { coupons[Number(b.dataset.cptoggle)].active = !coupons[Number(b.dataset.cptoggle)].active; saveCoupons(); renderAdmin() });
+        $$("#adminContent [data-cpdel]").forEach(b => b.onclick = () => { coupons.splice(Number(b.dataset.cpdel), 1); saveCoupons(); renderAdmin() });
+      }
+      if (adminTab === "showcase") {
+        box.innerHTML = `<form id="showForm"><div class="field"><label for="shTitle">Título do hero</label><input id="shTitle" value="${esc(settings.heroTitle)}"></div><div class="field"><label for="shSub">Subtítulo do hero</label><input id="shSub" value="${esc(settings.heroSub)}"></div><div class="field"><label for="shDrop">Rótulo do drop</label><input id="shDrop" value="${esc(settings.dropLabel)}"></div><div class="field"><label for="shMarquee">Texto da faixa (marquee)</label><input id="shMarquee" value="${esc(settings.marquee)}"></div><div class="field"><label for="shFree">Frete grátis acima de (centavos)</label><input id="shFree" type="number" value="${settings.freeAboveCents}"></div><button class="btn" type="submit">Salvar vitrine</button></form>`;
+        $("#showForm").onsubmit = e => { e.preventDefault(); settings.heroTitle = $("#shTitle").value; settings.heroSub = $("#shSub").value; settings.dropLabel = $("#shDrop").value; settings.marquee = $("#shMarquee").value; settings.freeAboveCents = Number($("#shFree").value) || 19900; saveSettings(); applySettings(); renderAdmin(); toast("Vitrine salva.") };
+      }
+      if (adminTab === "report") {
+        const rev = orders.reduce((n, o) => n + o.totalCents, 0), items = orders.reduce((n, o) => n + o.items.reduce((m, i) => m + i.qty, 0), 0);
+        box.innerHTML = `<p><strong>${orders.length}</strong> pedido(s) · <strong>${money(rev)}</strong> em vendas (teste) · <strong>${items}</strong> item(ns) · <strong>${newsletter.length}</strong> assinante(s) da newsletter.</p>
+    <table class="admin" style="margin-top:14px"><tr><th>Produto</th><th>Qtd. vendida</th><th>Receita</th></tr>${products.map(p => { const q = orders.reduce((n, o) => n + o.items.filter(i => i.id === p.id).reduce((m, i) => m + i.qty, 0), 0); return `<tr><td>${esc(p.name)}</td><td>${q}</td><td>${money(q * p.priceCents)}</td></tr>` }).join("")}</table>`;
+      }
+    }
+    function editProductForm(id) {
+      const p = id ? getProduct(id) : { id: Date.now(), slug: "novo-produto", name: "", category: "Camisetas", collection: settings.dropLabel, fit: "Oversized", description: "", meaning: "", bibleRef: "", priceCents: 9990, compareAtCents: null, colors: ["Preto", "Off-white"], printKey: "kingdom", imageUrl: null, active: true, sort: products.length + 1, variants: SIZES.flatMap(s => COLORS.map(c => ({ color: c, size: s, stock: 12 }))) };
+      const isNew = !id;
+      $("#prodForm").innerHTML = `<form id="pForm" style="border:1px solid #111;padding:18px;margin-top:16px">
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:22px;text-transform:uppercase;margin-bottom:12px">${isNew ? "Novo produto" : "Editar — " + esc(p.name)}</h3>
+    <div class="form-grid">
+    <div class="field"><label for="pfName">Nome *</label><input id="pfName" required value="${esc(p.name)}"></div>
+    <div class="field"><label for="pfSlug">Slug</label><input id="pfSlug" value="${esc(p.slug)}"></div>
+    <div class="field"><label for="pfPrice">Preço (centavos) *</label><input id="pfPrice" type="number" required value="${p.priceCents}"></div>
+    <div class="field"><label for="pfFit">Modelagem</label><select id="pfFit">${FITS.map(f => `<option ${p.fit === f ? "selected" : ""}>${f}</option>`).join("")}</select></div>
+    <div class="field"><label for="pfBible">Referência bíblica</label><input id="pfBible" value="${esc(p.bibleRef)}"></div>
+    <div class="field"><label for="pfPrint">Chave da arte</label><select id="pfPrint">${["kingdom", "grace", "fear", "shepherd", "finished", "creation"].map(k => `<option ${p.printKey === k ? "selected" : ""}>${k}</option>`).join("")}</select></div>
+    </div>
+    <div class="field"><label for="pfDesc">Descrição</label><textarea id="pfDesc" rows="2">${esc(p.description)}</textarea></div>
+    <div class="field"><label for="pfMeaning">Significado da estampa</label><textarea id="pfMeaning" rows="2">${esc(p.meaning)}</textarea></div>
+    <div class="field"><label for="pfPhoto">Foto do produto (fica salva neste navegador)</label><input id="pfPhoto" type="file" accept="image/*"><p class="note">Se enviada, a foto substitui a arte vetorial. Arquivos grandes podem estourar o limite do localStorage.</p>${p.imageUrl ? '<button type="button" class="prod-link" id="pfRemovePhoto">Remover foto</button>' : ""}</div>
+    <div class="field"><label><input type="checkbox" id="pfActive" ${p.active ? "checked" : ""}> Produto ativo</label></div>
+    <h4 style="margin:10px 0">Estoque por cor / tamanho</h4>
+    <div class="stock-grid">${COLORS.map(c => SIZES.map(s => { const v = p.variants.find(v => v.color === c && v.size === s); return `<div class="field"><label>${c} / ${s}<input type="number" min="0" data-stock="${c}|${s}" value="${v ? v.stock : 0}"></label></div>` }).join("")).join("")}</div>
+    <button class="btn" type="submit">Salvar produto</button></form>`;
+      $("#pForm").onsubmit = e => {
+        e.preventDefault();
+        p.name = $("#pfName").value.trim(); p.slug = $("#pfSlug").value.trim() || p.slug; p.priceCents = Math.max(0, Number($("#pfPrice").value) || 0);
+        p.fit = $("#pfFit").value; p.bibleRef = $("#pfBible").value; p.printKey = $("#pfPrint").value;
+        p.description = $("#pfDesc").value; p.meaning = $("#pfMeaning").value; p.active = $("#pfActive").checked;
+        p.variants = $$("#pForm [data-stock]").map(inp => { const [color, size] = inp.dataset.stock.split("|"); return { color, size, stock: Math.max(0, Number(inp.value) || 0) } });
+        const file = $("#pfPhoto").files[0];
+        const finish = () => { if (isNew) products.push(p); saveProducts(); renderAdmin(); renderCatalog(); toast("Produto salvo.") };
+        if (file) { const r = new FileReader(); r.onload = () => { p.imageUrl = r.result; finish() }; r.readAsDataURL(file) } else finish();
+      };
+      const rm = $("#pfRemovePhoto"); if (rm) rm.onclick = () => { p.imageUrl = null; editProductForm(p.id) };
+    }
+    /* ===== Init / events ===== */
+    function applySettings() {
+      $("#heroTitle").textContent = settings.heroTitle; $("#heroSub").textContent = settings.heroSub;
+      $("#dropLabel").textContent = settings.dropLabel;
+      const m = (settings.marquee + " ").repeat(2); $("#marqueeTrack").textContent = m + " " + m;
+      $$(".freeAboveLabel2").forEach(e => e.textContent = money(settings.freeAboveCents));
+    }
+    function init() {
+      applySettings(); renderFilters(); renderCatalog(); updateBagUI(); renderAccount();
+      // Header contrast: absolute header scrolls away; toggle color while over the dark hero.
+      const header = $("#siteHeader");
+      const onScroll = () => { const heroH = document.querySelector(".hero").offsetHeight; header.classList.toggle("on-light", window.scrollY > heroH - 80) };
+      window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+      $("#menuOpen").onclick = () => openDialog($("#mobileMenu"));
+      $("#menuClose").onclick = () => closeDialog();
+      $("#menuSearch").onclick = () => { closeDialog(false); $("#menuOpen").focus(); openDialog($("#searchPanel")); doSearch(); $("#searchInput").focus() };
+      $("#menuAccount").onclick = () => showView("account");
+      $("#menuTracking").onclick = e => { e.preventDefault(); showView("tracking") };
+      $("#menuAdmin").onclick = e => { e.preventDefault(); showView("admin") };
+      $("#searchOpen").onclick = () => { openDialog($("#searchPanel")); doSearch(); $("#searchInput").focus() };
+      $("#searchClose").onclick = () => closeDialog();
+      $("#searchGo").onclick = doSearch; $("#searchInput").addEventListener("input", doSearch);
+      $("#accountOpen").onclick = () => showView("account");
+      $("#bagOpen").onclick = openBag;
+      $$("[data-close-bag]").forEach(b => b.onclick = closeBag);
+      document.addEventListener("keydown", e => { if (!activeDialog) return; if (e.key === "Escape") { e.preventDefault(); closeDialog(); return } if (e.key === "Tab") { const items = [...activeDialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el => el.getClientRects().length); if (!items.length) { e.preventDefault(); return } const first = items[0], last = items[items.length - 1]; if (e.shiftKey && (document.activeElement === first || !activeDialog.contains(document.activeElement))) { e.preventDefault(); last.focus() } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() } } });
+      $("#filterClear").onclick = () => { filters.size = filters.color = filters.fit = filters.query = null; renderFilters(); renderCatalog() };
+      $("#filterClear2").onclick = () => { filters.size = filters.color = filters.fit = null; renderFilters(); renderCatalog() };
+      $("#bagCouponBtn").onclick = () => { if (applyCoupon($("#bagCoupon").value, $("#bagCouponMsg"))) $("#bagCouponMsg").textContent = "Cupom aplicado." };
+      $("#coCouponBtn").onclick = () => applyCoupon($("#coCoupon").value, $("#coCouponMsg"));
+      $("#goCheckout").onclick = () => { if (!cart.length) { toast("Sacola vazia."); return } closeBag(); showView("checkout") };
+      $$('input[name="pay"]').forEach(r => r.addEventListener("change", () => { $("#cardFields").hidden = document.querySelector('input[name="pay"]:checked').value !== "card" }));
+      $("#coFreight").addEventListener("change", renderCheckout);
+      $("#checkoutForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const err = $("#checkoutError"); err.textContent = "";
+        if (!cart.length) { err.textContent = "Sacola vazia."; return }
+        const name = $("#coName").value.trim(), email = $("#coEmail").value.trim(), cep = $("#coCep").value.replace(/\D/g, ""),
+          addr = $("#coAddress").value.trim(), num = $("#coNumber").value.trim(), city = $("#coCity").value.trim();
+        if (!name || !email || !/.+@.+\..+/.test(email) || cep.length !== 8 || !addr || !num || !city) { err.textContent = "Preencha nome, e-mail válido, CEP com 8 dígitos, endereço, número e cidade/UF."; return }
+        const pay = document.querySelector('input[name="pay"]:checked').value;
+        if (pay === "card") { const cn = $("#cardNum").value.replace(/\D/g, ""); if (cn.length < 12) { err.textContent = "Informe um número de cartão de teste válido (mínimo 12 dígitos)."; return } }
+        const sub = cartSubtotal(), disc = discountCents(sub), fr = freightCents(), total = sub - disc + fr;
+        const code = "EDEN-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+        const items = cart.map(i => { const p = getProduct(i.id); return { id: i.id, name: p.name, color: i.color, size: i.size, qty: i.qty, priceCents: p.priceCents } });
+        // Decrement local stock
+        items.forEach(it => { const p = getProduct(it.id); const v = p.variants.find(v => v.color === it.color && v.size === it.size); if (v) v.stock = Math.max(0, v.stock - it.qty) });
+        const order = { code, name, email, phone: $("#coPhone").value.trim(), cep, address: addr + " " + num + ", " + city, status: "Pendente", subtotalCents: sub, discountCents: disc, shippingCents: fr, totalCents: total, coupon: appliedCoupon, payment: pay, date: new Date().toLocaleString("pt-BR"), items };
+        orders.push(order); saveOrders(); saveProducts();
+        if (!customers.find(c => c.email.toLowerCase() === email.toLowerCase())) { customers.push({ name, email, phone: order.phone }); saveCustomers() }
+        account = { name, email, phone: order.phone }; store.set("account", account);
+        cart = []; appliedCoupon = null; store.set("coupon", null); saveCart(); updateBagUI();
+        $("#orderDone").hidden = false; $("#orderDoneText").textContent = "Código " + code + " · Total " + money(total) + " · Pagamento: " + (pay === "pix" ? "Pix (teste)" : "Cartão (teste)") + ". Guarde o código e o e-mail para rastrear o pedido.";
+        if (pay === "pix") { const pix = "00020126580014BR.GOV.BCB.PIX0136EDEN-TESTE-" + code + "520400005303986540" + (total / 100).toFixed(2) + "5802BR5913EDEN TESTE6009SAO PAULO62070503***6304TEST"; $("#pixCode").hidden = false; $("#pixCode").textContent = pix; $("#copyPix").hidden = false; $("#copyPix").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(pix); toast("Código Pix (teste) copiado.") } }
+        else { $("#pixCode").hidden = true; $("#copyPix").hidden = true }
+        $("#checkoutForm").reset(); renderCheckout(); window.scrollTo({ top: 0 });
+      });
+      $("#trackForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const code = $("#trCode").value.trim().toUpperCase(), email = $("#trEmail").value.trim().toLowerCase();
+        const o = orders.find(o => o.code.toUpperCase() === code && o.email.toLowerCase() === email);
+        $("#trackResult").innerHTML = o ? `<div style="border:1px solid #111;padding:18px"><p><strong>${esc(o.code)}</strong> — ${esc(o.status)}</p><p class="note">${esc(o.date)} · ${money(o.totalCents)} · ${esc(o.payment === "pix" ? "Pix (teste)" : "Cartão (teste)")}</p><p style="margin-top:8px">${o.items.map(i => esc(i.name) + " " + esc(i.size) + "/" + esc(i.color) + " x" + i.qty).join("<br>")}</p></div>` : '<p style="color:var(--red)">Pedido não encontrado neste navegador. Confira o código e o e-mail.</p>';
+      });
+      $("#accountForm").addEventListener("submit", e => { e.preventDefault(); account = { name: $("#acName").value.trim(), email: $("#acEmail").value.trim(), phone: $("#acPhone").value.trim() }; store.set("account", account); renderAccount(); toast("Conta salva neste navegador.") });
+      $("#newsForm").addEventListener("submit", e => { e.preventDefault(); const em = $("#newsEmail").value.trim().toLowerCase(); if (!/.+@.+\..+/.test(em)) { $("#newsMsg").textContent = "Informe um e-mail válido."; return } if (!newsletter.includes(em)) { newsletter.push(em); store.set("newsletter", newsletter) } $("#newsMsg").textContent = "Inscrição salva neste navegador. Obrigado!"; $("#newsEmail").value = "" });
+      $("#adminLoginForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const pw = $("#adminPw").value, stored = store.get("adminPw", null), msg = $("#adminPwMsg");
+        if (pw.length < 6) { msg.textContent = "A senha precisa ter ao menos 6 caracteres."; return }
+        if (!stored) { store.set("adminPw", hashPw(pw)); adminAuthed = true; msg.textContent = "Senha local criada." }
+        else if (hashPw(pw) === stored) { adminAuthed = true; msg.textContent = "" }
+        else { msg.textContent = "Senha incorreta."; return }
+        renderAdmin();
+      });
+      $$("[data-atab]").forEach(b => b.onclick = () => { adminTab = b.dataset.atab; renderAdmin() });
+      $("#adminLogout").onclick = () => { adminAuthed = false; $("#adminPanel").hidden = true; $("#adminLoginBox").hidden = false; $("#adminPw").value = "" };
+      $("#adminReset").onclick = () => { if (!confirm("Restaurar o catálogo padrão? Produtos editados neste navegador serão substituídos.")) return; products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)); settings = Object.assign({}, DEFAULT_SETTINGS); saveProducts(); saveSettings(); applySettings(); renderFilters(); renderCatalog(); renderAdmin(); toast("Catálogo padrão restaurado.") };
+      $("#adminChangePw").onclick = () => { if (!confirm("Remover a senha local atual? Você criará uma nova no próximo acesso.")) return; localStorage.removeItem("eden_adminPw"); adminAuthed = false; $("#adminPanel").hidden = true; $("#adminLoginBox").hidden = false };
+    }
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+
+</html>
