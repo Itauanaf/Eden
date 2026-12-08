@@ -2231,7 +2231,18 @@
       const m = (settings.marquee + " ").repeat(2); $("#marqueeTrack").textContent = m + " " + m;
       $$(".freeAboveLabel2").forEach(e => e.textContent = money(settings.freeAboveCents));
     }
-    function init() {
+    async function loadRemoteCatalog() {
+      const base = "https://bjdxlcnclusbdeninrzn.supabase.co/rest/v1";
+      const key = "sb_publishable_7J_M74rB24ljzkIrvvI9zg_TO39BZlT";
+      const headers = { apikey: key, Authorization: "Bearer " + key };
+      const response = await fetch(base + "/products?select=*,variants(color,size,stock)&order=sort", { headers });
+      if (!response.ok) throw new Error("Não foi possível carregar o catálogo.");
+      const rows = await response.json();
+      products = rows.map(p => ({ ...p, bibleRef: p.bible_ref, priceCents: p.price_cents,
+        compareAtCents: p.compare_at_cents, printKey: p.print_key, imageUrl: p.image_url }));
+    }
+    async function init() {
+      try { await loadRemoteCatalog() } catch (e) { console.error(e); }
       applySettings(); renderFilters(); renderCatalog(); updateBagUI(); renderAccount();
       // Header contrast: absolute header scrolls away; toggle color while over the dark hero.
       const header = $("#siteHeader");
@@ -2257,7 +2268,7 @@
       $("#goCheckout").onclick = () => { if (!cart.length) { toast("Sacola vazia."); return } closeBag(); showView("checkout") };
       $$('input[name="pay"]').forEach(r => r.addEventListener("change", () => { $("#cardFields").hidden = document.querySelector('input[name="pay"]:checked').value !== "card" }));
       $("#coFreight").addEventListener("change", renderCheckout);
-      $("#checkoutForm").addEventListener("submit", e => {
+      $("#checkoutForm").addEventListener("submit", async e => {
         e.preventDefault();
         const err = $("#checkoutError"); err.textContent = "";
         if (!cart.length) { err.textContent = "Sacola vazia."; return }
@@ -2266,20 +2277,36 @@
         if (!name || !email || !/.+@.+\..+/.test(email) || cep.length !== 8 || !addr || !num || !city) { err.textContent = "Preencha nome, e-mail válido, CEP com 8 dígitos, endereço, número e cidade/UF."; return }
         const pay = document.querySelector('input[name="pay"]:checked').value;
         if (pay === "card") { const cn = $("#cardNum").value.replace(/\D/g, ""); if (cn.length < 12) { err.textContent = "Informe um número de cartão de teste válido (mínimo 12 dígitos)."; return } }
-        const sub = cartSubtotal(), disc = discountCents(sub), fr = freightCents(), total = sub - disc + fr;
-        const code = "EDEN-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+        const submit = $("#checkoutForm button[type='submit']");
+        submit.disabled = true;
+        let result;
+        try {
+          const key = "sb_publishable_7J_M74rB24ljzkIrvvI9zg_TO39BZlT";
+          const response = await fetch("https://bjdxlcnclusbdeninrzn.supabase.co/rest/v1/rpc/eden_checkout_test", {
+            method: "POST", headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
+            body: JSON.stringify({ p_name: name, p_email: email, p_phone: $("#coPhone").value.trim(), p_cep: cep,
+              p_address: addr + " " + num + ", " + city, p_freight: $("#coFreight").value, p_payment: pay,
+              p_items: cart.map(i => ({ id: i.id, color: i.color, size: i.size, qty: i.qty })), p_coupon: appliedCoupon })
+          });
+          if (!response.ok) throw new Error("Não foi possível confirmar o pedido. Confira o estoque e tente novamente.");
+          result = await response.json();
+        } catch (error) {
+          err.textContent = error.message || "Falha de conexão. Tente novamente.";
+          submit.disabled = false;
+          return;
+        }
+        const code = result.code, total = result.totalCents;
         const items = cart.map(i => { const p = getProduct(i.id); return { id: i.id, name: p.name, color: i.color, size: i.size, qty: i.qty, priceCents: p.priceCents } });
-        // Decrement local stock
-        items.forEach(it => { const p = getProduct(it.id); const v = p.variants.find(v => v.color === it.color && v.size === it.size); if (v) v.stock = Math.max(0, v.stock - it.qty) });
-        const order = { code, name, email, phone: $("#coPhone").value.trim(), cep, address: addr + " " + num + ", " + city, status: "Pendente", subtotalCents: sub, discountCents: disc, shippingCents: fr, totalCents: total, coupon: appliedCoupon, payment: pay, date: new Date().toLocaleString("pt-BR"), items };
-        orders.push(order); saveOrders(); saveProducts();
-        if (!customers.find(c => c.email.toLowerCase() === email.toLowerCase())) { customers.push({ name, email, phone: order.phone }); saveCustomers() }
-        account = { name, email, phone: order.phone }; store.set("account", account);
+        orders.push({ code, name, email, payment: pay, status: "Pendente", totalCents: total, date: new Date().toLocaleString("pt-BR"), items });
+        saveOrders();
+        account = { name, email, phone: $("#coPhone").value.trim() }; store.set("account", account);
         cart = []; appliedCoupon = null; store.set("coupon", null); saveCart(); updateBagUI();
         $("#orderDone").hidden = false; $("#orderDoneText").textContent = "Código " + code + " · Total " + money(total) + " · Pagamento: " + (pay === "pix" ? "Pix (teste)" : "Cartão (teste)") + ". Guarde o código e o e-mail para rastrear o pedido.";
         if (pay === "pix") { const pix = "00020126580014BR.GOV.BCB.PIX0136EDEN-TESTE-" + code + "520400005303986540" + (total / 100).toFixed(2) + "5802BR5913EDEN TESTE6009SAO PAULO62070503***6304TEST"; $("#pixCode").hidden = false; $("#pixCode").textContent = pix; $("#copyPix").hidden = false; $("#copyPix").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(pix); toast("Código Pix (teste) copiado.") } }
         else { $("#pixCode").hidden = true; $("#copyPix").hidden = true }
-        $("#checkoutForm").reset(); renderCheckout(); window.scrollTo({ top: 0 });
+        $("#checkoutForm").reset(); submit.disabled = false;
+        try { await loadRemoteCatalog(); renderCatalog(); } catch (e) { console.error(e); }
+        renderCheckout(); window.scrollTo({ top: 0 });
       });
       $("#trackForm").addEventListener("submit", e => {
         e.preventDefault();
