@@ -70,4 +70,5 @@ begin
 end;
 $$;
 revoke all on function public.eden_checkout_test(text,text,text,text,text,text,text,jsonb,text) from public;
-grant execute on function public.eden_checkout_test(text,text,text,text,text,text,text,jsonb,text) to anon, authenticated;
+-- O acesso público permanece desabilitado até existir um backend protegido.
+revoke execute on function public.eden_checkout_test(text,text,text,text,text,text,text,jsonb,text) from anon, authenticated;

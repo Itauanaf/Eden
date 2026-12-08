@@ -1657,10 +1657,9 @@
     <div class="view" id="view-checkout">
       <section class="block wrap" style="padding-top:110px">
         <div class="sec-head">
-          <h2>Checkout</h2><span class="num">Ambiente de testes</span>
+          <h2>Checkout</h2><span class="num">Finalização pelo WhatsApp</span>
         </div>
-        <div class="test-banner"><strong>MODO DE TESTE.</strong> Nenhuma cobrança real é feita. Pix e cartão são
-          simulados neste arquivo. Não informe dados reais de cartão.</div>
+        <div class="test-banner">Seu pedido será enviado pelo WhatsApp. A loja confirmará disponibilidade, entrega e pagamento na conversa.</div>
         <div class="detail-grid">
           <form id="checkoutForm" novalidate>
             <h3
@@ -1672,8 +1671,6 @@
               <div class="field"><label for="coEmail">E-mail *</label><input id="coEmail" type="email" required
                   autocomplete="email"></div>
               <div class="field"><label for="coPhone">Telefone</label><input id="coPhone" autocomplete="tel"></div>
-              <div class="field"><label for="coCpf">CPF</label><input id="coCpf" inputmode="numeric"
-                  placeholder="Somente números (teste)"></div>
             </div>
             <h3
               style="font-family:'Barlow Condensed',sans-serif;font-size:24px;text-transform:uppercase;margin:18px 0 14px">
@@ -1697,21 +1694,10 @@
             </div>
             <h3
               style="font-family:'Barlow Condensed',sans-serif;font-size:24px;text-transform:uppercase;margin:18px 0 14px">
-              03 — Pagamento (teste)</h3>
-            <div class="field"><label><input type="radio" name="pay" value="pix" checked> Pix (teste)</label><br>
-              <label><input type="radio" name="pay" value="card"> Cartão (teste)</label>
-            </div>
-            <div id="cardFields" hidden>
-              <div class="field"><label for="cardNum">Número do cartão (teste)</label><input id="cardNum"
-                  inputmode="numeric" placeholder="0000 0000 0000 0000"></div>
-              <div class="form-grid">
-                <div class="field"><label for="cardExp">Validade</label><input id="cardExp" placeholder="MM/AA"></div>
-                <div class="field"><label for="cardCvv">CVV</label><input id="cardCvv" inputmode="numeric"
-                    placeholder="000"></div>
-              </div>
-            </div>
+              03 — Pagamento</h3>
+            <p class="note" style="margin-bottom:14px">O pagamento será combinado diretamente com a loja pelo WhatsApp.</p>
             <p id="checkoutError" role="alert" style="color:var(--red);font-size:14px;margin-bottom:10px"></p>
-            <button class="btn red" type="submit">Confirmar pedido (teste)</button>
+            <button class="btn red" type="submit">Continuar no WhatsApp</button>
             <button class="btn line" type="button" data-nav="home" style="margin-top:10px">Continuar comprando</button>
           </form>
           <div>
@@ -2266,47 +2252,27 @@
       $("#bagCouponBtn").onclick = () => { if (applyCoupon($("#bagCoupon").value, $("#bagCouponMsg"))) $("#bagCouponMsg").textContent = "Cupom aplicado." };
       $("#coCouponBtn").onclick = () => applyCoupon($("#coCoupon").value, $("#coCouponMsg"));
       $("#goCheckout").onclick = () => { if (!cart.length) { toast("Sacola vazia."); return } closeBag(); showView("checkout") };
-      $$('input[name="pay"]').forEach(r => r.addEventListener("change", () => { $("#cardFields").hidden = document.querySelector('input[name="pay"]:checked').value !== "card" }));
       $("#coFreight").addEventListener("change", renderCheckout);
-      $("#checkoutForm").addEventListener("submit", async e => {
+      $("#checkoutForm").addEventListener("submit", e => {
         e.preventDefault();
         const err = $("#checkoutError"); err.textContent = "";
-        if (!cart.length) { err.textContent = "Sacola vazia."; return }
-        const name = $("#coName").value.trim(), email = $("#coEmail").value.trim(), cep = $("#coCep").value.replace(/\D/g, ""),
-          addr = $("#coAddress").value.trim(), num = $("#coNumber").value.trim(), city = $("#coCity").value.trim();
-        if (!name || !email || !/.+@.+\..+/.test(email) || cep.length !== 8 || !addr || !num || !city) { err.textContent = "Preencha nome, e-mail válido, CEP com 8 dígitos, endereço, número e cidade/UF."; return }
-        const pay = document.querySelector('input[name="pay"]:checked').value;
-        if (pay === "card") { const cn = $("#cardNum").value.replace(/\D/g, ""); if (cn.length < 12) { err.textContent = "Informe um número de cartão de teste válido (mínimo 12 dígitos)."; return } }
-        const submit = $("#checkoutForm button[type='submit']");
-        submit.disabled = true;
-        let result;
-        try {
-          const key = "sb_publishable_7J_M74rB24ljzkIrvvI9zg_TO39BZlT";
-          const response = await fetch("https://bjdxlcnclusbdeninrzn.supabase.co/rest/v1/rpc/eden_checkout_test", {
-            method: "POST", headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
-            body: JSON.stringify({ p_name: name, p_email: email, p_phone: $("#coPhone").value.trim(), p_cep: cep,
-              p_address: addr + " " + num + ", " + city, p_freight: $("#coFreight").value, p_payment: pay,
-              p_items: cart.map(i => ({ id: i.id, color: i.color, size: i.size, qty: i.qty })), p_coupon: appliedCoupon })
-          });
-          if (!response.ok) throw new Error("Não foi possível confirmar o pedido. Confira o estoque e tente novamente.");
-          result = await response.json();
-        } catch (error) {
-          err.textContent = error.message || "Falha de conexão. Tente novamente.";
-          submit.disabled = false;
-          return;
+        if (!cart.length) { err.textContent = "Sua sacola est? vazia."; return }
+        const name = $("#coName").value.trim(), email = $("#coEmail").value.trim();
+        const cep = $("#coCep").value.replace(/\D/g, ""), addr = $("#coAddress").value.trim();
+        const num = $("#coNumber").value.trim(), city = $("#coCity").value.trim();
+        if (!name || !/.+@.+\..+/.test(email) || cep.length !== 8 || !addr || !num || !city) {
+          err.textContent = "Preencha nome, e-mail v?lido, CEP, endere?o, n?mero e cidade/UF."; return;
         }
-        const code = result.code, total = result.totalCents;
-        const items = cart.map(i => { const p = getProduct(i.id); return { id: i.id, name: p.name, color: i.color, size: i.size, qty: i.qty, priceCents: p.priceCents } });
-        orders.push({ code, name, email, payment: pay, status: "Pendente", totalCents: total, date: new Date().toLocaleString("pt-BR"), items });
-        saveOrders();
-        account = { name, email, phone: $("#coPhone").value.trim() }; store.set("account", account);
-        cart = []; appliedCoupon = null; store.set("coupon", null); saveCart(); updateBagUI();
-        $("#orderDone").hidden = false; $("#orderDoneText").textContent = "Código " + code + " · Total " + money(total) + " · Pagamento: " + (pay === "pix" ? "Pix (teste)" : "Cartão (teste)") + ". Guarde o código e o e-mail para rastrear o pedido.";
-        if (pay === "pix") { const pix = "00020126580014BR.GOV.BCB.PIX0136EDEN-TESTE-" + code + "520400005303986540" + (total / 100).toFixed(2) + "5802BR5913EDEN TESTE6009SAO PAULO62070503***6304TEST"; $("#pixCode").hidden = false; $("#pixCode").textContent = pix; $("#copyPix").hidden = false; $("#copyPix").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(pix); toast("Código Pix (teste) copiado.") } }
-        else { $("#pixCode").hidden = true; $("#copyPix").hidden = true }
-        $("#checkoutForm").reset(); submit.disabled = false;
-        try { await loadRemoteCatalog(); renderCatalog(); } catch (e) { console.error(e); }
-        renderCheckout(); window.scrollTo({ top: 0 });
+        if (cart.some(i => !getProduct(i.id))) { err.textContent = "Um produto da sacola n?o est? dispon?vel. Remova-o para continuar."; return; }
+        const items = cart.map(i => { const p = getProduct(i.id); return p.name + " ? " + i.color + ", " + i.size + ", " + i.qty + "x ? " + money(p.priceCents * i.qty) });
+        const subtotal = cartSubtotal();
+        const lines = ["Ol?! Gostaria de fazer um pedido na EDEN.", "", ...items, "", "Subtotal estimado: " + money(subtotal),
+          appliedCoupon ? "Cupom informado: " + appliedCoupon : "", "Entrega: " + $("#coFreight").selectedOptions[0].text,
+          "Frete, disponibilidade e pagamento a confirmar com a loja.", "", "Nome: " + name, "E-mail: " + email,
+          "Telefone: " + $("#coPhone").value.trim(), "CEP: " + cep, "Endere?o: " + addr + ", " + num + " ? " + city].filter(Boolean);
+        const link = "https://wa.me/5587988501105?text=" + encodeURIComponent(lines.join("\n"));
+        window.open(link, "_blank", "noopener,noreferrer");
+        err.textContent = "A conversa foi aberta. Envie a mensagem no WhatsApp para solicitar o pedido.";
       });
       $("#trackForm").addEventListener("submit", e => {
         e.preventDefault();
