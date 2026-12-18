@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EDEN — VISTA A SUA FÉ. | Christian Streetwear</title>
+  <title>EDEN | Christian Streetwear</title>
   <meta name="description"
     content="EDEN — Christian Streetwear. Camisetas com estampas cristãs. DROP 001 — THE BEGINNING. FÉ. PROPÓSITO. IDENTIDADE.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
     :root {
       --black: #111111;
       --off: #F1F0EC;
-      --red: #bf211b;
+      --red: #C40000;
       --gray: #595959;
       --white: #FFFFFF;
       --line: #111111;
@@ -253,7 +253,7 @@
     }
 
     .cta:hover {
-      background: #c81f19
+      background: var(--red)
     }
 
     .cta.ghost {
@@ -1010,7 +1010,7 @@
     }
 
     /* Busca compacta no cabeçalho */
-    #searchOpen { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px }
+    #searchOpen { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px }
     #searchOpen[aria-expanded=true] { border-bottom-color:var(--red) }
     #searchPanel {
       position:absolute; top:100%; right:28px; width:min(420px,calc(100% - 32px));
@@ -1130,7 +1130,28 @@
       inset: 0;
       width: auto;
       opacity: 1;
-      background: linear-gradient(90deg, #111 0%, #111 37%, transparent 65%), url('imagens/secoes/hero.jpg') right 25%/auto 130% no-repeat
+      background: url('imagens/aguas-vivas-hero-frente.webp') center top/cover no-repeat
+    }
+
+    @media(min-width:801px) {
+      .hero {
+        display:grid;
+        grid-template-columns:38% 62%;
+        height:auto;
+        min-height:0;
+        max-height:none;
+        padding:76px 0 0;
+        background:var(--off);
+        color:var(--black)
+      }
+      .hero .hero-art { position:relative; grid-area:1/2; min-height:30vw }
+      .hero-intro { grid-area:1/1; padding:3vw 1.75vw 1.5vw }
+      .hero h1#heroTitle { font-size:7.65vw; line-height:.94; letter-spacing:-.055em; max-width:none }
+      .hero .hero-intro p.sub { color:inherit }
+      .hero .hero-word { grid-column:1/-1; margin:0; padding:2.6vw 2%; background:var(--black); color:var(--off); font-size:24vw }
+      .hero .hero-meta { grid-column:1/-1; padding-inline:2% }
+      .hero .hero-intro .kicker { color:var(--red) }
+      .site-header#siteHeader:not(.on-light) { color:var(--black); background:var(--off) }
     }
 
     .hero> :not(.hero-art) {
@@ -1234,8 +1255,8 @@
     }
 
     .campaign-grid {
-      grid-template-columns: 1fr .8fr;
-      gap: 8%
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 3vw 1vw
     }
 
     .campaign h2 {
@@ -1256,15 +1277,14 @@
       border-color: #111 !important
     }
 
-    .campaign-image {
-      width: 100%
-    }
 
-    .campaign-photos {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 16px;
-      align-items: center
+    .detail-photo { position:relative; background:#111 }
+    .detail-photo img { display:block; width:100%; height:43vw; object-fit:cover }
+    .detail-photo figcaption { position:absolute; bottom:12px; left:2%; color:white; background:#111; padding:4px; font:10px 'IBM Plex Mono',monospace; text-transform:uppercase }
+    @media(max-width:800px) {
+
+      .campaign .campaign-grid { gap:24px }
+      .detail-photo img { height:64vw; object-position:75% center }
     }
 
     .campaign-photos figure {
@@ -1336,6 +1356,8 @@
     }
 
     .manifesto-image {
+      object-position: 84% center;
+      mask-image: linear-gradient(to right, transparent, black 12%);
       width: 100%;
       height: 100%;
       min-height: 450px;
@@ -1357,7 +1379,7 @@
       }
 
       .hero-art {
-        background: linear-gradient(90deg, rgba(0, 0, 0, .85), rgba(0, 0, 0, .15)), url('imagens/secoes/hero.jpg') 62% center/cover
+        background: linear-gradient(90deg, rgba(0, 0, 0, .85), rgba(0, 0, 0, .15)), url('imagens/aguas-vivas-hero-frente.webp') 62% center/cover
       }
 
       .hero h1 {
@@ -1384,6 +1406,7 @@
       }
 
       .manifesto-image {
+        mask-image: linear-gradient(to bottom, transparent, black 4%);
         min-height: 260px;
         max-height: 420px
       }
@@ -1446,7 +1469,7 @@
     select:focus-visible,
     textarea:focus-visible,
     [tabindex]:focus-visible {
-      outline: 3px solid #e52b24;
+      outline: 3px solid var(--red);
       outline-offset: 3px
     }
 
@@ -1461,7 +1484,7 @@
     }
 
     .campaign .kicker {
-      color: #a91c17
+      color: var(--red)
     }
 
     .foot-grid h2 {
@@ -1618,7 +1641,7 @@
     .prod input:focus-visible + span { outline:3px solid var(--red); outline-offset:2px }
     .prod :disabled + span { background:transparent; border-style:dashed; color:#595959; text-decoration:line-through }
     .prod input:disabled { cursor:not-allowed }
-    .availability { margin:0 0 10px; color:#97201c; min-height:1.4em; font-size:0.9375rem }
+    .availability { margin:0 0 10px; color:var(--red); min-height:1.4em; font-size:0.9375rem }
     .add-item { background:#151515; color:white; margin-top:auto; font-size:1rem; font-weight:600; min-height:48px; border-radius:4px }
     .add-item:hover { background:var(--red) }
     .add-item:disabled { background:#595959; cursor:not-allowed }
@@ -1665,9 +1688,9 @@
     #coTotals .co-total { font-weight:700; font-size:1.35rem; border-top:1px solid #222; margin-top:6px; padding-top:12px }
     #coFreightHint { margin-top:6px }
     #coCouponMsg:not(:empty), #checkoutError:not(:empty) { padding-bottom:12px }
-    #checkoutError:not(:empty) { margin-top:12px; color:#9c1916 }
+    #checkoutError:not(:empty) { margin-top:12px; color:var(--red) }
     #coSubmit { margin-top:16px }
-    #coSubmit:hover { background:#a61d18 }
+    #coSubmit:hover { background:var(--red) }
     @media(max-width:900px) {
       .checkout { max-width:640px; padding-top:70px }
       .checkout-layout { grid-template-columns:minmax(0,1fr); gap:14px }
@@ -1703,7 +1726,7 @@
     </nav>
     <a class="logo" href="#" data-nav="home">EDEN <small>STREETWEAR</small></a>
     <nav class="h-right" aria-label="Pesquisa, favoritos e sacola">
-      <button class="h-link" id="searchOpen" aria-controls="searchPanel" aria-expanded="false" aria-label="Pesquisa"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Pesquisa</button>
+      <button class="h-link" id="searchOpen" aria-controls="searchPanel" aria-expanded="false" aria-label="Pesquisa"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
       <form id="searchPanel" role="search" aria-label="Pesquisar no catálogo" hidden>
         <div class="search-box">
           <button id="searchGo" type="submit" aria-label="Buscar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
@@ -1787,7 +1810,7 @@
       </section>
 
       <section class="block campaign" aria-label="Campanha editorial">
-        <div class="wrap campaign-grid">
+        <div class="wrap campaign-grid campaign-photos">
           <div>
             <p class="kicker">Campanha — 001</p>
             <h2>FAITH IS<br>NOT A<br><span class="r">TREND.</span></h2>
@@ -1795,24 +1818,17 @@
               carregamos.</p>
             <a class="cta ghost" href="#catalogo">Conhecer a coleção ↗</a>
           </div>
-          <div class="campaign-photos">
-            <figure><img src="imagens/secoes/referencias-enviadas/fig01-costas-separada.png"
-                alt="Dois modelos de costas usando camisetas em um terraço" loading="lazy">
-              <figcaption>Fig. 01 — Costas</figcaption>
-            </figure>
-            <figure><img src="imagens/secoes/referencias-enviadas/fig02-rua-separada.png"
-                alt="Modelo usando camiseta branca em uma rua" loading="lazy">
-              <figcaption>Fig. 02 — Rua</figcaption>
-            </figure>
-          </div>
+          <figure><img src="imagens/aguas-vivas-campanha-dupla.webp" alt="Camiseta branca Águas Vivas de frente e de costas" loading="lazy">
+            <figcaption>Fig. 01 — Águas Vivas, frente e costas</figcaption>
+          </figure>
         </div>
       </section>
 
       <section class="collection-story" aria-label="Coleção The Beginning">
-        <img src="imagens/secoes/referencias-enviadas/fig02-rua-separada.png"
-          alt="Modelo vestindo camiseta branca nas ruas da cidade" loading="lazy">
+        <img src="imagens/aguas-vivas-trio-secao.webp"
+          alt="Três modelos mostram a frente e as costas da camiseta branca Águas Vivas e a frente da versão preta" loading="lazy">
         <div class="collection-copy">
-          <p class="kicker" style="color:#ff837d">Coleção — 001</p>
+          <p class="kicker" style="color:var(--red)">Coleção — 001</p>
           <h2>THE<br>BEGINNING</h2>
           <p>Seis estampas. Um começo. De volta à essência: fé expressa em cada peça.</p><a class="cta"
             href="#catalogo">Ver o drop ↗</a>
@@ -1829,10 +1845,14 @@
               com propósito, chamados para viver de volta à essência — fé, propósito e identidade, todos os dias, em
               cada lugar.</p>
             <p class="ref">GÊNESIS 1:27 &nbsp;·&nbsp; CREATED WITH PURPOSE.</p>
-          </div><img class="manifesto-image" src="imagens/secoes/manifesto.jpg" alt="Modelos vestindo camisetas EDEN"
+          </div><img class="manifesto-image" src="imagens/manifesto-costas-preta.webp" alt="Costas da camiseta preta Águas Vivas sobre fundo vermelho"
             loading="lazy">
         </div>
       </section>
+      <figure class="detail-photo">
+        <img src="imagens/rodape-detalhe-costas.webp" alt="Detalhe da estampa azul Águas Vivas na camiseta branca" loading="lazy">
+        <figcaption>Águas Vivas — Detalhe das costas</figcaption>
+      </figure>
     </div>
 
     <!-- ============ PRODUCT VIEW ============ -->
@@ -2094,7 +2114,7 @@
     function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3200) }
     /* ===== Original SVG tee art per printKey ===== */
     function printArt(p, view, dark) {
-      const ink = dark ? "#F1F0EC" : "#111111", red = "#E52B24";
+      const ink = dark ? "#F1F0EC" : "#111111", red = "var(--red)";
       const big = (t, y, s, fill) => `<text x="200" y="${y}" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="${s}" fill="${fill || ink}" letter-spacing="1">${t}</text>`;
       const sm = (t, y, s, fill) => `<text x="200" y="${y}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="${s}" fill="${fill || ink}" letter-spacing="3">${t}</text>`;
       const cross = (x, y, s, fill) => `<g fill="${fill || ink}"><rect x="${x - s * 0.18}" y="${y - s}" width="${s * 0.36}" height="${s * 2}"/><rect x="${x - s * 0.7}" y="${y - s * 0.45}" width="${s * 1.4}" height="${s * 0.36}"/></g>`;
