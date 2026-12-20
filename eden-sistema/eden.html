@@ -3300,6 +3300,14 @@
                 required minlength="6" aria-describedby="adminHint adminPwMsg" autocomplete="current-password"></div>
             <button class="btn" type="submit" id="adminPwBtn">Entrar</button>
           </form>
+          <form id="factorForm" hidden>
+            <p id="factorHint"></p>
+            <img id="factorQR" hidden width="220" height="220" alt="Cadastro no aplicativo autenticador">
+            <div class="field"><label for="factorCode">Código do autenticador</label>
+              <input id="factorCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></div>
+            <button class="btn" type="submit">Validar código</button>
+            <button class="btn" type="button" id="cancelFactor">Cancelar</button>
+          </form>
           <p id="adminPwMsg" role="alert" style="color:var(--red);font-size:14px;margin-top:8px"></p>
         </div>
         <div id="adminPanel" hidden>
@@ -3858,7 +3866,10 @@
     }
     /* ===== Views / navigation ===== */
     function showView(name) {
+      /* PRIVADO */
+      if (name !== "admin" && location.pathname==="/api/gestao") { logoutAdmin(); location.replace("/eden-sistema/eden.html"); return; }
       if (name !== "admin" && token) logoutAdmin();
+      /* FIM PRIVADO */
       closeDialog(false);
       $("#siteHeader").classList.toggle("on-light", name !== "home");
       $$(".view").forEach(v => v.classList.remove("active"));
@@ -3867,7 +3878,10 @@
       if (name === "checkout") {
         $("#toast").classList.remove("show");
         renderCheckout();
-      } if (name === "favorites") renderFavorites(); if (name === "admin") renderAdminGate();
+      } if (name === "favorites") renderFavorites();
+      /* PRIVADO */
+      if (name === "admin") renderAdminGate();
+      /* FIM PRIVADO */
       window.scrollTo({ top: 0 });
     }
     document.addEventListener("click", e => {
@@ -4018,6 +4032,7 @@
       bindCards($("#favoritesGrid"));
     }
 
+    /* PRIVADO */
     /* Administração */
     let adminAuthed = false, adminTab = "overview";
     function renderAdminGate() { $("#adminPwMsg").textContent = ""; }
@@ -4140,6 +4155,7 @@
         },productVisibility(p.active,p.variants.some(v=>v.stock>0)));
       };
     }
+    /* FIM PRIVADO */
     /* ===== Init / events ===== */
     const track = $("#marqueeTrack"), message = $("#marqueeText");
     // Repetir uma frase além da largura visível evita lacunas no reinício.
@@ -4206,7 +4222,9 @@
       };
       $("#coEdit").onclick = openBag;
       $("#goCheckout").onclick = () => { if (!cart.length) { toast("Sacola vazia."); return } closeBag(); showView("checkout") };
+      /* PRIVADO */
       setupAdminUpdates();
+      /* FIM PRIVADO */
       $("#coFreight").addEventListener("change", renderCheckout);
       $("#checkoutForm").addEventListener("input", () => $("#checkoutError").replaceChildren());
       $("#checkoutForm").addEventListener("submit", e => {
@@ -4247,17 +4265,21 @@
         try { await rpc("news",{e:$("#newsEmail").value}); $("#newsMsg").textContent="Inscrição confirmada!"; e.target.reset(); }
         catch { $("#newsMsg").textContent="Não foi possível salvar. Tente novamente."; }
       };
+      /* PRIVADO */
       $("#adminLoginForm").onsubmit=loginAdmin;
+      $("#factorForm").onsubmit=confirmFactor;
+      $("#cancelFactor").onclick=logoutAdmin;
       $("#adminRefresh").onclick=()=>adminAction(()=>{});
       setupDashboard();
       $("#adminLogout").onclick=logoutAdmin;
       function openAdminFromHash() {
-        if (location.hash !== "#admin") return;
+        if (location.hash !== "#admin" && location.pathname!=="/api/gestao") return;
         showView("admin");
-        history.replaceState(history.state, "", "#");
+        history.replaceState(history.state, "", location.pathname);
       }
       window.addEventListener("hashchange", openAdminFromHash);
       openAdminFromHash();
+      /* FIM PRIVADO */
     }
     document.addEventListener("DOMContentLoaded", init);
   </script>

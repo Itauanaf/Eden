@@ -12,6 +12,10 @@ const {chromium}=require("playwright-core"),assert=require("node:assert/strict")
    if(path.startsWith("/storage/v1/object/public/"))return route.fulfill({path:__dirname+"/../eden-sistema/imagens/produto-preta-frente.webp"});
    if(path.endsWith("eden_product"))products[0].image_url=r.postDataJSON().p.imageUrl;
    calls.push([path,r.postData()]);
+   if(path.endsWith("eden_member"))return route.fulfill({json:true});
+   if(path.endsWith("/factors"))return route.fulfill({json:{id:"mock",totp:{qr_code:'<svg xmlns="http://www.w3.org/2000/svg"/>'}}});
+   if(path.endsWith("/challenge"))return route.fulfill({json:{id:"desafio"}});
+   if(path.endsWith("/verify"))return route.fulfill({json:{access_token:"verificado",expires_in:3600}});
    const result=path.includes("/token")?{access_token:"fake",expires_in:3600}:path.endsWith("/products")?products:path.endsWith("eden_admin")?true:path.endsWith("eden_checkout")?{code:"EDEN-TEST",totalCents:9990}:[];
    return route.fulfill({json:result});
  });
@@ -20,6 +24,9 @@ const {chromium}=require("playwright-core"),assert=require("node:assert/strict")
  await page.fill("#adminEmail","teste@example.org");await page.fill("#adminPw","example-test");
  assert.equal(await page.isVisible("#siteHeader"),false);
  await page.click("#adminPwBtn");
+ await page.waitForSelector("#factorQR");
+ assert.equal(await page.isVisible("#adminPanel"),false);
+ await page.fill("#factorCode","123456");await page.click("#factorForm button[type=submit]");
  await page.waitForSelector(".dash-ring");
  assert.equal(await page.locator(".dash-kpis strong").nth(1).textContent(),"0");
  await page.evaluate(()=>{

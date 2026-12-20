@@ -11,8 +11,11 @@ const read=name=>require("fs").readFileSync(__dirname+"/"+name,"utf8");
   await db.exec(read("verificar.cjs").split("await db.exec(`")[1].split("`);")[0]);
   await db.exec(read("loja.sql").split("create extension")[0]+"commit;");
   await db.exec(read("entrega-local.sql"));
+  await db.exec(read("protecao.sql"));
   const id=crypto.randomUUID();
   await db.exec(`insert into auth.users values('${id}'); insert into eden_private.admins values('${id}');
+    insert into auth.sessions values('${id}','${id}',null);
+    insert into auth.mfa_factors values('${id}','totp','verified');
     insert into coupons(code,percent) values('REGIAO',10);`);
   const query=async(sql,args)=> (await db.query(sql,args)).rows;
   const page=await browser.newPage({viewport:{width:375,height:812}});
@@ -28,7 +31,11 @@ const read=name=>require("fs").readFileSync(__dirname+"/"+name,"utf8");
     let data;
     if(name==="products") data=await query("select p.*, (select json_agg(v) from variants v where product_id=p.id) variants from products p where p.active order by sort");
     else if(name==="settings") data=await query("select * from settings");
-    else if(name==="token") data={access_token:"teste",expires_in:3600};
+    else if(name==="token"){await db.exec("set test.aal='aal1'");data={access_token:"teste",expires_in:3600,user:{factors:[{id:"mock",status:"verified",factor_type:"totp"}]}}}
+    else if(name==="eden_member")data=true;
+    else if(name==="challenge")data={id:"teste"};
+    else if(name==="verify"){await db.exec("set test.aal='aal2'");data={access_token:"verificado",expires_in:3600}}
+    else if(name==="logout")data={};
     else if(name==="orders") data=await query("select o.*, (select json_agg(i) from order_items i where order_id=o.id) order_items from orders o order by id desc");
     else if(["customers","coupons","newsletter"].includes(name)) data=await query("select * from "+name);
     else if(["eden_checkout","eden_track","eden_status","eden_admin","eden_coupon"].includes(name)){
@@ -66,12 +73,15 @@ const read=name=>require("fs").readFileSync(__dirname+"/"+name,"utf8");
     await page.fill("#trCode",code);await page.fill("#trEmail","teste@example.invalid");
     await page.click("#trackForm button");await page.waitForSelector("#trackResult strong");
     assert.match(await page.textContent("#trackResult"),/Pendente/);
-    await db.exec(`reset role;set test.uid='${id}'; set role authenticated`);
+    await db.exec(`reset role;set test.uid='${id}';set test.aal='aal1';set role authenticated`);
+    assert.equal((await query("select * from orders")).length,0);
+    await db.exec("set test.aal='aal2'");
     const o=(await query("select * from orders where code=$1",[code]))[0];
     assert.equal(o.address.method,mode);assert.equal(o.shipping_cents,0);
     assert.equal(o.total_cents,mode==="local"?8991:9990);
     await page.setViewportSize({width:1280,height:800});
     await page.goto(url+"#admin");await page.fill("#adminEmail","teste@example.invalid");await page.fill("#adminPw","senha-teste");await page.click("#adminPwBtn");
+    await page.fill("#factorCode","123456");await page.click("#factorForm button[type=submit]");
     await page.click('[data-atab="orders"]');
     page.on("dialog",dismiss);
     async function dismiss(dialog){await dialog.accept()}

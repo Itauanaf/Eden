@@ -18,7 +18,9 @@ async function api(path, method = "GET", body, auth = token) {
   const res = await fetch(url, {headers, method, body:file ? body : JSON.stringify(body), signal:AbortSignal.timeout(file ? 60000 : 12000)});
   const raw = await res.text();
   if (!res.ok) {
+    /* PRIVADO */
     if (res.status===401 && auth && token===auth) logoutAdmin();
+    /* FIM PRIVADO */
     const detail = JSON.parse(raw || "{}");
     throw Error(detail.code==="P0001" ? detail.message : detail.code==="23505" ? "Já existe um registro com este código." : "Não foi possível concluir. Confira o acesso e a conexão.");
   }
@@ -49,7 +51,21 @@ async function loadRemoteCatalog() {
   onlineCatalog=ready;
   $("#catalogStatus").textContent=ready?"":"Consulte o estoque pelo WhatsApp. Reservas online indisponíveis.";
 }
+/* PRIVADO */
+let factorId="",idleTimer,lastActivity=0;
+const idleLimit=15*60*1000;
+function checkIdle(e){
+  if(!token)return;
+  if(Date.now()-lastActivity>=idleLimit){ logoutAdmin();return; }
+  if(e?.isTrusted && e.type!=="visibilitychange")lastActivity=Date.now();
+  clearTimeout(idleTimer);
+  idleTimer=setTimeout(checkIdle,Math.max(1,idleLimit-(Date.now()-lastActivity)));
+}
 function setupAdminUpdates() {
+  for(const type of ["keydown","pointerdown","wheel","touchstart","visibilitychange"])
+    document.addEventListener(type,checkIdle,{capture:true,passive:true});
+  window.addEventListener("pagehide",()=>{if(token)logoutAdmin()});
+  window.addEventListener("pageshow",e=>{if(e.persisted && location.pathname==="/api/gestao")location.replace("/api/gestao")});
   let running=false;
   async function update(){
     if(running || !canRefreshAdmin()) return;
@@ -93,6 +109,13 @@ async function adminAction(action, message="Painel atualizado.") {
 }
 function logoutAdmin() {
   const auth=token;
+  clearTimeout(idleTimer);
+  factorId="";
+  $("#factorForm").hidden=true;
+  $("#factorForm").reset();
+  $("#factorQR").removeAttribute("src");
+  $("#factorQR").hidden=true;
+  $("#adminLoginForm").hidden=false;
   clearTimeout(sessionTimer);
   token=""; adminAuthed=false;
   adminTab="overview";
@@ -107,6 +130,7 @@ function logoutAdmin() {
   $("#adminPanel").hidden=true;$("#adminLoginBox").hidden=false;
   $("#adminLoginForm").reset();
   if(auth) api("/auth/v1/logout?scope=local","POST",{},auth).catch(()=>{});
+  if(auth && location.pathname==="/api/gestao")location.replace("/api/gestao");
 }
 async function loginAdmin(e) {
   e.preventDefault();
@@ -115,15 +139,53 @@ async function loginAdmin(e) {
   try {
     const session=await api("/auth/v1/token?grant_type=password","POST",{email:$("#adminEmail").value.trim(),password:$("#adminPw").value});
     token=session.access_token;
-    if (!token || !await rpc("admin")) throw Error();
-    $("#dashUser").textContent=$("#adminEmail").value.split("@")[0];
+    if (!token || !await rpc("member")) throw Error();
+    lastActivity=Date.now();checkIdle();
     sessionTimer=setTimeout(logoutAdmin,session.expires_in*1000);
-    await refreshAdmin();
+    const factors=session.user?.factors||[];
+    let factor=factors.find(f=>f.factor_type==="totp" && f.status==="verified");
+    $("#factorHint").textContent="Digite o código de seis dígitos do aplicativo autenticador.";
+    if(!factor){
+      factor=await api("/auth/v1/factors","POST",{factor_type:"totp",friendly_name:"EDEN "+Date.now(),issuer:"EDEN"});
+      const qr=factor.totp.qr_code;
+      $("#factorQR").src=qr.startsWith("data:image/svg+xml")?qr:"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(qr);
+      $("#factorQR").hidden=false;
+      $("#factorHint").textContent="Escaneie este QR no aplicativo autenticador. Guarde o acesso ao aplicativo e confirme o código abaixo.";
+    }
+    factorId=factor.id;
+    $("#adminLoginForm").hidden=true;
+    $("#factorForm").hidden=false;
+    $("#factorCode").focus();
   } catch {
     logoutAdmin();
     $("#adminPwMsg").textContent="Não foi possível entrar. Confira a conexão, os dados e a autorização da conta.";
   } finally { $("#adminPwBtn").disabled=false; $("#adminPw").value=""; }
 }
+async function confirmFactor(e){
+  e.preventDefault();
+  const submit=e.submitter||$("#factorForm button");
+  if(!token||!factorId||submit.disabled)return;
+  submit.disabled=true;
+  const auth=token, path="/auth/v1/factors/"+encodeURIComponent(factorId);
+  try {
+    const challenge=await api(path+"/challenge","POST",{},auth);
+    if(token!==auth)return;
+    const session=await api(path+"/verify","POST",{challenge_id:challenge.id,code:$("#factorCode").value},auth);
+    if(token!==auth || !session.access_token)return;
+    token=session.access_token;
+    if(!await rpc("admin")){logoutAdmin();return;}
+    $("#factorQR").removeAttribute("src");
+    $("#factorQR").hidden=true;
+    $("#adminPwMsg").textContent="";
+    $("#dashUser").textContent=$("#adminEmail").value.split("@")[0];
+    clearTimeout(sessionTimer);
+    sessionTimer=setTimeout(logoutAdmin,session.expires_in*1000);
+    await refreshAdmin();
+  } catch {
+    $("#adminPwMsg").textContent="Não foi possível confirmar. Use um código novo ou entre novamente.";
+  } finally {submit.disabled=false;$("#factorCode").value="";}
+}
+/* FIM PRIVADO */
 // image_url aceita a URL antiga ou um mapa de fotos por cor e lado.
 function productPhotos(p) {
   const value=p.imageUrl;
@@ -133,6 +195,7 @@ function productPhotos(p) {
   }
   return {[p.colors[0]+":front"]:value};
 }
+/* PRIVADO */
 function photoEditor(p) {
   const photos=productPhotos(p);
   const slots=p.colors.flatMap(color=>["front","back"].map(side=>({
@@ -186,6 +249,7 @@ async function uploadPhoto(file) {
   await api("/storage/v1/object/"+path,"POST",file);
   return project+"/storage/v1/object/public/"+path;
 }
+/* FIM PRIVADO */
 async function reserveOrder(err) {
   if(submitting) return;
   submitting=true; $("#coSubmit").disabled=true;

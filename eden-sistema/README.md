@@ -1,12 +1,12 @@
 # EDEN — loja e painel
 
-A vitrine abre em `eden.html`. Publique `index.html`, `eden.html`, `loja.js`, `painel.js`, `painel.css` e `imagens/` juntos em hospedagem HTTPS. Mantenha scripts SQL, backups e testes fora da pasta publicada.
+A Vercel publica a vitrine gerada por `node publicar.cjs` e a função `api/gestao.js`. Não publique os fontes, ZIPs antigos ou a pasta do projeto em hospedagem estática. A chave de entrada de 32 bytes aleatórios, codificada em hexadecimal, fica fora do projeto. Somente o SHA-256 do texto sem quebra de linha fica em `painel.sha256`. Para trocar a chave gere outra, substitua o resumo e publique novamente.
 
 ## Ativar o Supabase
 
 1. Confirme o projeto da EDEN. Em `loja.js`, confira `project` e `apiKey` com a URL e a chave pública do mesmo projeto. Nunca use chave secreta ou service_role no site.
 2. Use um projeto dedicado. Se já houver tabelas, revise o esquema, as permissões e faça backup antes de aplicar a migração. O script ajusta permissões das tabelas da EDEN.
-3. Execute apenas [loja.sql](../eden-banco/loja.sql) no SQL Editor do Supabase como proprietário. Ele inclui tabelas, políticas de acesso, funções, bucket de fotos e tarefa de expiração com pg_cron. Em uma loja vazia, importa seis modelos com as quantidades do catálogo de referência. Confira estoque físico, valores e fotos antes de abrir vendas. O arquivo antigo eden-schema.sql sozinho não ativa a loja.
+3. Em uma instalação nova execute [loja.sql](../eden-banco/loja.sql) e em seguida [protecao.sql](../eden-banco/protecao.sql). A segunda etapa é obrigatória antes de autorizar qualquer conta. Não reaplique o instalador em produção. Ele inclui produtos de demonstração e a versão inicial das permissões.
 4. Em Authentication, crie o usuário da loja com e-mail e senha. Confira a identidade e copie o UUID. Desative cadastro público se não for usado. No SQL Editor, substitua o marcador pelo UUID da conta autorizada e execute
 
 ```sql
@@ -14,7 +14,7 @@ insert into eden_private.admins(user_id)
 values ('UUID-DA-CONTA-ADMIN'::uuid) on conflict do nothing;
 ```
 
-5. Abra `eden.html#admin` e entre. A sessão expira com o token. Use **Atualizar dados** para buscar pedidos recentes. Para revogar acesso remova o UUID da tabela privada.
+5. Abra `/api/gestao`, use a chave de entrada, o e-mail e a senha. No primeiro acesso cadastre o QR no aplicativo autenticador e confirme os seis dígitos. O painel sai após 15 minutos de inatividade ou ao expirar o token. Para revogar o acesso remova o UUID da tabela privada. Se perder o celular, recupere o fator pelo painel de autenticação do Supabase após confirmar a identidade do titular.
 6. Teste uma reserva de retirada em outro navegador. Confira o código no painel, cancele e verifique o estoque. Teste também a expiração após 30 minutos e a próxima execução por minuto do agendador. Verifique o envio e a exibição de uma foto. Valide o WhatsApp da loja e os valores de frete antes da divulgação.
 
 ## Operação
