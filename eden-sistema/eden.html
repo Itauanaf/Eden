@@ -3154,7 +3154,7 @@
         <div class="collection-copy">
           <p class="kicker" style="color:var(--red)">Coleção — 001</p>
           <h2>THE<br>BEGINNING</h2>
-          <p>Seis estampas. Um começo. De volta à essência: fé expressa em cada peça.</p><a class="cta"
+          <p>Águas Vivas. Um começo. A fé expressa em cada detalhe.</p><a class="cta"
             href="#catalogo">Ver o drop ↗</a>
         </div>
       </section>
@@ -3425,14 +3425,6 @@
   <script src="painel.js"></script>
   <script>
     "use strict";
-    /* ===== Exact catalog data (from eden-banco.json) — prices in cents ===== */
-    const DEFAULT_PRODUCTS = [
-      { id: 1, slug: "kingdom", name: "Kingdom", category: "Camisetas", collection: "DROP 001 — THE BEGINNING", fit: "Oversized", description: "Camiseta oversized em algodão pesado com estampa frontal em gravura e tipografia. Gola careca reforçada, ombro caído e caimento amplo.", meaning: "Buscai primeiro o Reino. A coroa não é status: é rendição a um Rei que não passa.", bibleRef: "MATEUS 6:33", priceCents: 9990, compareAtCents: null, colors: ["Preto", "Off-white"], printKey: "kingdom", imageUrl: null, active: true, sort: 1, variants: [["Preto", "P", 12], ["Preto", "M", 12], ["Preto", "G", 12], ["Preto", "GG", 12], ["Preto", "XG", 12], ["Off-white", "P", 12], ["Off-white", "M", 12], ["Off-white", "G", 12], ["Off-white", "GG", 12], ["Off-white", "XG", 12]].map(v => ({ color: v[0], size: v[1], stock: v[2] })) },
-      { id: 2, slug: "saved-by-grace", name: "Saved by Grace", category: "Camisetas", collection: "DROP 001 — THE BEGINNING", fit: "Boxy", description: "Modelagem boxy de comprimento ajustado, algodão encorpado e estampa tipográfica nas costas com símbolo no peito.", meaning: "Salvos pela graça, não por mérito. Um lembrete vestível de que o dom veio antes do esforço.", bibleRef: "EFÉSIOS 2:8", priceCents: 8990, compareAtCents: null, colors: ["Preto", "Off-white"], printKey: "grace", imageUrl: null, active: true, sort: 2, variants: [["Preto", "P", 12], ["Preto", "M", 12], ["Preto", "G", 12], ["Preto", "GG", 12], ["Preto", "XG", 12], ["Off-white", "P", 12], ["Off-white", "M", 12], ["Off-white", "G", 12], ["Off-white", "GG", 12], ["Off-white", "XG", 12]].map(v => ({ color: v[0], size: v[1], stock: v[2] })) },
-      { id: 3, slug: "faith-over-fear", name: "Faith Over Fear", category: "Camisetas", collection: "DROP 001 — THE BEGINNING", fit: "Oversized", description: "Oversized de manga ampla com estampa monumental frontal. Tecido pesado, toque macio e estrutura que mantém a forma.", meaning: "Não temas, porque Eu sou contigo. Fé acima do medo, em letras que não pedem licença.", bibleRef: "ISAÍAS 41:10", priceCents: 9990, compareAtCents: null, colors: ["Preto", "Off-white"], printKey: "fear", imageUrl: null, active: true, sort: 3, variants: [["Preto", "P", 12], ["Preto", "M", 12], ["Preto", "G", 12], ["Preto", "GG", 12], ["Preto", "XG", 0], ["Off-white", "P", 12], ["Off-white", "M", 12], ["Off-white", "G", 12], ["Off-white", "GG", 12], ["Off-white", "XG", 12]].map(v => ({ color: v[0], size: v[1], stock: v[2] })) },
-      { id: 4, slug: "the-good-shepherd", name: "The Good Shepherd", category: "Camisetas", collection: "DROP 001 — THE BEGINNING", fit: "Regular", description: "Modelagem regular com gravura central em alto contraste e referência bordada na barra. Algodão premium de fio penteado.", meaning: "O Bom Pastor dá a vida pelas ovelhas. Gravura original em traço de xilogravura contemporânea.", bibleRef: "JOÃO 10:11", priceCents: 9990, compareAtCents: null, colors: ["Preto", "Off-white"], printKey: "shepherd", imageUrl: null, active: true, sort: 4, variants: [["Preto", "P", 12], ["Preto", "M", 12], ["Preto", "G", 12], ["Preto", "GG", 12], ["Preto", "XG", 12], ["Off-white", "P", 12], ["Off-white", "M", 12], ["Off-white", "G", 12], ["Off-white", "GG", 12], ["Off-white", "XG", 12]].map(v => ({ color: v[0], size: v[1], stock: v[2] })) },
-      { id: 5, slug: "it-is-finished", name: "It Is Finished", category: "Camisetas", collection: "DROP 001 — THE BEGINNING", fit: "Boxy", description: "Boxy com tipografia condensada em vermelho sobre o peito e cruz geométrica nas costas. Caimento curto e estruturado.", meaning: "Está consumado. Três palavras que encerram a dívida e abrem a eternidade.", bibleRef: "JOÃO 19:30", priceCents: 8990, compareAtCents: null, colors: ["Preto", "Off-white"], printKey: "finished", imageUrl: null, active: true, sort: 5, variants: [["Preto", "P", 12], ["Preto", "M", 12], ["Preto", "G", 12], ["Preto", "GG", 12], ["Preto", "XG", 12], ["Off-white", "P", 12], ["Off-white", "M", 12], ["Off-white", "G", 12], ["Off-white", "GG", 12], ["Off-white", "XG", 12]].map(v => ({ color: v[0], size: v[1], stock: v[2] })) },
-      { id: 6, slug: "new-creation", name: "New Creation", category: "Camisetas", collection: "DROP 001 — THE BEGINNING", fit: "Oversized", description: "Oversized com arte de criação em linhas concêntricas e tipografia editorial. Ombro caído e gola canelada reforçada.", meaning: "Se alguém está em Cristo, nova criatura é. De volta à essência, feito novo outra vez.", bibleRef: "2 CORÍNTIOS 5:17", priceCents: 8990, compareAtCents: null, colors: ["Preto", "Off-white"], printKey: "creation", imageUrl: null, active: true, sort: 6, variants: [["Preto", "P", 12], ["Preto", "M", 12], ["Preto", "G", 12], ["Preto", "GG", 12], ["Preto", "XG", 12], ["Off-white", "P", 12], ["Off-white", "M", 12], ["Off-white", "G", 12], ["Off-white", "GG", 12], ["Off-white", "XG", 12]].map(v => ({ color: v[0], size: v[1], stock: v[2] })) }];
     const DEFAULT_SETTINGS = { dropLabel: "DROP 001 — THE BEGINNING", freeAboveCents: 19900, heroSub: "MAIS QUE UMA ESTAMPA. UMA IDENTIDADE ETERNA.", heroTitle: "VISTA A SUA FÉ.", marquee: "O Senhor Deus plantou um jardim no Éden, a leste, e ali pôs o ser humano que formou" };
     const SIZES = ["P", "M", "G", "GG", "XG"], COLORS = ["Preto", "Off-white"], FITS = ["Oversized", "Boxy", "Regular"];
     const deliveryLabels = {local:"Entrega local", retirada:"Retirada gratuita"};
@@ -3441,7 +3433,7 @@
       get(k, d) { try { const v = localStorage.getItem("eden_" + k); return v ? JSON.parse(v) : d } catch (e) { return d } },
       set(k, v) { try { localStorage.setItem("eden_" + k, JSON.stringify(v)) } catch (e) { } }
     };
-    let products = structuredClone(DEFAULT_PRODUCTS), settings = {...DEFAULT_SETTINGS};
+    let products = [], settings = {...DEFAULT_SETTINGS};
     let cart = store.get("cart", []), favs = store.get("favs", []), orders = [],
       customers = [], coupons = [], newsletter = [], appliedCoupon = store.get("coupon", null);
     function reconcileCart() {
@@ -3814,6 +3806,7 @@
             <p>Retire gratuitamente em horário combinado ou consulte a entrega na sua região. Confirmamos a área atendida, a taxa e o prazo pelo WhatsApp antes do pagamento.</p>
           </details>
         </div>`;
+      $("#relatedGrid").parentElement.hidden = !related.length;
       $("#relatedGrid").innerHTML = related.map(p => productCard(p, "relatedGrid")).join("");
       bindCards($("#relatedGrid"));
 
@@ -4184,15 +4177,18 @@
     async function init() {
       try {
         await loadRemoteCatalog();
+        try { sessionStorage.setItem("eden_public_catalog", JSON.stringify(products.filter(p => p.active))); } catch {}
         if(appliedCoupon) {
           const percent=await rpc("coupon",{c:appliedCoupon}).catch(()=>null);
           if(percent) coupons.push({code:appliedCoupon,percent,active:true});
         }
       } catch (e) {
-        $("#catalogStatus").textContent = "Catálogo de referência. Consulte o estoque pelo WhatsApp.";
+        try { products = JSON.parse(sessionStorage.getItem("eden_public_catalog") || "[]"); } catch {}
+        $("#catalogStatus").textContent = products.length ? "Catálogo de referência. Consulte o estoque pelo WhatsApp." : "Sem conexão com a loja. Recarregue a página para consultar o catálogo.";
         console.warn("Usando catálogo local.", e.message);
       }
-      reconcileCart(); validateCoupon();
+      if (products.length || onlineCatalog) reconcileCart();
+      validateCoupon();
       applySettings(); renderFilters(); renderCatalog(); updateBagUI();
 
       $("#menuOpen").onclick = () => openDialog($("#mobileMenu"));
