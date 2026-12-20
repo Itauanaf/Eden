@@ -49,6 +49,14 @@ const {chromium}=require("playwright-core"),assert=require("node:assert/strict")
  assert.equal(await page.locator(".dash-plot").getAttribute("aria-valuemax"),"7");
  await page.click("#dashMenu");
  await page.click("[data-atab=orders]");
+ await page.click('[data-filter-order="Pendente"]');
+ assert.equal(await page.locator(".order-row").count(),7);
+ await page.locator(".order-more").first().click();
+ assert.equal(await page.locator(".order-info:visible").count(),1);
+ await page.fill("#dashSearch","EDEN-11000000");
+ await page.click("#dashResults button");
+ assert.equal(await page.locator(".order-row").count(),32);
+ assert.equal(await page.locator(".order-info").first().isVisible(),true);
  await page.fill("#dashSearch","kingdom");
  await page.click("#dashResults button");
  await page.waitForSelector("#pForm");
@@ -71,6 +79,24 @@ const {chromium}=require("playwright-core"),assert=require("node:assert/strict")
  await page.waitForSelector("#pForm",{state:"detached"});
  assert.equal(JSON.parse(calls.find(([p])=>p.endsWith("eden_product"))[1]).p.variants.length,10);
  for(const tab of ["orders","customers","coupons","showcase","report"])await page.click('[data-atab="'+tab+'"]');
+ await page.evaluate(()=>{
+   customers=[{name:"Cliente teste",email:"teste@example.invalid",phone:"(00) 00000-0000"}];
+   coupons=[{code:"EXEMPLO",active:true,percent:10},{code:"INATIVO",active:false,percent:5}];
+ });
+ for(const tab of ["products","customers","coupons","showcase","report"]){
+   await page.evaluate(t=>openSection(t),tab);
+   for(const width of [320,375,768,1024,1440]){
+     await page.setViewportSize({width,height:900});
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth && $("#adminContent").scrollWidth<=$("#adminContent").clientWidth),tab+" "+width);
+   }
+   if(tab==="showcase"){
+     await page.fill("#shTitle","Minha coleção");
+     assert.equal(await page.textContent(".show-preview strong"),"Minha coleção");
+   }else{
+     await page.locator(".order-tabs button").last().click();
+     assert.equal(await page.locator(".board-table tbody tr:visible").count(),Number(await page.locator(".order-tabs button span").last().textContent()));
+   }
+ }
  await page.click("#adminLogout");
  await page.setViewportSize({width:375,height:812});
  await page.click("#view-admin .co-link");

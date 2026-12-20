@@ -2,9 +2,9 @@ const fs = require('node:fs');
 const { randomBytes, createHash, timingSafeEqual } = require('node:crypto');
 const expected = Buffer.from(fs.readFileSync(process.cwd()+'/painel.sha256','utf8').trim(),'hex');
 const attempts = new Map();
-const gate = `<!doctype html><html lang="pt-BR"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EDEN · Acesso restrito</title>
+const gate = `<!doctype html><html lang="pt-BR"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ÉDEN · Acesso restrito</title>
 <style>body{background:#f2f0ec;color:#111;font:16px Arial;margin:15vh auto;padding:24px;max-width:440px}h1{font:900 46px Arial;letter-spacing:-2px}b{color:#c00}input,button{display:block;width:100%;padding:16px;box-sizing:border-box;border:1px solid #111;margin:12px 0}button{background:#111;color:white;font-weight:bold;cursor:pointer}</style>
-<h1>EDEN<b>.</b></h1><form method="post" autocomplete="off"><label>Chave de entrada<input name="chave" type="password" maxlength="64" required autofocus></label><button>Continuar</button></form>`;
+<h1>ÉDEN<b>.</b></h1><form method="post" autocomplete="off"><label>Chave de entrada<input name="chave" type="password" maxlength="64" required autofocus></label><button>Continuar</button></form>`;
 module.exports = function handler(req,res) {
   const nonce=randomBytes(24).toString('base64');
   res.setHeader('Cache-Control','private, no-store, max-age=0');

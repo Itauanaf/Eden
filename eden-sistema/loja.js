@@ -46,10 +46,10 @@ async function loadRemoteCatalog() {
   products = rows.map(p=>({...p,bibleRef:p.bible_ref,priceCents:p.price_cents,
     compareAtCents:p.compare_at_cents,printKey:p.print_key,imageUrl:p.image_url}));
   const s=config[0];
-  if (s) settings={dropLabel:s.drop_label ?? DEFAULT_SETTINGS.dropLabel,heroTitle:s.hero_title ?? DEFAULT_SETTINGS.heroTitle,
+  if (s) settings={dropLabel:collectionLabel(s.drop_label) ?? DEFAULT_SETTINGS.dropLabel,heroTitle:s.hero_title ?? DEFAULT_SETTINGS.heroTitle,
     heroSub:s.hero_sub ?? DEFAULT_SETTINGS.heroSub,marquee:s.marquee || DEFAULT_SETTINGS.marquee,freeAboveCents:s.free_above_cents ?? 19900};
   onlineCatalog=ready;
-  $("#catalogStatus").textContent=ready?"":"Consulte o estoque pelo WhatsApp. Reservas online indisponíveis.";
+  $("#catalogStatus").textContent=ready?"":"Consulte o estoque pelo WhatsApp. Reservas pelo site indisponíveis.";
 }
 /* PRIVADO */
 let factorId="",idleTimer,lastActivity=0;
@@ -90,7 +90,7 @@ async function refreshAdmin(background=false) {
     allRows("coupons?order=code"),allRows("newsletter?select=email&order=id")]);
   if (!token || auth!==token || (background && !canRefreshAdmin())) return;
   const newOrders=background && sales.some(o=>!orders.some(old=>old.id===o.id));
-  orders=sales.map(o=>({...o,totalCents:o.total_cents,name:o.customer_name,email:o.customer_email,
+  orders=sales.map(o=>({...o,internalCode:o.code,code:o.public_code || o.code,totalCents:o.total_cents,name:o.customer_name,email:o.customer_email,
     items:o.order_items.map(i=>({...i,id:i.product_id,name:i.product_name,qty:i.quantity}))}));
   customers=people; coupons=offers; newsletter=emails;
   adminAuthed=true;
@@ -199,7 +199,7 @@ function productPhotos(p) {
 function photoEditor(p) {
   const photos=productPhotos(p);
   const slots=p.colors.flatMap(color=>["front","back"].map(side=>({
-    key:color+":"+side, label:color+" · "+(side==="front"?"Frente":"Costas")
+    key:color+":"+side, label:colorLabel(color)+" · "+(side==="front"?"Frente":"Costas")
   })));
   const area=$("#pfPhotos");
   area.innerHTML=slots.map(({key,label},i)=>`<div class="photo-slot">
@@ -250,6 +250,41 @@ async function uploadPhoto(file) {
   return project+"/storage/v1/object/public/"+path;
 }
 /* FIM PRIVADO */
+function showReceipt(result,pickup,message,items,totals) {
+  const code=$("#receiptCode"), copy=$("#copyOrder span");
+  code.textContent=result.code;
+  code.classList.toggle("long",result.code.length>16);
+  copy.textContent="Copiar código";
+  $("#copyOrder").onclick=async()=>{
+    try {
+      await navigator.clipboard.writeText(result.code);
+      copy.textContent="Código copiado";
+    } catch {
+      const range=document.createRange();
+      range.selectNodeContents(code);
+      const selection=window.getSelection();
+      selection.removeAllRanges();selection.addRange(range);
+      copy.textContent="Selecione e copie";
+    }
+  };
+  $("#trackOrder").onclick=()=>{
+    $("#trCode").value=result.code;
+    $("#trackResult").replaceChildren();
+  };
+  $("#receiptText").textContent=pickup
+    ?"Envie o pedido pelo WhatsApp para combinar o pagamento e o horário da retirada gratuita."
+    :"Envie o pedido pelo WhatsApp para combinar o pagamento e a entrega. A taxa de entrega será informada à parte.";
+  $("#receiptItems").replaceChildren(...items.children);
+  $("#receiptTotals").replaceChildren(...totals.children);
+  $("#receiptTotals .co-total span:last-child").textContent=money(result.totalCents);
+  const link=$("#receiptWhats");
+  link.href="https://wa.me/5587988501105?text="+encodeURIComponent("Pedido "+result.code+"\n"+message);
+  $("#receipt").hidden=false;
+  renderCheckout();
+  window.scrollTo({top:0,behavior:"instant"});
+  $("#receiptTitle").focus({preventScroll:true});
+  link.click();
+}
 async function reserveOrder(err) {
   if(submitting) return;
   submitting=true; $("#coSubmit").disabled=true;
@@ -257,8 +292,9 @@ async function reserveOrder(err) {
   try {
     const method=val("Freight"), pickup=method==="retirada";
     const subtotal=cartSubtotal(), message=orderMessage();
+    const items=$("#checkoutSummary").cloneNode(true),totals=$("#coTotals").cloneNode(true);
     const data={p_name:val("Name"),p_email:val("Email"),p_phone:val("Phone"),p_freight:method,
-      p_cep:"",
+      p_cep:pickup?"":val("Cep").replace(/\D/g,""),
       p_address:pickup?"Retirada":localAddress(),
       p_items:cart.map(({id,color,size,qty})=>({id,color,size,qty,price:getProduct(id).priceCents})),
       p_coupon:appliedCoupon,p_total:subtotal-discountCents(subtotal)};
@@ -269,20 +305,13 @@ async function reserveOrder(err) {
     pendingRequest.until ??= Date.now()+1800000;
     try { sessionStorage.setItem("eden_request",JSON.stringify(pendingRequest)); } catch {}
     const result=await rpc("checkout",{...data,p_request:pendingRequest.id});
-    const link=document.createElement("a");
-    link.href="https://wa.me/5587988501105?text="+encodeURIComponent("Pedido "+result.code+"\n"+message);
-    link.target="_blank"; link.rel="noopener noreferrer";link.textContent="Enviar no WhatsApp ↗";link.className="btn red";
-    const receipt=$("#receipt");
-    receipt.replaceChildren("Pedido "+result.code+" • Peças: "+money(result.totalCents)+". Reserva de 30 minutos. "+
-      (pickup?"Retirada gratuita.":"Entrega local a combinar, fora do total.")+" Envie a mensagem para combinar o pagamento.",link);
-    receipt.hidden=false;
     pendingRequest=null;
     try { sessionStorage.removeItem("eden_request"); } catch {}
     appliedCoupon=null;store.set("coupon",null);
     $("#bagCoupon").value=$("#coCoupon").value="";
     $("#bagCouponMsg").textContent=$("#coCouponMsg").textContent="";
-    cart=[];saveCart();updateBagUI();renderCheckout();$("#coEmpty").hidden=true;
-    receipt.focus();link.click();
+    cart=[];saveCart();updateBagUI();
+    showReceipt(result,pickup,message,items,totals);
     loadRemoteCatalog().then(renderCatalog).catch(()=>toast("Atualize a página para consultar o estoque."));
   } catch(e) {
     err.textContent="Não foi possível confirmar a reserva. "+e.message+" Confira o pedido antes de tentar novamente.";

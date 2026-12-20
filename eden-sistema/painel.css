@@ -162,3 +162,147 @@ button.dash-row strong {color:var(--red);font-size:13px}
   #dashFind #dashSearch:placeholder-shown {text-overflow:ellipsis}
   #dashResults {position:fixed;top:60px;left:8px;right:8px;width:auto}
 }
+
+/* Pedidos */
+#adminContent[data-section] {container-type:inline-size;background:transparent;padding:0;border:0;border-radius:0;overflow:visible}
+.stats-bar {display:grid;grid-template-columns:1fr 1fr 1.18fr;background:#151515;color:white;border-radius:12px;padding:24px 0;margin-bottom:20px}
+.stats-bar>div {display:flex;align-items:center;gap:16px;padding:0 clamp(16px,3cqw,48px);font-size:14px;color:#dedbd7}
+.stats-bar>div+div {border-left:1px solid #424242}
+#adminPanel .stats-bar svg {width:44px;height:44px;padding:11px;background:#37201f;color:#ff645d;border-radius:50%}
+.stats-bar strong {display:block;color:white;font-size:clamp(24px,2.3cqw,36px);line-height:1.2;letter-spacing:-.035em;margin-top:4px}
+.order-list {background:white;border:1px solid var(--edge);border-radius:12px;overflow:clip}
+.order-tabs {display:flex;gap:clamp(12px,2.4cqw,34px);padding:0 2cqw;flex-wrap:wrap}
+.order-tabs button {min-height:60px;display:flex;align-items:center;gap:7px;border-bottom:3px solid transparent;font-size:14px;color:#565451;font-weight:600}
+.order-tabs button span {font-size:12px;min-width:22px;padding:2px 6px;border-radius:20px;background:#eeedea}
+.order-tabs button[aria-pressed=true] {color:#101010;border-color:var(--red)}
+.order-tabs button[aria-pressed=true] span {background:var(--red);color:white}
+.order-tabs button:hover {color:var(--red)}
+.order-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.5fr) minmax(100px,.76fr) 140px 40px;gap:1.2cqw;padding:19px 2cqw;align-items:center;overflow-wrap:anywhere;font-size:15px}
+.order-head {background:#eeede9;font-weight:650;font-size:13px;padding-block:13px;color:#42403c}
+.order-row {--tone:#895000;--tint:#fff0ca;--spot:#d98800}
+.order-row+.order-row {border-top:1px solid var(--edge)}
+.order-row[data-state=Pago] {--tone:#11613f;--tint:#d9f5e6;--spot:#198453}
+.order-row[data-state=Enviado] {--tone:#244eb1;--tint:#e4eeff;--spot:#3763cf}
+.order-row[data-state=Entregue] {--tone:#065650;--tint:#d6f3ef;--spot:#10786c}
+.order-row[data-state=Cancelado] {--tone:#ae1616;--tint:#ffe5e3;--spot:#d12929}
+.order-row:hover,.order-row:has(.order-more[aria-expanded=true]) {background:#fcfbf8}
+.order-id b {font:600 15px "IBM Plex Mono",monospace}
+#adminPanel .order-row small {font-size:13px;margin-top:4px;color:#595753}
+.order-value {font-size:17px;letter-spacing:-.025em}
+.order-piece {display:flex;align-items:center;gap:12px}
+.order-image {flex:none;width:54px;height:58px;display:grid;place-items:center;background:#eeede9;border-radius:7px;overflow:hidden}
+.order-image svg {width:100%;height:100%}
+.order-state {position:relative;width:140px}
+.order-state:before,.order-state:after {content:"";position:absolute;top:50%;pointer-events:none}
+.order-state:before {width:8px;height:8px;border-radius:50%;background:var(--spot);left:13px;transform:translateY(-50%)}
+.order-state:after {width:6px;height:6px;right:15px;border-right:2px solid var(--tone);border-bottom:2px solid var(--tone);transform:translateY(-70%) rotate(45deg)}
+.order-state:has(:disabled):after {display:none}
+#adminContent .order-state select {appearance:none;width:100%;background:var(--tint);color:var(--tone);font-weight:650;border:0;border-radius:24px;padding:0 25px 0 29px}
+#adminContent .order-state select:disabled {opacity:1;cursor:default}
+.order-state option {color:#111;background:white}
+.order-more {display:grid;place-items:center;min-height:44px;border-radius:8px}
+.order-more:hover {background:#eceae6}
+.order-more[aria-expanded=true] svg {transform:rotate(180deg)}
+.order-info {display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:22px;padding:20px 2cqw;border-top:1px dashed #ccc8bf;overflow-wrap:anywhere}
+.order-info p {margin-top:5px;color:#444}
+.order-empty {padding:40px;text-align:center}
+@container (max-width:850px) {
+  .order-head {display:none}
+  .order-tabs {border-bottom:1px solid var(--edge);gap:0 18px;padding:4px 16px}
+  .order-tabs button {min-height:44px}
+  .order-grid:not(.order-head) {padding:18px;grid-template-columns:1fr auto 44px;grid-template-areas:"id state more" "client client client" "piece piece value";gap:12px 6px}
+  .order-id {grid-area:id}
+  .order-client {grid-area:client}
+  .order-products {grid-area:piece}
+  .order-value {grid-area:value;justify-self:end;white-space:nowrap}
+  .order-state {grid-area:state}
+  .order-more {grid-area:more}
+  .order-info {grid-template-columns:1fr;padding:18px}
+  .stats-bar>div {gap:9px}
+  #adminPanel .stats-bar svg {display:none}
+}
+@container (max-width:520px) {
+  .stats-bar {grid-template-columns:1fr 1fr;padding:16px 0;row-gap:14px;margin-bottom:14px}
+  .stats-bar>div:last-child {grid-column:1/-1;border:0;border-top:1px solid #444;padding-top:12px}
+  .order-tabs {display:grid;grid-template-columns:repeat(3,1fr);gap:0 4px;padding:4px 8px}
+  .order-tabs button {font-size:12px;gap:3px;justify-content:center}
+  .order-tabs button span {min-width:17px;padding:1px 4px}
+  .order-grid:not(.order-head) {grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"id more" "client client" "piece piece" "state value";padding:14px}
+  .order-id b {font-size:16px}
+  .order-value {font-size:16px}
+}
+
+/* Identidade compartilhada das seções */
+#adminContent .dash-kpis {background:#151515;color:white;gap:0;border-radius:12px;padding:21px 0;margin-bottom:20px}
+#adminContent .dash-kpis article {border:none;border-radius:0;background:none;padding:0 clamp(13px,2cqw,30px)}
+#adminContent .dash-kpis article+article {border-left:1px solid #424242}
+#adminContent .dash-kpis small {color:#c6c5c2}
+#adminPanel .dash-kpis article svg:first-child {background:#37201f;color:#ff645d;border-radius:50%}
+#adminContent .dash-kpis strong {margin:10px 0 4px;font-size:clamp(21px,2.4cqw,36px)}
+#adminContent .dash-state,.board-tag {display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:22px;padding:6px 12px;font-size:13px;font-weight:650}
+.board-tag:before,.dash-state:before {content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+.board-tag.green,.dash-state[data-status=Pago] {background:#d9f5e6;color:#11613f}
+.board-tag.red,.dash-state[data-status=Cancelado] {background:#ffe5e3;color:#ae1616}
+.board-tag.blue,.dash-state[data-status=Enviado] {background:#e4eeff;color:#244eb1}
+.board-tag.grey {background:#efeeeb;color:#514f4c}
+.dash-state[data-status=Entregue] {background:#d6f3ef;color:#065650}
+#adminContent table.board-table {min-width:0;font-size:15px}
+#adminContent .board-table th {background:#eeede9;font-size:13px;font-weight:650;padding-block:13px;color:#42403c}
+#adminContent .board-table :is(th,td) {min-width:0;padding-inline:2cqw}
+#adminContent .board-table td {padding-block:19px}
+#adminContent .board-table tr:last-child td {border-bottom:none}
+.board-table tbody tr:hover {background:#fcfbf8}
+#adminContent .board-table .dash-product {min-width:0}
+#adminContent .board-table small {margin-top:4px;font-size:13px;color:#595753}
+.board-name,.board-share,.board-actions,.board-foot {display:flex;align-items:center;gap:10px}
+.board-name span {background:#161616;color:white;font-size:13px;font-weight:650;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;flex:none}
+.board-actions {flex-wrap:wrap;gap:6px}
+#adminContent td .board-actions button {margin:0;min-height:44px;padding:8px 15px;font-weight:600;border-radius:8px}
+#adminContent td .board-actions button:first-child {background:#171717;color:white}
+#adminContent td .board-actions [data-cpdel] {background:#fff0ee;color:#ae1616}
+#adminContent td .board-actions button:hover,#adminContent .board-form button:hover {background:var(--red);color:white}
+.board-code {font:600 15px "IBM Plex Mono",monospace}
+.board-share progress {width:min(10cqw,150px);height:10px;accent-color:#c40000}
+.board-foot {flex-wrap:wrap;justify-content:space-between;font-size:14px;color:#504d49;margin-top:16px}
+.board-form,#prodForm:not(:empty) {padding:clamp(16px,2.3cqw,32px);background:white;border-radius:12px;border:1px solid var(--edge);min-width:0}
+#prodForm:not(:empty),#couponForm {margin-bottom:20px}
+#adminContent #prodForm #pForm {margin:0!important}
+#couponForm {display:grid;gap:16px;align-items:end;grid-template-columns:1fr minmax(120px,.45fr) minmax(160px,.5fr)}
+#adminContent .board-form .field {margin:0}
+#adminContent :is(.board-form,#pForm) :is(input:not([type=checkbox]),textarea,select) {width:100%;background:#faf9f7;border:1px solid #cbc9c3;border-radius:7px;padding:11px 12px;font:inherit;min-width:0}
+#adminContent .board-form :is(input,button) {min-height:46px}
+#adminContent .board-form label {font-size:15px}
+.show-grid {display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.board-form h3 {font-size:20px;letter-spacing:-.03em}
+.show-grid .board-form {display:grid;gap:18px;overflow-wrap:anywhere}
+.show-preview {background:#111;color:var(--off);padding:6%;container-type:inline-size}
+.show-preview strong {font:clamp(20px,6cqw,36px)/1.05 "Archivo Black",sans-serif}
+.show-preview p {font-size:13px;margin-top:8px}
+.show-preview b {display:block;font:900 31cqw/.85 "Archivo Black",sans-serif;letter-spacing:-.08em;margin-top:12%}
+.show-preview span {color:#e01616}
+.show-strip {margin-top:-18px;padding:12px;background:var(--red);color:white}
+.show-strip,.show-collection {font:500 12px/1.5 "IBM Plex Mono",monospace;text-transform:uppercase}
+.show-collection {color:var(--red)}
+@container (max-width:850px){
+  .show-grid {grid-template-columns:1fr}
+  #adminContent .board-table,#adminContent .board-table tbody {display:block}
+  #adminContent .board-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #adminContent .board-table tr {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:18px;border-bottom:1px solid var(--edge)}
+  #adminContent .board-table td {display:flex;align-items:center;justify-content:space-between;gap:10px;border:none;padding:0;text-align:right}
+  .board-table td:not(:first-child):before {content:attr(data-label);font-size:13px;color:#595753;flex:none}
+  #adminContent .board-table td:first-child {text-align:left;font-size:17px}
+  .board-actions {justify-content:flex-end}
+  .board-share progress {width:28cqw}
+  #adminContent .dash-kpis {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
+  #adminContent .dash-kpis article:nth-child(3) {border-left:0}
+}
+@container (max-width:600px){
+  #couponForm {grid-template-columns:minmax(0,1fr)}
+  #adminContent .board-table td:has(.board-actions):before {display:none}
+  .board-actions {width:100%;flex-wrap:wrap}
+  .board-actions button {flex:1}
+  #adminContent .dash-kpis small {font-size:11px}
+  #adminContent .dash-kpis strong {font-size:clamp(16px,5.2cqw,24px)}
+  #adminContent .board-form :is(input,textarea) {font-size:16px}
+  #adminContent .dash-state {padding:5px 7px;font-size:12px;gap:4px}
+}

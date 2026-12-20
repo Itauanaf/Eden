@@ -1,4 +1,15 @@
 begin;
+-- Número para exibição. O código aleatório continua identificando as operações internas.
+alter table public.orders add column if not exists public_code text generated always as
+  ('EDEN-' || lpad(id::text,greatest(4,length(id::text)),'0')) stored;
+create unique index if not exists eden_order_public_code on public.orders(public_code);
+
+create or replace function public.eden_track(c text,e text) returns jsonb language sql stable security definer set search_path='' as $$
+ select jsonb_build_object('code',o.public_code,'status',o.status,'totalCents',o.total_cents,'date',o.created_at,
+ 'items',(select jsonb_agg(jsonb_build_object('name',product_name,'color',color,'size',size,'qty',quantity)) from public.order_items where order_id=o.id))
+ from public.orders o where (o.public_code=upper(trim(c)) or o.code=upper(trim(c))) and o.customer_email=lower(trim(e));
+$$;
+
 create or replace function public.eden_checkout(
   p_name text, p_email text, p_phone text, p_cep text, p_address text,
   p_freight text, p_request uuid,p_total integer, p_items jsonb, p_coupon text default null
@@ -24,7 +35,7 @@ begin
     raise exception 'Dados do pedido inválidos';
   end if;
   perform pg_advisory_xact_lock(hashtextextended(p_request::text,0));
-  select code,total_cents into order_code,subtotal from public.orders where request_id=p_request;
+  select public_code,total_cents into order_code,subtotal from public.orders where request_id=p_request;
   if found then return jsonb_build_object('code',order_code,'totalCents',subtotal); end if;
   subtotal := 0;
   perform pg_advisory_xact_lock(hashtextextended(lower(trim(p_email)),1));
@@ -66,7 +77,7 @@ begin
   values(order_code,trim(p_name),lower(trim(p_email)),'Pendente',subtotal,shipping,
     discount,subtotal-discount+shipping,coupon_code,p_cep,
     jsonb_build_object('text',trim(p_address),'method',p_freight,'phone',trim(coalesce(p_phone,''))),'whatsapp',p_request,now()+interval '30 minutes')
-  returning id into order_id;
+  returning id,public_code into order_id,order_code;
   for item in select value from jsonb_array_elements(p_items)
     order by (value->>'id')::bigint, value->>'color', value->>'size'
   loop
