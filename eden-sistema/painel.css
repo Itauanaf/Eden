@@ -1,0 +1,164 @@
+/* Área autenticada */
+body:has(#view-admin.active) > :is(footer,.skip) {display:none}
+#view-admin .checkout:has(#adminPanel:not([hidden])) {
+  max-width:none; padding:0; background:var(--black); min-height:100dvh;
+}
+#view-admin .checkout:has(#adminPanel:not([hidden])) > :is(h1,a) {display:none}
+#adminPanel {
+  display:grid; grid-template-columns: clamp(196px,16vw,252px) minmax(0,1fr);
+  max-width:1920px; margin:auto; font-size:14px; line-height:1.4;
+  font-variant-numeric:tabular-nums; --edge:#e4e2dd; --muted:#676560;
+}
+#adminPanel :focus-visible {outline:2px solid #e34336;outline-offset:2px}
+#adminPanel button {transition:background-color .16s,color .16s}
+#adminPanel svg:not([viewBox="0 0 400 420"]) {width:18px;height:18px;flex:none}
+#dashSide {
+  height:100dvh; position:sticky;top:0;display:flex;flex-direction:column;
+  padding:0 16px 20px;overflow:auto;color:#ccc;background:var(--black)
+}
+#dashSide .logo {color:var(--off);margin:20px auto 38px}
+#dashSide button,#dashBar button,#dashNew,.dash-caption button {
+  display:flex;align-items:center;gap:12px;min-height:44px;font-weight:550;border-radius:7px;
+}
+#dashSide button {width:100%;padding:0 14px;margin-bottom:5px}
+#dashSide button:hover,#dashBar button:hover {background:#242424;color:white}
+#dashSide button[aria-pressed=true] {background:#302e2e;color:white}
+#dashSide [aria-pressed=true] svg {color:#ff594d}
+#dashSide [data-atab=showcase] {margin-bottom:18px}
+#dashSide [data-atab=report] {position:relative}
+#dashSide [data-atab=report]::before {content:"";position:absolute;top:-10px;left:0;right:0;border-top:1px solid #343434}
+#dashExit {margin-top:auto;padding-top:16px;border-top:1px solid #343434}
+#dashMain {min-width:0;padding:0 12px 12px 0}
+#dashBar {color:#fff;display:flex;align-items:center;gap:14px;min-height:76px;padding:0 16px 0 4px}
+#dashBar button {justify-content:center;width:44px;flex:none}
+#dashBar #dashMenu {display:none}
+#dashFind {position:relative;margin-right:auto;width:min(52%,450px)}
+#dashFind > svg {position:absolute;top:12px;left:14px;color:#ccc}
+#dashFind #dashSearch {width:100%;padding:8px 12px 8px 42px;min-height:42px;color:white;font-size:14px;border:1px solid #383838;background:#222;border-radius:8px}
+#dashSearch::placeholder {color:#bababa}
+#dashResults {position:absolute;top:calc(100% + 6px);width:100%;z-index:8;border-radius:8px;background:#222;padding:10px;box-shadow:0 12px 24px #0002;max-height:65vh;overflow:auto}
+#dashResults button {padding:8px;width:100%;text-align:left;justify-content:flex-start;overflow-wrap:anywhere}
+#dashResults button:hover {background:#373737}
+#dashUser {display:flex;align-items:center;gap:10px;max-width:25%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#dashUser::before {content:"E";display:grid;place-items:center;background:var(--off);color:#111;font:900 18px "Archivo Black",sans-serif;flex:none;width:34px;height:34px;border-radius:50%}
+#dashCanvas {min-height:calc(100dvh - 88px);background:var(--off);border-radius:16px;padding:clamp(16px,2.25vw,38px);--gap:clamp(12px,1.35vw,24px)}
+#dashHeading,.dash-caption,.dash-stock,.dash-row,.dash-kpis article>div,.dash-dates {display:flex;align-items:center;justify-content:space-between;gap:10px}
+#dashHeading {margin-bottom:24px;flex-wrap:wrap}
+#dashTitle {font:900 clamp(24px,2.3vw,38px)/1.12 "Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:-.045em;margin-right:auto}
+#dashTitle:focus {outline:0}
+#dashHeading #dashPeriod,#adminContent select {border:1px solid #cbc9c3;border-radius:7px;background:#fff;font-size:14px;min-height:44px;cursor:pointer}
+#dashNew {background:#111;color:white;padding:0 17px;gap:8px}
+#dashNew:hover {background:var(--red)}
+.dash-grid,.dash-kpis {display:grid;gap:var(--gap)}
+.dash-kpis {grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:var(--gap)}
+.dash-grid {grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr)}
+.dash-kpis article,.dash-grid section,#adminContent:not(.dash-overview) {min-width:0;padding:clamp(15px,1.5vw,26px);background:white;border:1px solid var(--edge);border-radius:12px}
+.dash-kpis article:first-child {background:#161616;color:white;border-color:#161616}
+.dash-kpis article>div {justify-content:flex-start;font-weight:600;font-size:14px}
+#adminPanel .dash-kpis article svg.dash-mini {margin-left:auto;width:25%;flex:0 1 25%;min-width:0;height:24px;background:none;padding:0;border-radius:0}
+#adminPanel .dash-kpis svg {background:#f5f3ef;border-radius:8px;padding:7px;width:32px;height:32px}
+#adminPanel .dash-kpis article:first-child svg:first-child {background:#422523;color:#ff6055}
+.dash-kpis strong {display:block;font-size:clamp(21px,2vw,36px);line-height:1.15;letter-spacing:-.045em;margin:17px 0 6px;overflow-wrap:anywhere}
+#adminPanel small {display:block;color:var(--muted);font-size:12px}
+#adminPanel article:first-child small {color:#c6c5c2}
+.dash-caption {min-height:36px;margin-bottom:14px}
+.dash-caption h3 {font-size:18px;letter-spacing:-.035em;font-weight:750}
+.dash-caption button {min-height:36px;font-size:13px;gap:4px}
+.dash-caption button:hover {color:var(--red)}
+.dash-switch {display:flex;background:var(--off);padding:3px;border-radius:8px}
+.dash-switch button {padding:0 12px;min-height:30px}
+.dash-switch button[aria-pressed=true] {background:#111;color:#fff}
+.dash-chart {display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;position:relative;padding-top:8px}
+.dash-plot {position:relative;height:174px;background:repeating-linear-gradient(#e9e7e4 0 1px,transparent 1px 25%);cursor:crosshair}
+#adminPanel .dash-plot svg {width:100%;height:100%;display:block}
+.dash-plot:has(output:not([hidden]))::before {content:"";position:absolute;inset:0 auto 0 var(--cursor);border-left:1px dashed #555}
+.dash-plot output {position:absolute;top:0;transform:translateX(-50%);background:#111;color:white;font-size:12px;white-space:nowrap;border-radius:5px;padding:7px;z-index:1}
+.dash-empty {position:absolute;top:44%;left:55%;transform:translate(-50%,-50%);background:white;white-space:nowrap;color:var(--muted);pointer-events:none;font-size:13px}
+.dash-axis,.dash-dates {font:11px "IBM Plex Mono",monospace;color:var(--muted)}
+.dash-axis {display:flex;flex-direction:column;justify-content:space-between;text-align:right}
+.dash-dates {grid-column:2}
+.dash-stock {gap:8%;min-height:200px;justify-content:center}
+.dash-ring {width:min(55%,190px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.dash-ring div {width:72%;aspect-ratio:1;border-radius:50%;background:white;display:grid;align-content:center;text-align:center;color:var(--muted);font-size:13px}
+.dash-ring b {font-size:clamp(21px,2vw,32px);line-height:1.15;color:#111}
+.dash-stock ul {width:32%}
+.dash-stock li {display:flex;align-items:center;gap:7px;margin:12px 0}
+.dash-stock i {width:10px;height:10px;border-radius:50%}
+.dash-stock li b {margin-left:auto}
+.dash-ring b {justify-self:center}
+.dash-row {border-top:1px solid var(--edge);min-height:60px;width:100%;text-align:left}
+.dash-row :is(div,span):first-child,.dash-row svg+span {margin-right:auto;min-width:0;overflow-wrap:anywhere}
+.dash-row strong {white-space:nowrap;font-weight:600}
+.dash-row svg {height:44px;width:44px;background:var(--off);border-radius:6px}
+button.dash-row:hover {background:#faf9f7}
+button.dash-row strong {color:var(--red);font-size:13px}
+.dash-state {background:#f0f0ec;padding:4px 9px;border-radius:5px;font-size:12px;min-width:76px;text-align:center}
+.dash-state[data-status="Pendente"] {color:#905100;background:#fff1da}
+.dash-state:is([data-status="Pago"],[data-status="Entregue"]) {color:#206043;background:#e3f3ea}
+.dash-none {padding:28px 0 20px;text-align:center;color:var(--muted)}
+#adminContent table {font-size:14px}
+#adminContent :is(td,th) {padding:14px 10px;vertical-align:middle;border-color:var(--edge);overflow-wrap:anywhere;min-width:104px}
+#adminContent th {background:#f7f6f3;font-weight:600}
+#adminContent td button {padding:8px 10px;border-radius:6px;background:var(--off);margin:2px}
+#adminContent td button:hover {color:white;background:#111}
+.dash-product {display:flex;align-items:center;gap:12px;min-width:185px}
+.dash-product svg {width:52px;height:52px;background:var(--off);border-radius:6px;flex:none}
+#adminContent .dash-actions {display:flex;gap:8px;margin-top:16px}
+#adminContent .dash-actions .line {width:auto}
+#pfPhotos {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 22px}
+.photo-slot {min-width:0;display:flex;flex-direction:column;gap:8px}
+.photo-slot label {font-weight:650}
+.photo-preview {display:grid;place-items:center;height:150px;background:var(--off);border-radius:8px;color:var(--gray)}
+.photo-preview img {width:100%;height:150px;object-fit:contain}
+#pfPhotos input {width:100%;padding:0;border:none;font-size:12px;min-height:40px}
+#pfPhotos input::file-selector-button {border:none;background:#171717;color:white;padding:11px 9px;border-radius:6px;cursor:pointer}
+.photo-slot button {align-self:start;color:var(--red);padding:5px 0}
+@media(max-width:1050px){#pfPhotos {grid-template-columns:repeat(2,minmax(0,1fr))}}
+#adminContent tr:focus {background:#fff0eb}
+#adminContent :is(input,textarea,.btn) {border-radius:6px}
+#adminContent .field {min-width:0}
+#adminContent #pForm {margin:0 0 24px!important;padding:0!important;border:none!important}
+#adminContent #pForm h2 {font:700 22px "Inter Tight",sans-serif!important;text-transform:none!important}
+@media(min-width:1151px) and (max-width:1390px), (max-width:600px){
+  #adminPanel .dash-kpis article svg.dash-mini {display:none}
+}
+@media(max-width:1150px){
+  .dash-kpis {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dash-grid {grid-template-columns:minmax(0,1fr)}
+  .dash-stock ul {max-width:175px}
+}
+@media(max-width:900px){
+  #adminPanel {display:block}
+  #dashSide {display:none;position:fixed;left:0;top:64px;z-index:9;width:245px;height:calc(100dvh - 64px);box-shadow:8px 18px 30px #0003}
+  #dashSide.expanded {display:flex}
+  #dashBar {min-height:64px;padding:0 8px;gap:6px;position:sticky;top:0;z-index:10;background:#111}
+  #dashBar #dashMenu {display:flex}
+  #dashMain {padding:0}
+  #dashFind {width:100%}
+  #dashUser {display:none}
+  #dashCanvas {min-height:calc(100dvh - 64px);border-radius:14px 14px 0 0}
+}
+@media(max-width:600px){
+  #dashHeading {gap:8px;margin-bottom:14px}
+  #dashTitle {width:100%;margin-bottom:6px}
+  #dashNew,#dashHeading #dashPeriod {padding:8px;font-size:13px}
+  #dashNew {margin-left:auto}
+  .dash-kpis {gap:8px}
+  .dash-kpis article {padding:12px}
+  .dash-kpis article>div {font-size:12px;gap:6px}
+  #adminPanel .dash-kpis svg {padding:4px;width:23px;height:23px}
+  .dash-kpis strong {font-size:19px}
+  .dash-caption {flex-wrap:wrap;gap:6px}
+  .dash-caption h3 {font-size:16px}
+  .dash-switch button {padding:0 6px;font-size:12px}
+  .dash-axis,.dash-dates {font-size:9px;gap:0}
+  .dash-row {font-size:12px}
+  .dash-row small {font-size:10px}
+  .dash-state {min-width:0;padding:4px;font-size:11px}
+  #adminContent .form-grid {grid-template-columns:1fr}
+  #adminContent:not(.dash-overview) {padding:10px}
+  #adminContent table {min-width:540px}
+  #dashFind #dashSearch {font-size:16px}
+  #dashFind #dashSearch:placeholder-shown {text-overflow:ellipsis}
+  #dashResults {position:fixed;top:60px;left:8px;right:8px;width:auto}
+}
