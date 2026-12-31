@@ -15,6 +15,7 @@
   <style>
     :root {
       --black: #111111;
+      --eden-blue: #315BEB;
       --off: #F1F0EC;
       --sand: #DED6CA;
       --editorial-red: #98241D;
@@ -174,7 +175,7 @@
       min-width: 20px;
       height: 20px;
       text-align: center;
-      background: var(--red);
+      background: var(--eden-blue);
       color: #fff;
       border-radius: 999px;
       font: 700 11px/1 "Inter Tight", sans-serif;
@@ -475,96 +476,34 @@
     }
 
     /* ---------- Campaign / Manifesto ---------- */
-    .campaign {
-      background: var(--sand);
-      color: var(--black)
-    }
-
-    .campaign h2 {
-      font-family: "Archivo Black", sans-serif;
-      font-size: clamp(48px, 9vw, 140px);
-      line-height: .85;
-      text-transform: uppercase
-    }
-
-    .campaign h2 .r {
-      color: var(--red)
-    }
-
-    .campaign-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      align-items: center
-    }
-
-    @media(max-width:800px) {
-      .campaign-grid {
-        grid-template-columns: 1fr
-      }
-    }
-
-    .manifesto {
-      background: var(--black);
-      color: var(--black)
-    }
-
-    .manifesto h2 {
-      font-family: "Archivo Black", sans-serif;
-      font-size: clamp(48px, 9vw, 140px);
-      line-height: .85;
-      text-transform: uppercase
-    }
-
-    .manifesto p {
-      max-width: 62ch;
-      font-size: clamp(17px, 2vw, 22px);
-      line-height: 1.6;
-      margin-top: 24px
-    }
-
-    .manifesto .ref {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      margin-top: 24px
-    }
-
     /* ---------- Footer ---------- */
     footer {
       background: var(--black);
       color: var(--off);
-      padding: 64px 0 24px
+      padding: 0 0 24px
     }
 
     .foot-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 28px;
-      padding-bottom: 48px
-    }
-
-    @media(max-width:800px) {
-      .foot-grid {
-        grid-template-columns: 1fr 1fr
-      }
+      grid-template-columns: 1fr 1fr 1.35fr minmax(300px,1.6fr);
+      gap: 3vw;
+      padding-block: clamp(32px,3vw,56px)
     }
 
     .foot-grid h2 {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      letter-spacing: .2em;
+      font: 700 12px/1.4 "Inter Tight",sans-serif;
+      letter-spacing: .12em;
       text-transform: uppercase;
-      color: #a9a69e;
+      color: #bbb9b3;
       margin-bottom: 12px
     }
 
     .foot-grid a,
     .foot-grid button {
       display: block;
-      padding: 4px 0;
-      font-size: 14px;
+      padding: 6px 0;
+      font-size: 15px;
+      line-height: 1.4;
       text-align: left
     }
 
@@ -601,7 +540,7 @@
     .news {
       display: flex;
       gap: 0;
-      max-width: 420px;
+      width: 100%;
       margin-top: 10px
     }
 
@@ -614,7 +553,7 @@
     }
 
     .news button {
-      background: var(--red);
+      background: var(--eden-blue);
       color: #fff;
       padding: 12px 16px;
       font-family: "IBM Plex Mono", monospace;
@@ -885,7 +824,7 @@
 
     .thumbs button[aria-pressed=true] {
       font-weight: 700;
-      box-shadow: inset 0 -2px var(--red)
+      box-shadow: inset 0 -2px var(--eden-blue)
     }
 
     #zoomBtn {
@@ -903,9 +842,7 @@
     }
 
     .piece-info .kicker {
-      font: 500 .8125rem/1.5 "IBM Plex Mono", monospace;
-      letter-spacing: .08em;
-      color: var(--red);
+      color: var(--eden-blue);
       text-transform: uppercase
     }
 
@@ -938,7 +875,7 @@
     }
 
     #detailFav[aria-pressed=true] {
-      color: var(--red)
+      color: var(--eden-blue)
     }
 
     #detailFav[aria-pressed=true] svg {
@@ -973,6 +910,7 @@
     }
 
     .variants .sel {
+      border-radius: 9px;
       min-width: 46px;
       min-height: 46px;
       border: 1px solid #767570;
@@ -986,8 +924,8 @@
 
     .variants .sel[aria-pressed=true] {
       color: white;
-      background: #151515;
-      border-color: #151515;
+      background: var(--eden-blue);
+      border-color: var(--eden-blue);
       font-weight: 700
     }
 
@@ -1002,7 +940,7 @@
     }
 
     .variants .sel:enabled:hover {
-      box-shadow: inset 0 0 0 1px #111
+      box-shadow: inset 0 0 0 1px var(--eden-blue)
     }
 
     #sizeGuideBtn {
@@ -1228,7 +1166,7 @@
     }
 
     #searchOpen[aria-expanded=true] {
-      border-bottom-color: var(--red)
+      color: var(--eden-blue)
     }
 
     #searchPanel {
@@ -1238,9 +1176,9 @@
       width: min(420px, calc(100% - 32px));
       color: var(--black);
       background: var(--off);
-      border-top: 3px solid var(--red);
+      border-radius: 18px;
       box-shadow: 0 10px 28px #0002;
-      padding: 8px 18px 12px;
+      padding: 14px;
       text-align: left;
       max-height: 65dvh;
       overflow: auto;
@@ -1250,7 +1188,9 @@
     .search-box {
       display: flex;
       align-items: center;
-      border-bottom: 1px solid #171717
+      border: 1px solid #aaa8a2;
+      background:white;
+      border-radius: 12px
     }
 
     .search-box button {
@@ -1276,8 +1216,8 @@
     }
 
     .search-box:has(#searchInput:focus) {
-      border-color: var(--red);
-      box-shadow: 0 1px var(--red)
+      border-color: var(--eden-blue);
+      box-shadow: 0 0 0 1px var(--eden-blue)
     }
 
     @media(forced-colors:active) {
@@ -1306,7 +1246,8 @@
 
     #searchResults button {
       display: grid;
-      grid-template-columns: 44px 1fr auto;
+      grid-template-columns: 48px minmax(0,1fr) auto;
+      overflow-wrap:anywhere;
       gap: 12px;
       text-align: left;
       align-items: center;
@@ -1321,7 +1262,8 @@
     }
 
     #searchResults button:is(:hover, :focus-visible) {
-      background: #e6e4df
+      background: #e4e9fa;
+      border-radius: 9px
     }
 
     #searchResults button:focus-visible {
@@ -1494,8 +1436,8 @@
       #siteHeader .h-left { gap: clamp(14px, 1.5vw, 26px) }
     }
     /* Curvas invertidas nos encontros com a fotografia. */
-    :where(#siteHeader:not(.on-light), :is(#catalogGrid,#favoritesGrid) .fav, .campaign-photos figcaption)::before,
-    :where(#siteHeader:not(.on-light), :is(#catalogGrid,#favoritesGrid) .fav, .campaign-photos figcaption)::after {
+    :where(#siteHeader:not(.on-light), :is(#catalogGrid,#favoritesGrid) .fav)::before,
+    :where(#siteHeader:not(.on-light), :is(#catalogGrid,#favoritesGrid) .fav)::after {
       content: "";
       position: absolute;
       width: var(--curve);
@@ -1505,18 +1447,13 @@
     }
     #siteHeader:not(.on-light)::before, :is(#catalogGrid,#favoritesGrid) .fav::before { right: 100%; top: 0 }
     #siteHeader:not(.on-light)::after, :is(#catalogGrid,#favoritesGrid) .fav::after { right: 0; top: 100% }
-    .campaign-photos figcaption::before, .campaign-photos figcaption::after {
-      background: radial-gradient(circle at 0 0, transparent 17px, var(--sand) 18px)
-    }
-    .campaign-photos figcaption::before { right: 100%; bottom: 0 }
-    .campaign-photos figcaption::after { right: 0; bottom: 100% }
     .hero {
       position: relative;
       isolation: isolate;
       display: flex;
       flex-direction: column;
       justify-content: end;
-      min-height: clamp(550px, 81svh, 960px);
+      min-height: clamp(max(490px, 38vw), 81svh, 72vw);
       background: var(--black);
       color: white;
       padding: 110px 5% 80px
@@ -1535,15 +1472,14 @@
       transition: opacity 1.15s ease-in-out
     }
     .hero-art .current { opacity: 1 }
-    #topo .hero-art img:first-child { opacity: 1 }
-    #topo .hero-art img.hero-jesus { object-position: 67% center }
+    #topo .hero-art img:first-child { opacity: 1; object-position: 77% top }
+    #topo .hero-art img.hero-jesus { object-position: 67% top }
     .hero-art::after {
       content: "";
       background: linear-gradient(0deg,#0009,transparent 66%),linear-gradient(90deg,#0007,transparent 72%)
     }
-    .detail-photo .hero-art img.current { object-position: 76% center }
     #topo .kicker { color: #fff; text-shadow: 0 1px 4px #0008 }
-    .hero h1, .detail-photo h2 {
+    .hero h1 {
       font: 400 clamp(54px, 6.5vw, 122px)/.96 "Archivo Black", sans-serif;
       letter-spacing: -.055em;
       max-width: 7ch;
@@ -1593,9 +1529,7 @@
     .look-controls [aria-pressed=true] .look-progress { display: block }
     @media(max-width:800px) {
       #siteHeader:not(.on-light) { gap: 12px; padding: 4px 12px }
-      .hero { min-height: clamp(570px, 83svh, 790px); padding: 120px 5% 126px }
-      .hero-art img { object-position: 65% top }
-      .hero-art img:last-child { object-position: 78% top }
+      .hero { min-height: clamp(500px, 78svh, 105vw); padding: 100px 5% 86px }
       .hero-art::after { background: linear-gradient(0deg,#000e, #0006 42%, transparent 80%) }
       .hero .sub { max-width: 34ch }
       .hero-actions { margin-top: 18px; gap: 8px }
@@ -1650,107 +1584,6 @@
       font-size: 12px
     }
 
-    section.campaign {
-      padding: 100px 0
-    }
-
-    .campaign-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 3vw 1vw
-    }
-
-    .campaign-grid > div {
-      container-type: inline-size;
-    }
-
-    .campaign h2 {
-      font-size: min(13cqw, 140px);
-      line-height: 1;
-    }
-
-    .campaign h2 .r {
-      color: transparent;
-      -webkit-text-stroke: 1px #111
-    }
-
-    .campaign .kicker {
-      color: var(--editorial-red);
-      margin-bottom: 18px
-    }
-
-    .campaign .cta.ghost {
-      border-color: #111 !important
-    }
-
-
-    @media(max-width:800px) {
-
-      .campaign .campaign-grid {
-        gap: 24px
-      }
-    }
-
-    .campaign-photos figure {
-      min-width: 0;
-      position: relative
-    }
-
-    .campaign-photos img {
-      width: 100%;
-      height: auto
-    }
-
-    .campaign-photos figcaption {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      max-width: calc(100% - 36px);
-      border-top-left-radius: 18px;
-      padding: 14px 4px 6px 18px;
-      background: var(--sand);
-      font: 10px 'IBM Plex Mono', monospace;
-      letter-spacing: .12em;
-      color: #595959;
-      text-transform: uppercase
-    }
-
-    section.manifesto {
-      padding: 0
-    }
-
-    .manifesto-grid {
-      display: grid;
-      background: var(--off);
-      border-radius: 0 0 clamp(14px, 1.4vw, 22px) clamp(14px, 1.4vw, 22px);
-      overflow: hidden;
-      grid-template-columns: 2fr 1fr
-    }
-
-    .manifesto-copy {
-      container-type: inline-size;
-      padding: 70px 4%
-    }
-
-    .manifesto-copy h2 {
-      margin-top: clamp(20px, .34em, 40px);
-      font-size: min(10.8cqw, 140px);
-      line-height: .98;
-    }
-
-    .manifesto p {
-      font-size: 16px;
-      max-width: 55ch
-    }
-
-    .manifesto-image {
-      object-position: 84% center;
-      filter: saturate(.78);
-      width: 100%;
-      height: 100%;
-      min-height: 450px;
-      object-fit: cover
-    }
-
     .giant {
       font-size: clamp(88px, 12vw, 220px);
       padding-top: max(28px, .24em);
@@ -1760,17 +1593,6 @@
     }
 
     @media(max-width:800px) {
-      .campaign-grid,
-      .manifesto-grid {
-        grid-template-columns: 1fr
-      }
-
-
-      .manifesto-image {
-        min-height: 260px;
-        max-height: 420px
-      }
-
       .giant {
         font-size: 22vw
       }
@@ -1900,7 +1722,6 @@
     .manifesto p { color: #393631 }
     .manifesto .kicker, .manifesto .ref { color: var(--editorial-red) }
 
-    .campaign figcaption,
     .filters .lbl,
     .prod-meta {
       color: #555
@@ -1908,8 +1729,8 @@
 
     .foot-grid .news button {
       color: #fff;
-      background: var(--red);
-      padding: 10px 14px
+      background: var(--eden-blue);
+      padding: 10px 18px
     }
 
     .size-btn,
@@ -1931,10 +1752,6 @@
     @media(max-width:800px) {
       .stock-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr))
-      }
-
-      .foot-grid {
-        grid-template-columns: 1fr
       }
 
       .wrap {
@@ -2040,10 +1857,14 @@
       letter-spacing: -.045em
     }
 
-    #dropLabel {
-      color: var(--red);
-      font: 500 .875rem/1.4 "IBM Plex Mono", monospace;
+    .hero .kicker, .campaign .kicker, #dropLabel, .manifesto .kicker, .piece-info .kicker {
+      font: 700 clamp(.75rem, .7rem + .14vw, .875rem)/1.4 "Inter Tight", sans-serif;
       letter-spacing: .1em;
+      text-wrap: balance
+    }
+
+    #dropLabel {
+      color: var(--eden-blue);
       margin-bottom: 12px
     }
 
@@ -2053,10 +1874,7 @@
         min-width: 0
       }
 
-      #dropLabel {
-        font-size: .75rem;
-        letter-spacing: .02em
-      }
+      .hero .kicker, .campaign .kicker, #dropLabel, .manifesto .kicker, .piece-info .kicker { letter-spacing: .08em }
 
       .prod .prod-name {
         min-height: 2.5em
@@ -2579,8 +2397,7 @@
     }
 
     .co-link:hover,
-    #coEdit,
-    #coEmpty a {
+    #coEdit {
       text-decoration: underline;
       text-underline-offset: 4px
     }
@@ -2807,8 +2624,54 @@
       margin-top: 16px
     }
 
-    #coSubmit:hover {
-      background: var(--red)
+    #view-checkout .checkout { padding-top:clamp(88px,7vw,116px) }
+    #view-checkout .checkout:has(#coEmpty:not([hidden])) {
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      min-height:max(520px,64svh); text-align:center;
+      padding-block:120px 72px
+    }
+    .checkout:has(#coEmpty:not([hidden])) > .co-link { display:none }
+    .checkout:has(#coEmpty:not([hidden])) #checkoutTitle {
+      font:700 12px/1.4 "Inter Tight",sans-serif; letter-spacing:.13em;
+      color:var(--eden-blue); margin:0 0 16px
+    }
+    #coEmpty svg { display:block; margin:0 auto 20px }
+    #view-checkout #coEmpty h2 {
+      font:400 clamp(28px,3.2vw,50px)/1.06 "Archivo Black",sans-serif;
+      letter-spacing:-.05em; text-wrap:balance
+    }
+    #coEmpty p { color:#535353; margin:14px auto 26px; max-width:38ch; text-wrap:balance }
+    #coEmpty a, #view-checkout #coSubmit, #trackForm .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:16px;
+      background:var(--eden-blue); color:white; border:0; border-radius:28px;
+      min-height:48px; padding:12px 26px; font:650 16px/1.3 "Inter Tight",sans-serif;
+      text-transform:none; letter-spacing:0; transition:background .18s ease
+    }
+    #coEmpty a:hover, #view-checkout #coSubmit:enabled:hover, #trackForm .btn:enabled:hover { background:#2146ad }
+    .tracking {
+      width:min(100% - 36px,500px); margin:auto; min-height:68svh;
+      padding:clamp(96px,12vh,144px) 0 clamp(48px,8vh,96px);
+      display:flex; flex-direction:column; justify-content:center
+    }
+    .tracking header { text-align:center; margin-bottom:26px }
+    .tracking header svg { display:block; margin:0 auto 16px; color:var(--eden-blue) }
+    #trackTitle { font:400 clamp(24px,7.1vw,44px)/1.08 "Archivo Black",sans-serif; text-transform:uppercase; letter-spacing:-.05em }
+    .tracking header p { color:#535353; line-height:1.45; margin:12px auto 0; text-wrap:balance }
+    #trackForm label { display:block; font:600 15px/1.4 "Inter Tight",sans-serif; letter-spacing:0; text-transform:none; margin-bottom:6px }
+    #trackForm .field { margin:0 0 18px }
+    #trackForm input { width:100%; min-height:50px; border:1px solid #aaa8a2; border-radius:9px; padding:12px 14px; font-size:16px }
+    #trackForm input:focus { outline:2px solid var(--eden-blue); outline-offset:2px }
+    #trackForm .btn { width:100%; margin-top:4px }
+    #trackResult:not(:empty) { margin-top:20px; padding:18px; background:#e8e6e0; border-radius:14px; line-height:1.5; overflow-wrap:anywhere }
+    #trackResult .note { margin:4px 0 12px }
+    #coLayout .co-summary { border-radius:18px }
+    #coLayout .field :is(input,select), #coCoupon { border-radius:8px; min-height:46px }
+    #coLayout #checkoutForm h2 span, #coEdit { color:var(--eden-blue) }
+    #view-checkout #coSubmit { width:100% }
+    @media(max-width:540px) {
+      #view-checkout .checkout:has(#coEmpty:not([hidden])) { min-height:65svh; padding-block:110px 54px }
+      #view-checkout #checkoutTitle { font-size:clamp(24px,7.6vw,34px) }
+      #view-checkout #coSubmit { padding-inline:12px }
     }
 
     @media(max-width:900px) {
@@ -2899,34 +2762,47 @@
       font-weight: 600;
       font-size: .9375rem
     }
-    #view-favorites a:hover { color: var(--red) }
+    #view-favorites .wrap > a:hover { color: var(--eden-blue) }
+    #view-favorites .wrap:has(#favoritesEmpty:not([hidden])) {
+      display:flex; flex-direction:column; justify-content:center;
+      min-height:max(520px,64svh); padding-block:110px 64px
+    }
+    #view-favorites .wrap:has(#favoritesEmpty:not([hidden])) > a,
+    .favorites-heading:has(+ #favoritesEmpty:not([hidden])) #favoritesStatus { display:none }
+    .favorites-heading:has(+ #favoritesEmpty:not([hidden])) { justify-content:center; border:0; padding:0 0 16px }
+    .favorites-heading:has(+ #favoritesEmpty:not([hidden])) #favoritesTitle {
+      color:var(--eden-blue); font:700 12px/1.4 "Inter Tight",sans-serif; letter-spacing:.13em
+    }
     #favoritesEmpty {
       display: grid;
       justify-items: center;
       text-align: center;
-      padding: clamp(48px, 8svh, 100px) 0 24px
+      gap:0
     }
-    #favoritesEmpty svg { color: var(--red); margin-bottom: 20px }
-    #favoritesEmpty h2 { font: 700 clamp(23px, 3vw, 32px)/1.15 "Inter Tight", sans-serif; letter-spacing: -.03em }
+    #favoritesEmpty svg,#bagEmpty svg { color:var(--eden-blue); margin-bottom:20px }
+    #favoritesEmpty h2,#bagEmpty h3 { font:400 clamp(26px,3vw,44px)/1.08 "Archivo Black",sans-serif; letter-spacing:-.045em; text-transform:uppercase; text-wrap:balance }
     #favoritesEmpty p { max-width: 40ch; margin: 12px auto 24px; color: #55524d; line-height: 1.5; text-wrap: balance }
-    #favoritesEmpty a { padding: 0 24px; background: #111; color: white; border-radius: 32px }
-    #favoritesEmpty a:hover { background: var(--red); color: white }
     #favoritesGrid:empty { display: none }
-    body:has(#view-favorites.active) #favoritesOpen svg { fill: var(--red); color: var(--red) }
+    body:has(#view-favorites.active) #favoritesOpen svg { fill: var(--eden-blue); color: var(--eden-blue) }
     .prod .tee svg.product-photo, .co-thumb svg.product-photo {
       clip-path:none;
       width:100%;
       height:100%;
       transform:none;
     }
-    #atendimento summary {cursor:pointer;padding:8px 0}
+    #atendimento summary {cursor:pointer;padding:6px 0;display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.4}
+    #atendimento summary::-webkit-details-marker {display:none}
+    #atendimento summary::after {content:"+";color:#bbb}
+    #atendimento details[open] summary::after {content:"−"}
     #atendimento p {font-size:14px;line-height:1.6;max-width:48ch;margin-bottom:14px}
-    #atendimento a {text-decoration:underline}
+    #atendimento a {text-decoration:underline;display:inline;padding:0;font-size:inherit}
     #receipt {margin-top:clamp(18px,3vw,46px)}
     #receiptTitle {margin:0 0 20px;outline:none;scroll-margin-top:100px}
-    #receiptTitle::after {content:".";color:var(--red)}
+    #receiptTitle::after {content:".";color:var(--eden-blue)}
     .receipt-status {display:flex;align-items:center;gap:9px;font-weight:600;margin-bottom:18px}
-    .receipt-status svg {width:22px;height:22px;color:var(--red);flex:none}
+    .receipt-status svg {width:22px;height:22px;color:var(--eden-blue);flex:none}
+    #receipt #receiptWhats { display:flex; align-items:center; justify-content:center; gap:8px; border-radius:28px; background:var(--eden-blue); min-height:48px; font:600 16px "Inter Tight",sans-serif; letter-spacing:0; text-transform:none }
+    #receipt #receiptWhats:hover { background:#2146ad }
     .receipt-number {border-block:1px solid #bcbab4;padding:14px 0;margin-bottom:22px}
     .receipt-number small {display:block}
     #receiptCode {font:600 clamp(20px,2vw,28px)/1.3 "IBM Plex Mono",monospace;overflow-wrap:anywhere;user-select:all}
@@ -2953,9 +2829,16 @@
       font-size: 14px;
       overflow-wrap: anywhere
     }
-    #searchIdeas button:hover { border-color: var(--black) }
-    .piece-actions .btn { min-height: 46px }
-    .piece-actions .btn.red:hover { background: #a80000 }
+    #searchIdeas button { min-height:44px }
+    #searchIdeas button:hover { border-color:var(--eden-blue); color:var(--eden-blue) }
+    #searchResults button > span:first-child { overflow:hidden; border-radius:8px; background:#e7e5df }
+    #searchResults button > span:last-child { font-weight:600 }
+    #mobileMenu { padding:80px 6vw max(32px,env(safe-area-inset-bottom)) }
+    #mobileMenu .kicker { color:#a0b6ff; margin-bottom:18px; font:700 12px "Inter Tight",sans-serif; letter-spacing:.12em }
+    #mobileMenu .big { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 0; font-size:clamp(25px,7.6vw,48px); letter-spacing:-.045em }
+    #mobileMenu .big::after { content:"↗"; font:400 24px "Inter Tight",sans-serif; color:#a0b6ff }
+    #mobileMenu .big:is(:focus-visible,:hover) { color:#a0b6ff }
+    #menuClose { position:absolute; top:16px; right:6vw; font:600 16px "Inter Tight",sans-serif; text-transform:none; letter-spacing:0 }
     .piece-price, .co-line { font-variant-numeric: tabular-nums }
     .thumbs [data-view]:not([hidden]) { display: inline-flex; align-items: center; gap: 6px }
     .thumbs img { width: 36px; height: 42px; object-fit: contain; background: #e3e1dc; border-radius: 4px }
@@ -2985,6 +2868,12 @@
       border-radius: 0 0 0 16px
     }
     .prod .fav[aria-pressed=true] { color: var(--red) }
+    #favoritesGrid .prod .fav[aria-pressed=true],#relatedGrid .prod .fav[aria-pressed=true],
+    #favoritesGrid .prod summary:hover,#favoritesGrid .prod details[open] summary { color:var(--eden-blue) }
+    #favoritesGrid .sizes :checked + span { background:var(--eden-blue); border-color:var(--eden-blue); color:white }
+    #favoritesGrid .sizes label span { border-radius:8px }
+    #favoritesGrid .prod { min-width:0 }
+    #favoritesGrid .add-item { max-width:100%; overflow-wrap:anywhere }
     #bagPanel .drawer {
       display: flex;
       flex-direction: column;
@@ -3014,22 +2903,8 @@
       display: grid;
       justify-items: center
     }
-    #bagEmpty svg { color: var(--red); margin-bottom: 20px }
-    #bagEmpty h3 { font: 700 26px/1.15 "Inter Tight",sans-serif; letter-spacing: -.035em }
+    #bagEmpty h3 { font-size:clamp(24px,6vw,30px) }
     #bagEmpty p { max-width: 32ch; text-wrap: balance; line-height: 1.5; color: #55524d; margin: 12px auto 24px }
-    #bagEmpty a {
-      display: inline-flex;
-      gap: 12px;
-      align-items: center;
-      min-height: 46px;
-      padding: 0 24px;
-      background: #111;
-      color: white;
-      border-radius: 32px;
-      font-size: 15px;
-      font-weight: 600
-    }
-    #bagEmpty a:hover { background: var(--red) }
     #bagContent { flex: 1 0 auto; display: flex; flex-direction: column }
     #bagItems { margin-bottom: auto }
     .bag-item .thumb { border-radius: 12px; align-self: start }
@@ -3040,19 +2915,26 @@
     #bagCoupon { min-width: 0; flex: 1; padding: 12px; border: 1px solid #999; background: transparent; font-size: 16px }
     #bagCouponBtn { width: auto }
     #bagContent .btn { font: 600 15px "Inter Tight",sans-serif; text-transform: none; letter-spacing: 0 }
-    #bagContent #goCheckout { border-radius: 32px }
+    #bagCoupon,#bagCouponBtn { border-radius:9px; min-height:46px }
+    #bagItems [data-rem]:hover { color:var(--red) }
     #bagContent .line { border: 0; text-decoration: underline; text-underline-offset: 4px }
     #bagContent > .note { text-align: center; text-wrap: balance; line-height: 1.45 }
-    .drawer .btn, #view-checkout .btn, .piece-actions .btn { border-radius: 4px }
-    @media(max-width:640px) {
-      .campaign-photos figcaption { font-size: 9px; letter-spacing: .04em; padding-top: 10px }
+    #bagEmpty a,#favoritesEmpty a,#bagContent #goCheckout,#productDetail .piece-actions .btn,#lookQuick #lookAdd,#favoritesGrid .add-item {
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      min-height:48px; padding:12px 20px; background:var(--eden-blue); color:white;
+      border:1px solid transparent; border-radius:28px; font:650 16px/1.3 "Inter Tight",sans-serif;
+      letter-spacing:0; text-transform:none; transition:background .18s ease
     }
-    .drawer .btn.red:hover, #view-checkout .btn.red:hover { background: #a40000 }
+    :is(#bagEmpty a,#favoritesEmpty a,#bagContent #goCheckout,#productDetail #detailAdd,#lookQuick #lookAdd,#favoritesGrid .add-item):hover:not(:disabled) { background:#2146ad; color:white }
+    #productDetail #detailBuy { background:transparent; color:var(--black); border-color:#aaa8a2 }
+    #productDetail #detailBuy:hover:enabled { border-color:var(--eden-blue); color:var(--eden-blue) }
+    #productDetail #detailAdd { gap:4px; flex-wrap:wrap }
+    :is(#view-favorites,#view-product,#bagPanel,#lookQuick,#searchPanel) :focus-visible { outline-color:var(--eden-blue) }
     .news input::placeholder { color: #bbb }
-    .foot-grid .news { border: 1px solid #777; padding: 4px }
+    .foot-grid .news { border: 1px solid #626262; padding: 3px; border-radius: 28px }
     .foot-grid .news input { border: none; padding: 8px 14px }
-    .foot-grid .news button { min-height: 42px }
-    .foot-grid .news-caption { font-size: 15px; max-width: 35ch }
+    .foot-grid .news button { min-height:44px; border-radius:24px; font:600 14px "Inter Tight",sans-serif; text-transform:none; letter-spacing:0 }
+    .foot-grid .news-caption { font-size:15px; line-height:1.4; padding-top:6px }
     @media(max-width:460px) {
       .thumbs [data-view]:not([hidden]) { padding-inline: 4px; gap: 4px; font-size: 14px }
       .thumbs img { width: 25px; height: 32px }
@@ -3092,17 +2974,14 @@
       #siteHeader:not(.on-light) :is(.logo,#menuOpen,#bagOpen,#searchOpen):focus-visible { outline-color: white }
       #siteHeader:not(.on-light) #searchPanel { width: 94vw; right: 3vw }
       .hero {
-        min-height: clamp(460px, 82svh, 820px);
+        min-height: clamp(420px, 82svh, 185vw);
         text-align: center;
         padding: 106px 12px 52px
       }
-      .hero-art img { object-position: 69% top }
-      #topo .hero-art img.hero-jesus { object-position: 52% center }
-      .detail-photo .hero-art img.current { object-position: 69% center }
+      #topo .hero-art img:first-child { object-position: 82% top }
       .hero-art::after { background: linear-gradient(180deg,#000a, transparent 25%, transparent 48%, #000d) }
       #topo .kicker, .hero .sub { display: none }
-      .detail-photo .kicker { margin-bottom: 10px; font-size: 10px }
-      .hero h1, .detail-photo h2 {
+      .hero h1 {
         max-width: none;
         margin: 0;
         font: 700 clamp(14px, 4vw, 20px)/1.25 "Inter Tight", sans-serif;
@@ -3115,7 +2994,217 @@
       .look-controls { left: 50%; bottom: 3px; transform: translateX(-50%); gap: 6px }
       .look-controls button { width: 16vw }
     }
+    @media (orientation: portrait) and (max-width: 640px) {
+      #topo .hero-art { container-type: size }
+      #topo .hero-art img.hero-jesus {
+        object-position: 89% top;
+        /* A estampa fica a 75% da largura da foto 16:9. */
+        object-position: max(100%, calc(50% - 44.44cqh)) top
+      }
+    }
+    @media (orientation: portrait) and (min-width: 641px) {
+      .hero { min-height: min(80svh, 100vw); padding-bottom: 64px }
+      .hero h1 { max-width: none; font-size: 6vw; margin: 8px 0 }
+      .hero-actions { margin-top: 14px }
+      .look-controls { left: 50%; bottom: 4px; transform: translateX(-50%) }
+      .hero-art::after { background: linear-gradient(0deg,#000c,transparent 53%) }
+    }
+    @media (orientation: landscape) and (max-height: 560px) {
+      .hero { min-height: calc(100svh - 38px); padding: 80px 4% 48px }
+      .hero h1 { font-size: clamp(24px, 10svh, 54px); margin: 0 }
+      .hero .kicker, .hero .sub { display: none }
+      .hero-actions { margin-top: 12px; gap: 8px }
+      .hero-actions a { min-height: 44px; font-size: 13px; padding-inline: 14px }
+      .look-controls { bottom: 0; left: 50%; transform: translateX(-50%) }
+      #topo .hero-art img.hero-jesus { object-position: 67% top }
+    }
+    @media (orientation: landscape) and (max-height: 560px) and (min-width: 641px) {
+      #siteHeader:not(.on-light) { position: relative; top: auto; width: 100%; border-radius: 0 }
+      #siteHeader:not(.on-light)::before, #siteHeader:not(.on-light)::after { display: none }
+      #topo { min-height: calc(100svh - 104px); padding-top: 20px }
+    }
+    #topo .jesus-intro { text-align: left; color: #f4ebd9; padding-inline: 0 }
+    #topo .jesus-intro .kicker {
+      display: block;
+      color: var(--eden-blue);
+      font-size: 11px;
+      letter-spacing: .16em;
+      margin: 0 0 3px
+    }
+    #topo .jesus-intro h2 {
+      font: 700 clamp(16px, 1.35vw, 21px)/1.2 "Inter Tight", sans-serif;
+      letter-spacing: .2em;
+      margin: 0
+    }
+    #topo .jesus-intro .hero-actions { justify-content: start; margin-top: 15px; gap: 8px }
+    #topo .jesus-intro .hero-actions a {
+      background: #f4ebd9;
+      font-size: 13px;
+      min-height: 38px;
+      padding-inline: clamp(14px, 4vw, 21px)
+    }
+    #topo .jesus-intro .hero-actions .secondary { background: #0002; border-color: #f4ebd9bd; color: inherit }
+    @media (hover:hover) {
+      #topo .jesus-intro .hero-actions a:hover { background: #fff; color: #111 }
+    }
+    @media (max-width: 640px), (pointer: coarse) {
+      #topo .jesus-intro .hero-actions a { min-height: 44px }
+      #topo .jesus-intro { margin-inline: 2% }
+      #topo:has(.hero-jesus.current) .hero-art::after { background: linear-gradient(0deg,#000e,transparent 55%) }
+    }
+    @media (max-width:640px) and (orientation:portrait) {
+      #topo .jesus-intro { text-align: center; margin: 0 auto; width: min(94%, 360px) }
+      #topo .jesus-intro .kicker { font-size: 10px }
+      #topo .jesus-intro h2 { font-size: clamp(14px, 4vw, 17px) }
+      #topo .jesus-intro .hero-actions { justify-content: center; gap: 6vw; margin-top: 10px }
+      #topo:has(.hero-jesus.current) .hero-art::after {
+        background: linear-gradient(#0007, transparent 20%, transparent 48%, #000b 82%, #0006)
+      }
+    }
+    #colecoes {
+      display: grid;
+      grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: 18px 8px;
+      max-width: 1680px;
+      margin: auto;
+      padding: clamp(28px,4vw,72px) 3%
+    }
+    .look-cover, .look-frame { position: relative; overflow: hidden; border-radius: 12px; display: block }
+    .look-cover { grid-column: span 2; grid-row: span 2; background: #292923; color: white }
+    .look-cover img { position: absolute; inset: 0; object-position: 57% center }
+    .look-cover h2 {
+      position: absolute; inset: auto 0 0; padding: 18% 6% 6%;
+      font: 400 clamp(28px,3.5vw,62px)/1 "Archivo Black",sans-serif;
+      letter-spacing: -.05em; text-transform: uppercase;
+      background: linear-gradient(transparent,#000b)
+    }
+    .look-cover small { display: block; font: 700 12px/1.4 "Inter Tight",sans-serif; letter-spacing: .12em; margin-bottom: 8px }
+    .look-piece { text-align: left; min-width: 0; color: var(--black) }
+    .look-frame { aspect-ratio: 4/5; background: #171717 }
+    #colecoes img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .28s ease }
+    .look-photo { display:block; width:100%; height:100% }
+    .look-photo:focus-visible { outline-offset:-5px }
+    .look-buy { position:absolute; right:6px; bottom:6px; width:44px; height:44px; background:var(--off); border-radius:50%; display:grid; place-items:center }
+    .look-buy:hover { background:white; color:var(--eden-blue) }
+    #lookQuick { margin:auto; width:min(92%,410px); padding:28px 22px; background:var(--off); color:var(--black); border:0; border-radius:16px }
+    #lookQuick::backdrop { background:#0008 }
+    #lookQuick h2 { font:24px "Archivo Black",sans-serif; margin-right:40px }
+    #lookQuick p { margin:8px 0 20px }
+    #lookQuick fieldset { border:0; display:flex; flex-wrap:wrap; gap:6px }
+    #lookQuick legend { margin-bottom:10px }
+    #lookQuick button { min-width:44px; min-height:44px }
+    #lookQuick [data-size] { border:1px solid #aaa; border-radius:8px }
+    #lookQuick [aria-pressed=true] { background:var(--eden-blue); border-color:var(--eden-blue); color:white }
+    #lookQuick :disabled { opacity:.5; cursor:default }
+    #lookQuick [data-size]:disabled { text-decoration:line-through }
+    #lookQuick .btn { width:100%; margin-top:18px; border-radius:30px }
+    #lookClose { position:absolute; top:16px; right:12px; font-size:26px }
+    body:has(#lookQuick[open]) { overflow:hidden }
+    .look-caption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:3px 8px; margin:9px 1px 0; font-size:clamp(13px,1vw,16px) }
+    @media(max-width:960px) {
+      .look-caption { flex-direction: column }
+      .look-piece { align-self: start }
+    }
+    @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+      .look-piece:hover img { transform:scale(1.03) }
+    }
+    @media(max-width:800px) {
+      #colecoes { grid-template-columns: repeat(2,minmax(0,1fr)); padding-inline: 4% }
+      .look-cover { grid-row: auto; aspect-ratio: 1.36 }
+      .look-cover h2 { padding: 18% 5% 5% }
+      .look-cover small { font-size: 10px; margin-bottom: 4px }
+    }
     .manifesto-copy h2 span { display: block }
+    #topo .hero-intro { text-shadow:0 1px 6px #0006 }
+    section.block.campaign { background:var(--eden-blue); color:#fff }
+    section.block.manifesto { background:var(--black); color:var(--off); border-bottom:1px solid #333 }
+    section.block:is(.campaign,.manifesto) { padding:clamp(42px,5vw,90px) 4% }
+    .campaign-grid.wrap,.manifesto-copy.wrap { max-width:1520px; margin:auto; padding:0; display:grid; grid-template-columns:1.7fr 1fr; align-items:center; gap:4vw }
+    .campaign-grid h2,.manifesto-copy h2 { font:400 min(5.5vw,92px)/.98 "Archivo Black",sans-serif; letter-spacing:-.055em }
+    @supports (-webkit-text-stroke:1px black) {
+      .campaign-grid h2 span { -webkit-text-stroke:1.5px #fff; color:transparent }
+    }
+    .campaign-grid p,#manifesto p:not(.kicker,.ref) { font-size:clamp(18px,1.5vw,26px); line-height:1.4; max-width:35ch; color:inherit }
+    #manifesto em,#manifesto .kicker { font-style:normal; color:var(--eden-blue) }
+    #manifesto .ref { margin-top:22px; color:#ccc; letter-spacing:.1em; text-transform:uppercase; font-size:12px }
+    #productBack { min-height:44px; margin-bottom:12px; font-weight:600 }
+    #sizeGuideBtn { text-decoration:underline; text-underline-offset:3px }
+    #chosenSize { display:none }
+    @media(max-width:960px) {
+      footer .foot-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 16px }
+      .foot-grid>div>a,.foot-grid>div>button,#atendimento summary { min-height:44px; display:flex; align-items:center }
+      .foot-grid h2 { margin-bottom:6px }
+    }
+    @media(max-width:640px) {
+      .foot-grid>div:nth-child(n+3) { grid-column:1/-1; border-top:1px solid #333; padding-top:22px }
+      #atendimento summary { justify-content:space-between }
+    }
+    @media(max-width:760px) {
+      .campaign-grid.wrap,.manifesto-copy.wrap { grid-template-columns:1fr; gap:24px }
+      .manifesto-copy h2 { font-size:9.1vw }
+      section.block.campaign { padding:clamp(36px,10vw,56px) 5% }
+      .campaign-grid.wrap { justify-items:center; text-align:center; gap:16px }
+      .campaign-grid h2 { font-size:min(9.25vw,52px); line-height:1.1; letter-spacing:-.045em }
+      .campaign-grid h2 span { -webkit-text-stroke-width:1px }
+      .campaign-grid p { max-width:38ch; font-size:clamp(15px,4.2vw,17px); line-height:1.45; text-wrap:balance }
+      footer .giant { font-size:16vw }
+      #chosenSize { display:inline }
+      #view-product.active #detailAdd { position:fixed; z-index:40; inset:auto 12px calc(10px + env(safe-area-inset-bottom)); width:calc(100% - 24px); margin:0; min-height:50px; padding:12px 6px; font-size:clamp(13px,3.7vw,16px); box-shadow:0 3px 18px #0002 }
+      body:has(#view-product.active) { padding-bottom:calc(76px + env(safe-area-inset-bottom)) }
+    }
+    /* A coleção curta ocupa a largura da vitrine, inclusive em tablets. */
+    #catalogo.compact {
+      max-width: 1240px;
+      padding-block: clamp(32px, 4vw, 64px)
+    }
+    #catalogo.compact #catalogGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(12px, 2vw, 32px)
+    }
+    #catalogGrid > .prod:only-child {
+      grid-column: 1 / -1;
+      width: min(100%, 490px);
+      justify-self: center
+    }
+    @media (min-width: 1160px) {
+      #catalogGrid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0,1fr)) }
+    }
+    #catalogo.compact .prod { display: flex; flex-direction: column; min-width: 0 }
+    #catalogo.compact .tee { aspect-ratio: 1.16; flex: none }
+    #catalogo.compact .colors { padding-right: 0; margin-bottom: 6px }
+    #catalogo.compact .tee svg.product-photo { width: 100% }
+    #catalogo.compact .prod-name { font-size: clamp(16px, 1.6vw, 24px); letter-spacing: -.025em }
+    #catalogo.compact .prod-price { font-size: clamp(15px, 1.2vw, 18px) }
+    @media(min-width:650px) {
+      #catalogo.compact .product-meta { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap }
+    }
+    #catalogo.compact .sizes :disabled + span { text-decoration:line-through; opacity:.5 }
+    #catalogo.compact .sizes { margin: 0; gap: 6px; min-width: 0 }
+    #catalogo.compact .sizes legend { margin-bottom: 8px; font-size: 14px }
+    #catalogo.compact .sizes label span { border-color: #aaa8a2; background: transparent; border-radius: 8px }
+    #catalogo.compact .sizes :checked + span { background: #111; border-color: #111; color: white }
+    #catalogo.compact .add-item { border-radius: 30px; font-size: 14px }
+    #catalogo.compact .availability { margin: 6px 0 0; font-size: 13px; flex-basis: 100%; order: 1 }
+    #catalogGrid { align-items: start }
+    :is(#catalogo #catalogGrid,#favoritesGrid) .colors { padding-right:0 }
+    :is(#catalogo #catalogGrid,#favoritesGrid) summary {
+      position:static; display:flex; justify-content:center; gap:6px;
+      width:100%; border:1px solid #aaa8a2; border-radius:25px;
+      font-size:14px; font-weight:600
+    }
+    :is(#catalogo #catalogGrid,#favoritesGrid) summary::before { content:"Comprar" }
+    :is(#catalogGrid,#favoritesGrid) summary svg { width:17px }
+    :is(#catalogGrid,#favoritesGrid) details[open] { padding:0; border:0 }
+    :is(#catalogo #catalogGrid,#favoritesGrid) details[open] summary { margin-bottom:12px; text-decoration:none }
+    :is(#catalogo #catalogGrid,#favoritesGrid) details[open] summary::before { content:"Fechar" }
+    :is(#catalogGrid,#favoritesGrid) .add-item { margin-top:10px }
+    @media (max-width: 649px) {
+      #catalogo.compact .tee { aspect-ratio: 4/5 }
+      #catalogo.compact .prod-name { min-height: 0 }
+      #catalogo.compact .sizes { gap: 3px }
+      #catalogo.compact .sizes label { flex: 1 0 44px }
+      #catalogo.compact .sizes label span { width: 100% }
+    }
     .prod .sizes label span, #productDetail .sel, .close-x {
       min-width: 44px;
       min-height: 44px
@@ -3165,7 +3254,7 @@
   <header class="site-header" id="siteHeader">
     <nav class="h-left" aria-label="Navegação principal">
       <button class="menu-btn" id="menuOpen" aria-haspopup="dialog">Menu<svg class="mobile-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h20M2 16h20"/></svg></button>
-      <a class="h-link" href="#colecoes" data-nav="home">Coleções</a>
+      <a class="h-link" href="#colecoes" data-nav="home">Lookbook</a>
       <a class="h-link" href="#catalogo" data-nav="home">Loja</a>
       <a class="h-link" href="#manifesto" data-nav="home">Manifesto</a>
     </nav>
@@ -3211,16 +3300,16 @@
 
   <!-- Full-screen mobile menu -->
   <div class="overlay-full" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
-    <button class="close-x" id="menuClose" style="position:absolute;top:20px;right:28px">Fechar ×</button>
+    <button class="close-x" id="menuClose">Fechar ×</button>
     <p class="kicker">ÉDEN — Menu</p>
-    <a class="big" href="#catalogo" data-nav="home">Loja ↗</a>
-    <a class="big" href="#colecoes" data-nav="home">Coleções ↗</a>
-    <a class="big" href="#manifesto" data-nav="home">Manifesto ↗</a>
-    <button class="big" id="menuSearch" type="button">Pesquisa ↗</button>
-    <button class="big" data-nav="favorites" type="button">Favoritos ↗</button>
+    <a class="big" href="#catalogo" data-nav="home">Loja</a>
+    <a class="big" href="#colecoes" data-nav="home">Lookbook</a>
+    <a class="big" href="#manifesto" data-nav="home">Manifesto</a>
+    <button class="big" id="menuSearch" type="button">Pesquisa</button>
+    <button class="big" data-nav="favorites" type="button">Favoritos</button>
     <a class="big"
       href="https://wa.me/5587988501105?text=Ol%C3%A1%21%20Gostaria%20de%20acompanhar%20meu%20pedido%20na%20%C3%89DEN."
-      target="_blank" rel="noopener noreferrer">Acompanhar pedido ↗</a>
+      target="_blank" rel="noopener noreferrer">Acompanhar pedido</a>
     <p class="mono" style="margin-top:28px;font-size:11px;letter-spacing:.18em;color:#a9a69e">FÉ. PROPÓSITO. IDENTIDADE.
     </p>
   </div>
@@ -3240,28 +3329,20 @@
           <p class="sub" id="heroSub">MAIS QUE UMA ESTAMPA. UMA IDENTIDADE ETERNA.</p>
           <div class="hero-actions">
             <a href="#catalogo">Ver camisetas</a>
-            <a class="secondary" href="#colecoes">Conhecer a coleção</a>
+            <a class="secondary" href="#colecoes">Ver lookbook</a>
+          </div>
+        </div>
+        <div class="jesus-intro" hidden>
+          <p class="kicker">Coleção 001 · O Começo</p>
+          <h2>CAMISETA JESUS</h2>
+          <div class="hero-actions">
+            <a href="#catalogo" id="jesusShop" hidden>Ver camiseta</a>
+            <a href="#catalogo" class="secondary">Ver coleção</a>
           </div>
         </div>
         <div class="look-controls" role="group" aria-label="Fotos da campanha">
           <button type="button" aria-label="Camiseta branca de frente" aria-pressed="true"></button>
           <button type="button" aria-label="Camiseta Jesus, frente e costas" aria-pressed="false"></button>
-        </div>
-      </section>
-
-      <section class="block campaign" aria-label="Campanha editorial">
-        <div class="wrap campaign-grid campaign-photos">
-          <div>
-            <p class="kicker">Campanha — 001</p>
-            <h2>A FÉ<br>NÃO É UMA<br><span class="r">TENDÊNCIA.</span></h2>
-            <p style="margin-top:20px;max-width:46ch">É sobre quem somos, aquilo em que acreditamos e o propósito que
-              carregamos.</p>
-            <a class="cta ghost" href="#catalogo">Conhecer a coleção ↗</a>
-          </div>
-          <figure><img src="imagens/aguas-vivas-campanha-dupla.webp"
-              alt="Camiseta branca Águas Vivas de frente e de costas" loading="lazy">
-            <figcaption>Fig. 01 — Águas Vivas, frente e costas</figcaption>
-          </figure>
         </div>
       </section>
 
@@ -3299,33 +3380,24 @@
             id="filterClear2">Limpar filtros</button></p>
       </section>
 
-      <section class="hero detail-photo" id="colecoes" aria-labelledby="detailTitle">
-        <div class="hero-art">
-          <img class="current" src="imagens/rodape-detalhe-costas.webp" loading="lazy"
-            alt="Detalhe da estampa azul nas costas da camiseta branca Águas Vivas">
-        </div>
-        <div>
-          <p class="kicker" style="color:#fff">Coleção 001 — O Começo</p>
-          <h2 id="detailTitle">ÁGUAS VIVAS</h2>
-          <div class="hero-actions">
-            <a href="#catalogo" id="detailShop">Ver camisetas</a>
-          </div>
+      <section class="block campaign" aria-labelledby="campaignTitle">
+        <div class="wrap campaign-grid">
+          <h2 id="campaignTitle">A FÉ NÃO É<br>UMA <span>TENDÊNCIA.</span></h2>
+          <p>É sobre quem somos, aquilo em que acreditamos e o propósito que carregamos.</p>
         </div>
       </section>
 
+      <section id="colecoes" aria-label="Lookbook"></section>
 
-      <section class="block manifesto" id="manifesto" aria-label="Manifesto">
-        <div class="manifesto-grid">
-          <div class="manifesto-copy">
-            <p class="kicker">04 / Manifesto</p>
-            <h2><span>NÃO SOMOS</span> <span>DESTE MUNDO.</span></h2>
-            <p>Antes de qualquer tendência, existe um propósito. Vestimos o que cremos sem pedir licença ao mundo, sem
-              diluir a fé para caber em uma vitrine. Cada estampa é um lembrete: fomos feitos à imagem de Deus, criados
-              com propósito, chamados para viver de volta à essência — fé, propósito e identidade, todos os dias, em
-              cada lugar.</p>
-            <p class="ref">GÊNESIS 1:27 &nbsp;·&nbsp; CRIADOS COM PROPÓSITO.</p>
-          </div><img class="manifesto-image" src="imagens/eden-manifesto-aguas-vivas-offwhite-v2.webp"
-            alt="Costas da camiseta preta Águas Vivas sobre fundo vermelho" loading="lazy">
+
+      <section class="block manifesto" id="manifesto" aria-labelledby="manifestoTitle">
+        <div class="wrap manifesto-copy">
+          <h2 id="manifestoTitle"><span>NÃO SOMOS</span> <span>DESTE <em>MUNDO.</em></span></h2>
+          <div>
+            <p class="kicker">Manifesto</p>
+            <p>Fomos criados à imagem de Deus. Cada estampa da ÉDEN é um lembrete de quem somos e da fé que levamos para as ruas.</p>
+            <p class="ref">Gênesis 1:27</p>
+          </div>
         </div>
       </section>
     </div>
@@ -3333,6 +3405,7 @@
     <!-- ============ PRODUCT VIEW ============ -->
     <div class="view" id="view-product" aria-labelledby="productTitle">
       <section class="block wrap">
+        <button id="productBack">← Voltar</button>
         <div id="productDetail"></div>
         <div class="related">
           <div class="sec-head">
@@ -3375,8 +3448,14 @@
             <div id="receiptTotals"></div>
           </section>
         </div>
-        <p id="coEmpty" role="status" hidden>Sua sacola está vazia. <a href="#catalogo" data-nav="home">Escolher uma
-            camiseta</a></p>
+        <div id="coEmpty" role="status" hidden>
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 15h30l3 28H6zM17 20V11a7 7 0 0 1 14 0v9"/>
+          </svg>
+          <h2>Sua sacola está vazia</h2>
+          <p>Escolha uma camiseta no catálogo para continuar sua compra.</p>
+          <a href="#catalogo" data-nav="home">Ver camisetas <span aria-hidden="true">→</span></a>
+        </div>
         <div class="checkout-layout" id="coLayout">
           <form id="checkoutForm">
             <p class="co-note">Os campos com * são obrigatórios.</p>
@@ -3445,20 +3524,22 @@
     </div>
 
     <!-- ============ TRACKING VIEW ============ -->
-    <div class="view" id="view-tracking">
-      <section class="block wrap" style="padding-top:110px;max-width:760px">
-        <div class="sec-head">
-          <h1>Rastrear pedido</h1>
-        </div>
-        <p class="note" style="margin:16px 0">
-          Informe o código e o e-mail usados no pedido.</p>
+    <div class="view" id="view-tracking" aria-labelledby="trackTitle">
+      <section class="tracking">
+        <header>
+          <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M24 3 43 13v22L24 45 5 35V13ZM5 13l19 10 19-10M24 23v22M14.5 8l19 10v8"/>
+          </svg>
+          <h1 id="trackTitle">Rastrear pedido</h1>
+          <p>Informe o código do pedido e o e-mail usado na compra.</p>
+        </header>
         <form id="trackForm">
           <div class="field"><label for="trCode">Código do pedido</label><input id="trCode" required
-              placeholder="EDEN-0001"></div>
-          <div class="field"><label for="trEmail">E-mail</label><input id="trEmail" type="email" required></div>
-          <button class="btn" type="submit">Consultar</button>
+              placeholder="EDEN-0001" autocapitalize="characters" spellcheck="false" pattern=".*\S.*"></div>
+          <div class="field"><label for="trEmail">E-mail</label><input id="trEmail" type="email" autocomplete="email" placeholder="seu@email.com" required></div>
+          <button class="btn" type="submit">Consultar pedido</button>
         </form>
-        <div id="trackResult" role="status" aria-live="polite" style="margin-top:20px"></div>
+        <div id="trackResult" role="status" aria-live="polite"></div>
       </section>
     </div>
 
@@ -3549,6 +3630,14 @@
     </div>
   </main>
 
+  <dialog id="lookQuick" aria-labelledby="lookTitle">
+    <button id="lookClose" aria-label="Fechar">×</button>
+    <h2 id="lookTitle"></h2>
+    <p id="lookInfo"></p>
+    <fieldset id="lookSizes"></fieldset>
+    <div role="status" id="lookMessage"></div>
+    <button class="btn red" id="lookAdd" disabled>Adicionar à sacola</button>
+  </dialog>
   <dialog id="photoViewer" aria-label="Imagem ampliada da camiseta">
     <div class="piece-line">
       <div class="zoom-controls">
@@ -3600,14 +3689,19 @@
     <div class="wrap">
       <div class="foot-grid">
         <div>
-          <h2>Navegação</h2><a href="#catalogo" data-nav="home">Loja</a><a href="#colecoes"
-            data-nav="home">Coleções</a><a href="#manifesto" data-nav="home">Manifesto</a>
+          <h2>ÉDEN</h2><a href="#catalogo" data-nav="home">Catálogo</a><a href="#colecoes"
+            data-nav="home">Lookbook</a><a href="#manifesto" data-nav="home">Manifesto</a>
+        </div>
+        <div>
+          <h2>Compras</h2>
+          <button data-nav="favorites">Favoritos</button>
+          <button data-nav="checkout">Finalizar compra</button>
+          <button data-nav="tracking">Rastrear pedido</button>
         </div>
         <div>
           <h2>Atendimento</h2>
           <a href="https://wa.me/5587988501105?text=Ol%C3%A1%21%20Gostaria%20de%20acompanhar%20meu%20pedido%20na%20%C3%89DEN."
-            target="_blank" rel="noopener noreferrer">Acompanhar pedido pelo WhatsApp ↗</a>
-          <button data-nav="tracking">Rastrear pedido</button>
+            target="_blank" rel="noopener noreferrer">Acompanhar pelo WhatsApp ↗</a>
           <div id="atendimento">
             <details><summary>Trocas e devoluções</summary>
               <p>Para solicitar troca, devolução ou cancelamento, <a href="https://wa.me/5587988501105" target="_blank" rel="noopener">fale com a ÉDEN no WhatsApp</a>. Informe o código do pedido e a peça. Combinaremos a devolução e, se for uma troca, confirmaremos a disponibilidade do tamanho ou da cor.</p>
@@ -3618,13 +3712,8 @@
           </div>
         </div>
         <div>
-          <h2>Loja</h2>
-          <button data-nav="favorites">Favoritos</button>
-          <button data-nav="checkout">Finalizar compra</button>
-        </div>
-        <div>
           <h2>Novidades por e-mail</h2>
-          <p class="news-caption">Receba avisos de novas coleções e reposições da ÉDEN.</p>
+          <p class="news-caption">Receba avisos de lançamentos e reposições.</p>
           <form class="news" id="newsForm"><input id="newsEmail" type="email" required placeholder="Seu e-mail"
               aria-label="E-mail para receber novidades"><button type="submit">Assinar</button></form>
           <p class="note" role="status" id="newsMsg" style="color:#a9a69e;margin-top:8px"></p>
@@ -3643,7 +3732,7 @@
     const DEFAULT_SETTINGS = { dropLabel: "COLEÇÃO 001 — O COMEÇO", freeAboveCents: 19900, heroSub: "MAIS QUE UMA ESTAMPA. UMA IDENTIDADE ETERNA.", heroTitle: "VISTA A SUA FÉ.", marquee: "O Senhor Deus plantou um jardim no Éden, a leste, e ali pôs o ser humano que formou" };
     const SIZES = ["P", "M", "G", "GG", "XG"], FITS = ["Oversized", "Boxy", "Regular"];
     const palette = new Map(Object.entries({
-      Preto:"#111111", "Off-white":"#f1f0ec", "Branco cru":"#eae0cb", Branco:"#ffffff", "Preto estonado":"#393738",
+      Preto:"#111111", "Off-white":"#f1f0ec", Branco:"#ffffff", "Preto estonado":"#393738",
       Chumbo:"#484b50", "Cinza mescla":"#a6a6a5", "Azul marinho":"#172843", "Azul royal":"#244cc1",
       "Azul claro":"#a4c9e4", Marrom:"#603d2b", Caramelo:"#ac7040", Bege:"#d6bea1", Areia:"#e3d6bd",
       "Verde militar":"#50583c", "Verde musgo":"#354c39", Vinho:"#702233", Vermelho:"#bd2026",
@@ -3710,7 +3799,7 @@
       observer.observe(section);
     }
     revealOnce($("#topo"), ".hero-intro > *");
-    revealOnce($(".detail-photo"), ".hero-art, .kicker, h2, .hero-actions");
+
     revealOnce($(".manifesto-copy"), "h2 span, p:not(.kicker)");
     revealOnce($("#receipt"), ".receipt-status, #receiptTitle, .receipt-number");
     function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3200) }
@@ -3836,8 +3925,10 @@
         <button class="fav" data-fav="${p.id}" aria-pressed="${favs.includes(p.id)}" aria-label="Favoritar ${name}">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21 3.5 12C-2 5 7-1 12 6c5-7 14-1 8.5 6Z"/></svg>
         </button>
-        <${heading} class="prod-name"><button data-open="${p.id}">${name}</button></${heading}>
-        <p class="prod-price">${money(p.priceCents)}${colors.length?"":" · Esgotado"}</p>
+        <div class="product-meta">
+          <${heading} class="prod-name"><button data-open="${p.id}">${name}</button></${heading}>
+          <p class="prod-price">${money(p.priceCents)}${colors.length?"":" · Esgotado"}</p>
+        </div>
         <fieldset class="colors" ${colors.length?"":"hidden"}><legend class="sr-only">Cor</legend>
           ${colors.map(c => `<label title="${esc(colorLabel(c))}"><input type="radio" name="color-${group}-${p.id}" aria-label="${esc(colorLabel(c))}" value="${esc(c)}" ${color === c ? "checked" : ""}>
             ${swatch(c)}</label>`).join("")}
@@ -3848,7 +3939,7 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16l1 14H3ZM9 8V5a3 3 0 0 1 6 0v3M9 14h6m-3-3v6"/></svg>
           </summary>
           <fieldset class="sizes"><legend>Tamanho</legend>${sizeOptions(p, color, sizeFilter, group)}</fieldset>
-        <p class="availability" role="status">${availability(p, color)}</p>
+        <p class="availability" role="status">${group === "catalogGrid" ? "" : availability(p, color)}</p>
         <button class="add-item" aria-label="Adicionar à sacola — ${name}" ${!hasStock(p, color) ? "disabled" : ""}>Adicionar à sacola</button>
         </details>
       </article>`;
@@ -3889,7 +3980,7 @@
           card.querySelector(".sizes").innerHTML = sizeOptions(p, color, size, grid.id);
           card.querySelector(".add-item").disabled = !hasStock(p, color);
         }
-        card.querySelector(".availability").textContent = availability(p, color);
+        card.querySelector(".availability").textContent = grid.id === "catalogGrid" ? "" : availability(p, color);
       };
       grid.onclick = event => {
         const button = event.target.closest("button");
@@ -3912,6 +4003,8 @@
     }
     function renderCatalog() {
       const list = filteredProducts();
+      const compact = products.filter(p => p.active).length <= 2;
+      $("#catalogo").classList.toggle("compact", compact);
       $("#catalogGrid").innerHTML = list.map(p => productCard(p, "catalogGrid")).join("");
       $("#catalogEmpty").hidden = list.length > 0;
       $("#filterCount").textContent = list.length + (list.length === 1 ? " peça" : " peças");
@@ -4005,8 +4098,19 @@
     "use strict";
     /* ===== Product detail ===== */
     let detail = { id: null, color: null, size: null, view: "front", qty: 1 };
+    let productOrigin;
+    $("#productBack").onclick = () => {
+      showView(productOrigin.page);
+      window.scrollTo({top:productOrigin.y, behavior:"instant"});
+      productOrigin.trigger?.focus({preventScroll:true});
+    };
     function openProduct(id, color = filters.color, size = filters.size, view = "front") {
       const p = getProduct(id); if (!p) return;
+      if (!$("#view-product.active")) {
+        const page = $("#view-favorites.active") ? "favorites" : "home";
+        productOrigin = {page, y:window.scrollY, trigger:document.activeElement};
+        $("#productBack").textContent = "← Voltar " + (page === "favorites" ? "aos favoritos" : document.activeElement.closest("#colecoes") ? "ao lookbook" : "à loja");
+      }
       const colors = availableColors(p);
       detail = { id, color: colors.includes(color) ? color : colors[0] || p.colors[0], size: size || "M", view, qty: 1 };
       renderDetail(); showView("product"); window.scrollTo({ top: 0, behavior: "instant" });
@@ -4103,15 +4207,15 @@
               </div>
             </div>
           </div>
+          <details><summary>Retirada grátis · Entrega a combinar</summary>
+            <p>Retire gratuitamente em horário combinado ou consulte a entrega na sua região. Confirmamos a área atendida, a taxa e o prazo pelo WhatsApp antes do pagamento.</p>
+          </details>
           <div class="piece-actions">
-            <button class="btn red" id="detailAdd">Adicionar à sacola · <span id="detailPrice"></span></button>
+            <button class="btn red" id="detailAdd">Adicionar à sacola<span id="chosenSize"></span> · <span id="detailPrice"></span></button>
             <button class="btn line" id="detailBuy">Comprar agora</button>
           </div>
           <details><summary>Detalhes da camiseta</summary><p>${esc(p.description)}</p></details>
           <details><summary>Significado da estampa</summary><p><strong>${esc(p.bibleRef)}</strong><br>${esc(p.meaning)}</p></details>
-          <details><summary>Entrega e retirada</summary>
-            <p>Retire gratuitamente em horário combinado ou consulte a entrega na sua região. Confirmamos a área atendida, a taxa e o prazo pelo WhatsApp antes do pagamento.</p>
-          </details>
         </div>`;
       $("#relatedGrid").parentElement.hidden = !related.length;
       $("#relatedGrid").innerHTML = related.map(p => productCard(p, "relatedGrid")).join("");
@@ -4153,6 +4257,7 @@
         $("#qtyInc").disabled = detail.qty >= stock;
         $("#detailAdd").disabled = $("#detailBuy").disabled = !stock;
         $("#detailPrice").textContent = money(p.priceCents * detail.qty);
+        $("#chosenSize").textContent = " · " + detail.size;
 
       }
 
@@ -4171,7 +4276,12 @@
       $("#qtyDec").onclick = () => { detail.qty--; updateSelection() };
       $("#qtyInc").onclick = () => { detail.qty++; updateSelection() };
       $("#detailGallery").onclick = $("#zoomBtn").onclick = event => openPhoto(p, event);
-      $("#sizeGuideBtn").onclick = () => { $("#sizeGuide").hidden = !$("#sizeGuide").hidden; $("#sizeGuideBtn").setAttribute("aria-expanded", !$("#sizeGuide").hidden) };
+      $("#sizeGuideBtn").onclick = () => {
+        const guide = $("#sizeGuide");
+        guide.hidden = !guide.hidden;
+        $("#sizeGuideBtn").setAttribute("aria-expanded", !guide.hidden);
+        if (!guide.hidden) guide.scrollIntoView({block:"nearest"});
+      };
       $("#detailAdd").onclick = () => addToCart(p.id, detail.size, detail.color, detail.qty);
       $("#detailBuy").onclick = () => { if (addToCart(p.id, detail.size, detail.color, detail.qty, false)) showView("checkout") };
       $("#detailFav").onclick = e => { toggleFav(p.id); e.currentTarget.setAttribute("aria-pressed", favs.includes(p.id)) };
@@ -4575,18 +4685,85 @@
     }
     /* FIM PRIVADO */
     /* ===== Init / events ===== */
+    function quickLook(product, color) {
+      const dialog = $("#lookQuick"), add = $("#lookAdd"), sizes = $("#lookSizes");
+      let selection;
+      $("#lookTitle").textContent = product.name;
+      $("#lookInfo").textContent = colorLabel(color) + " · " + money(product.priceCents);
+      $("#lookMessage").textContent = "";
+      $("#lookClose").onclick = () => dialog.close();
+      add.disabled = true;
+      sizes.innerHTML = '<legend>Escolha o tamanho</legend>' + SIZES.map(size => {
+        const count = cart.find(item => item.id === product.id && item.color === color && item.size === size)?.qty || 0;
+        return `<button data-size="${size}" aria-pressed="false" ${stockOf(product,color,size) <= count ? "disabled" : ""}>${size}</button>`;
+      }).join("");
+      if (!sizes.querySelector("button:enabled")) $("#lookMessage").textContent = "Todo o estoque desta cor já está na sua sacola.";
+      sizes.onclick = event => {
+        if (!event.target.dataset.size || event.target.disabled) return;
+        selection = event.target.dataset.size;
+        sizes.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === event.target));
+        add.disabled = false;
+      };
+      add.onclick = () => {
+        if (!selection || !addToCart(product.id, selection, color, 1, false)) {
+          $("#lookMessage").textContent = "Tamanho indisponível. Escolha outro.";
+          return;
+        }
+        dialog.close();
+        openBag();
+      };
+      dialog.showModal();
+    }
+    function renderLookbook() {
+      const gallery = $("#colecoes");
+      gallery.innerHTML = `<div class="look-cover">
+        <img src="imagens/eden-banner-aguas-vivas-rua-dia-v1.webp" loading="lazy" alt="Águas Vivas nas ruas">
+        <h2><small>${esc(settings.dropLabel)}</small>Lookbook</h2>
+      </div>`;
+      const shots = [
+        ["jesus", "Jesus", "costas"], ["aguas-vivas", "Águas Vivas", "frente"],
+        ["jesus", "Jesus", "frente"], ["aguas-vivas", "Águas Vivas", "costas"]
+      ];
+      for (const [slug, name, side] of shots) {
+        const product = products.find(p => p.active && normalizeSearch(p.name) === normalizeSearch(name));
+        const color = product && availableColors(product).find(c => c === "Off-white" || c === "Branco");
+        const tile = document.createElement("div");
+        tile.className = "look-piece";
+        tile.innerHTML = `<span class="look-frame">
+          <img loading="lazy" src="imagens/eden-${slug}-${side}-individual-v1.webp" alt="Camiseta ${name} de ${side}">
+          </span><span class="look-caption"><strong>${name} · ${side === "frente" ? "Frente" : "Costas"}</strong>
+          ${color ? money(product.priceCents) : ""}</span>`;
+        if (color) {
+          const photo = document.createElement("button"), buy = document.createElement("button");
+          photo.className = "look-photo";
+          photo.append(tile.querySelector("img"));
+          buy.className = "look-buy";
+          buy.setAttribute("aria-label", "Escolher tamanho de " + name + " · " + colorLabel(color));
+          buy.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Zm4 1V6a3 3 0 0 1 6 0v3"/></svg>';
+          tile.querySelector(".look-frame").append(photo,buy);
+          buy.onclick = () => quickLook(product,color);
+          photo.onclick = () => openProduct(product.id, color, null,
+            side === "costas" && productPhotos(product)[color + ":back"] ? "back" : "front");
+        }
+        gallery.append(tile);
+      }
+    }
     function setupLooks() {
       const controls = $$(".look-controls [aria-pressed]");
       const photos = $$("#topo .hero-art img");
-      const item = products.find(p => p.active && normalizeSearch(p.name) === "aguas vivas");
-      const detailShop = $("#detailShop");
-      const white = item && availableColors(item).find(c => c === "Off-white");
-      detailShop.textContent = white ? "Ver camiseta" : "Ver camisetas";
-      detailShop.onclick = white ? event => {
+      renderLookbook();
+      const jesus = products.find(p => p.active && normalizeSearch(p.name) === "jesus");
+      const shop = $("#jesusShop");
+      const colors = jesus ? availableColors(jesus) : [];
+      shop.hidden = !colors.length;
+      const featuredColor = colors.includes("Off-white") ? "Off-white" : colors[0];
+      shop.onclick = colors.length ? event => {
         event.preventDefault();
-        openProduct(item.id, white, null, productPhotos(item)[white + ":back"] ? "back" : "front");
+        openProduct(jesus.id, featuredColor, null);
       } : null;
       function display(index) {
+        $(".hero-intro").hidden = index !== 0;
+        $(".jesus-intro").hidden = index !== 1;
         controls.forEach((control, i) => {
           control.setAttribute("aria-pressed", i === index);
           photos[i].classList.toggle("current", i === index);
@@ -4703,13 +4880,28 @@
         if (onlineCatalog) reserveOrder(err);
         else contactStore(err);
       });
+      $("#trackForm").oninput = () => $("#trackResult").replaceChildren();
       $("#trackForm").addEventListener("submit", async e => {
         e.preventDefault();
         const code = $("#trCode").value.trim().toUpperCase(), email = $("#trEmail").value.trim().toLowerCase();
-        let o;
-        try { o=await rpc("track",{c:code,e:email}); if(o) o.date=new Date(o.date).toLocaleString("pt-BR"); }
-        catch { $("#trackResult").textContent="Não foi possível consultar o pedido."; return; }
-        $("#trackResult").innerHTML = o ? `<div style="border:1px solid #111;padding:18px"><p><strong>${esc(o.code)}</strong> — ${esc(o.status)}</p><p class="note">${esc(o.date)} · ${money(o.totalCents)}</p><p style="margin-top:8px">${o.items.map(i => esc(i.name) + " " + esc(i.size) + "/" + esc(colorLabel(i.color)) + " x" + i.qty).join("<br>")}</p></div>` : '<p style="color:var(--red)">Pedido não encontrado. Confira o código e o e-mail.</p>';
+        const button = $("#trackForm button"), result = $("#trackResult");
+        const current = () => code === $("#trCode").value.trim().toUpperCase() && email === $("#trEmail").value.trim().toLowerCase();
+        button.disabled = true;
+        button.textContent = "Consultando…";
+        result.replaceChildren();
+        try {
+          const o = await rpc("track",{c:code,e:email});
+          if (!current()) return;
+          if (!o) { result.textContent = "Pedido não encontrado. Confira o código e o e-mail."; return }
+          result.innerHTML = `<p><strong>${esc(o.code)}</strong> — ${esc(o.status)}</p>
+            <p class="note">${new Date(o.date).toLocaleString("pt-BR")} · ${money(o.totalCents)}</p>
+            <p>${o.items.map(i => esc(i.name) + " · " + esc(i.size) + " · " + esc(colorLabel(i.color)) + " × " + i.qty).join("<br>")}</p>`;
+        } catch {
+          if (current()) result.textContent = "Não foi possível consultar o pedido. Tente novamente em instantes.";
+        } finally {
+          button.disabled = false;
+          button.textContent = "Consultar pedido";
+        }
       });
       $("#newsForm").onsubmit = async e => {
         e.preventDefault();

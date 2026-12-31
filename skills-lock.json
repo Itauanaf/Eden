@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "canvas-design": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "1866477474e694f562261008bb6a817e53f027b6347b062fbd1e2ee2eb83f20d",
+      "skillPath": "skills/canvas-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "copywriting": {
+      "commit": "47035bbd89c1b472dc54c011189d234d68e9c234",
+      "computedHash": "2446a866518cae9503a96bb691c7233521bb99d0fc54b33a18d8bd8c4555609b",
+      "skillPath": "skills/copywriting/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "frontend-design-ui-ux": {
+      "commit": "b3e5e33424cfcccdbc0468fb66f06bb56f4e2a1f",
+      "computedHash": "3339aff4401378b46b78154ea71eeb43426dfdac1e9e10cfd6714bd3916ad3bf",
+      "skillPath": "frontend-design-ui-ux/SKILL.md",
+      "source": "ulpi-io/skills",
+      "sourceType": "github"
+    },
+    "premium-frontend-ui": {
+      "commit": "a76e5d427864407dd014a49602153da65083da3e",
+      "computedHash": "4f538622d5894bd3aac7218faeffe7f8bddd6bb6ca8f4c97632d5bc445d74f94",
+      "skillPath": "skills/premium-frontend-ui/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
