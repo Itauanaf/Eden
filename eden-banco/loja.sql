@@ -160,18 +160,20 @@ create policy eden_photos on storage.objects for insert to authenticated
 
 create or replace function public.eden_product(p jsonb) returns void language plpgsql security definer set search_path=pg_catalog,public,pg_temp as $$
 declare pid bigint := (p->>'id')::bigint; v jsonb;
+ selected_colors text[] := array(select jsonb_array_elements_text(p->'colors'));
 begin
  if not eden_admin() then raise exception 'Acesso negado'; end if;
+ if cardinality(selected_colors)=0 then raise exception 'Escolha pelo menos uma cor.'; end if;
  if pid is null then
    insert into products(slug,name,collection,price_cents,sort,colors)
-   values(p->>'slug',p->>'name',p->>'collection',0,(p->>'sort')::int,array['Preto','Off-white']) returning id into pid;
+   values(p->>'slug',p->>'name',p->>'collection',0,(p->>'sort')::int,selected_colors) returning id into pid;
  else
    perform 1 from products where id=pid and updated_at=(p->>'updated_at')::timestamptz for update;
    if not found then raise exception 'Produto alterado. Atualize o painel.'; end if;
  end if;
  update products set slug=p->>'slug',name=p->>'name',fit=p->>'fit',description=p->>'description',
  meaning=p->>'meaning',bible_ref=p->>'bibleRef',print_key=p->>'printKey',price_cents=(p->>'priceCents')::int,
- image_url=p->>'imageUrl',active=(p->>'active')::boolean,updated_at=clock_timestamp() where id=pid;
+ colors=selected_colors,image_url=p->>'imageUrl',active=(p->>'active')::boolean,updated_at=clock_timestamp() where id=pid;
  for v in select value from jsonb_array_elements(p->'variants') order by value->>'color',value->>'size' loop
    insert into variants(product_id,color,size,stock) values(pid,v->>'color',v->>'size',(v->>'stock')::int)
    on conflict(product_id,color,size) do update set stock=excluded.stock where variants.stock=(v->>'previous')::int;

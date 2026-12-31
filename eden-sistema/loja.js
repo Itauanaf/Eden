@@ -43,8 +43,7 @@ async function loadRemoteCatalog() {
     api("settings?id=eq.1"),rpc("admin").then(()=>true).catch(()=>false)
   ]);
   if (auth!==token) return;
-  products = rows.map(p=>({...p,bibleRef:p.bible_ref,priceCents:p.price_cents,
-    compareAtCents:p.compare_at_cents,printKey:p.print_key,imageUrl:p.image_url}));
+  products = rows.map(catalogProduct);
   const s=config[0];
   if (s) settings={dropLabel:collectionLabel(s.drop_label) ?? DEFAULT_SETTINGS.dropLabel,heroTitle:s.hero_title ?? DEFAULT_SETTINGS.heroTitle,
     heroSub:s.hero_sub ?? DEFAULT_SETTINGS.heroSub,marquee:s.marquee || DEFAULT_SETTINGS.marquee,freeAboveCents:s.free_above_cents ?? 19900};
@@ -186,6 +185,20 @@ async function confirmFactor(e){
   } finally {submit.disabled=false;$("#factorCode").value="";}
 }
 /* FIM PRIVADO */
+// A seleção acompanha as fotos também em instalações com a RPC antiga.
+function catalogProduct(p) {
+  let colors=p.colors;
+  if(p.image_url?.startsWith("{")) {
+    try {
+      const saved=JSON.parse(p.image_url).colors;
+      if(Array.isArray(saved) && saved.length && saved.every(c=>typeof c==="string" && c.length))
+        colors=[...new Set(saved)];
+    } catch { /* Cadastro anterior sem mapa de cores. */ }
+  }
+  return {...p,colors,variants:p.variants.filter(v=>colors.includes(v.color)),
+    bibleRef:p.bible_ref,priceCents:p.price_cents,compareAtCents:p.compare_at_cents,
+    printKey:p.print_key,imageUrl:p.image_url};
+}
 // image_url aceita a URL antiga ou um mapa de fotos por cor e lado.
 function productPhotos(p) {
   const value=p.imageUrl;
@@ -196,13 +209,13 @@ function productPhotos(p) {
   return {[p.colors[0]+":front"]:value};
 }
 /* PRIVADO */
-function photoEditor(p) {
+function photoEditor(p, choices) {
   const photos=productPhotos(p);
-  const slots=p.colors.flatMap(color=>["front","back"].map(side=>({
-    key:color+":"+side, label:colorLabel(color)+" · "+(side==="front"?"Frente":"Costas")
+  const slots=choices.flatMap(color=>["front","back"].map(side=>({
+    color, key:color+":"+side, label:colorLabel(color)+" · "+(side==="front"?"Frente":"Costas")
   })));
   const area=$("#pfPhotos");
-  area.innerHTML=slots.map(({key,label},i)=>`<div class="photo-slot">
+  area.innerHTML=slots.map(({color,label},i)=>`<div class="photo-slot" data-pf-group="${esc(color)}">
     <label for="photo${i}">${esc(label)}</label>
     <div class="photo-preview"><img alt="${esc(label)}" hidden><span>Sem foto</span></div>
     <input id="photo${i}" type="file" accept="image/jpeg,image/png,image/webp">
@@ -233,11 +246,11 @@ function photoEditor(p) {
   });
   return async()=>{
     for(const [i,input] of inputs.entries()){
-      if(!input.files[0]) continue;
+      if(!p.colors.includes(slots[i].color) || !input.files[0]) continue;
       photos[slots[i].key]=await uploadPhoto(input.files[0]);
       input.value="";
     }
-    return Object.keys(photos).length ? JSON.stringify({photos}) : null;
+    return JSON.stringify({photos,colors:p.colors});
   };
 }
 function validatePhoto(file) {
@@ -312,7 +325,7 @@ async function reserveOrder(err) {
     $("#bagCouponMsg").textContent=$("#coCouponMsg").textContent="";
     cart=[];saveCart();updateBagUI();
     showReceipt(result,pickup,message,items,totals);
-    loadRemoteCatalog().then(renderCatalog).catch(()=>toast("Atualize a página para consultar o estoque."));
+    loadRemoteCatalog().then(()=>{renderFilters();renderCatalog()}).catch(()=>toast("Atualize a página para consultar o estoque."));
   } catch(e) {
     err.textContent="Não foi possível confirmar a reserva. "+e.message+" Confira o pedido antes de tentar novamente.";
     if (appliedCoupon) {
@@ -320,6 +333,6 @@ async function reserveOrder(err) {
       coupons=percent?[{code:appliedCoupon,percent,active:true}]:[];
       validateCoupon();
     }
-    try {await loadRemoteCatalog();reconcileCart();renderCatalog();updateBagUI();renderCheckout();} catch {}
+    try {await loadRemoteCatalog();reconcileCart();renderFilters();renderCatalog();updateBagUI();renderCheckout();} catch {}
   } finally { submitting=false;$("#coSubmit").disabled=!cart.length; }
 }

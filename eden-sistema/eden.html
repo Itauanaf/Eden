@@ -16,11 +16,14 @@
     :root {
       --black: #111111;
       --off: #F1F0EC;
+      --sand: #DED6CA;
+      --editorial-red: #98241D;
       --red: #C40000;
       --gray: #595959;
       --white: #FFFFFF;
       --line: #111111;
-      --line-l: #d8d5cd
+      --line-l: #d8d5cd;
+      --curve: 18px
     }
 
     * {
@@ -146,7 +149,7 @@
       min-height: 44px
     }
 
-    .brand-word, .hero-word {
+    .brand-word {
       font-family: "Archivo Black", sans-serif;
       font-weight: 400;
       line-height: .78;
@@ -154,16 +157,31 @@
       white-space: nowrap
     }
 
+    #bagOpen {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px
+    }
+
     .bag-count {
-      display: inline-block;
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: inline-grid;
+      place-items: center;
       min-width: 20px;
+      height: 20px;
       text-align: center;
       background: var(--red);
       color: #fff;
-      border-radius: 50%;
-      font-size: 11px;
-      padding: 1px 5px;
-      margin-left: 4px
+      border-radius: 999px;
+      font: 700 11px/1 "Inter Tight", sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0;
+      padding-inline: 4px;
+      pointer-events: none
     }
 
     .menu-btn {
@@ -172,62 +190,6 @@
       font-size: 11px;
       letter-spacing: .18em;
       text-transform: uppercase
-    }
-
-    /* ---------- Hero ---------- */
-    .hero {
-      position: relative;
-      background: var(--black);
-      color: var(--off);
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 120px 28px 0;
-      overflow: hidden
-    }
-
-    .hero-word .r {
-      color: var(--red)
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 24px;
-      align-items: end;
-      padding: 34px 0 44px;
-      border-top: 1px solid #333
-    }
-
-    .hero h1 {
-      font-family: "Barlow Condensed", sans-serif;
-      font-weight: 700;
-      font-size: clamp(40px, 6vw, 84px);
-      line-height: .92;
-      text-transform: uppercase;
-      letter-spacing: -.01em
-    }
-
-    .hero p.sub {
-      margin-top: 12px;
-      font-size: 15px;
-      letter-spacing: .06em;
-      color: #cfcdc6;
-      max-width: 44ch
-    }
-
-    .hero-meta {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: #a9a69e;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      align-items: flex-end;
-      text-align: right
     }
 
     .cta {
@@ -252,97 +214,7 @@
       color: inherit
     }
 
-    .hero-art {
-      position: absolute;
-      right: 4%;
-      top: 16%;
-      width: min(300px, 32vw);
-      opacity: .95;
-      pointer-events: none
-    }
-
-    @media(max-width:900px) {
-      .hero-grid {
-        grid-template-columns: 1fr
-      }
-
-      .hero-meta {
-        align-items: flex-start;
-        text-align: left
-      }
-
-      .hero-art {
-        display: none
-      }
-    }
-
-    /* ---------- Marquee ---------- */
-    .marquee {
-      display: flex;
-      align-items: center;
-      min-height: 44px;
-      background: var(--red);
-      color: #fff;
-      border-block: 1px solid var(--black);
-    }
-
-    .marquee-window {
-      flex: 1;
-      min-width: 0;
-      overflow: hidden
-    }
-
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      white-space: nowrap;
-      font: 700 clamp(1rem, 1.15vw, 1.25rem)/1.2 "Barlow Condensed", sans-serif;
-      letter-spacing: .045em;
-      text-transform: uppercase;
-      animation: eden-loop var(--duration, 18s) linear infinite;
-    }
-
-    .marquee-track span {
-      flex: none;
-      word-spacing: .12em
-    }
-
-    .marquee-track span::after {
-      content: "✳";
-      margin-inline: 1.1em
-    }
-
-    @keyframes eden-loop {
-      to {
-        transform: translateX(var(--shift, 0px))
-      }
-    }
-
-    @media(max-width:800px) and (prefers-reduced-motion:no-preference) {
-      .marquee {
-        min-height: 46px
-      }
-    }
-
     @media(prefers-reduced-motion:reduce) {
-      .marquee-track {
-        animation: none;
-        white-space: normal;
-        width: auto;
-        text-align: center;
-        justify-content: center;
-        padding: 12px
-      }
-
-      .marquee-track span {
-        flex: initial
-      }
-
-      .marquee-track span[aria-hidden],
-      .marquee-track span::after {
-        display: none
-      }
-
       html {
         scroll-behavior: auto
       }
@@ -604,8 +476,8 @@
 
     /* ---------- Campaign / Manifesto ---------- */
     .campaign {
-      background: var(--black);
-      color: var(--off)
+      background: var(--sand);
+      color: var(--black)
     }
 
     .campaign h2 {
@@ -633,8 +505,8 @@
     }
 
     .manifesto {
-      background: var(--red);
-      color: #fff
+      background: var(--black);
+      color: var(--black)
     }
 
     .manifesto h2 {
@@ -1012,8 +884,8 @@
     }
 
     .thumbs button[aria-pressed=true] {
-      color: white;
-      background: #151515
+      font-weight: 700;
+      box-shadow: inset 0 -2px var(--red)
     }
 
     #zoomBtn {
@@ -1585,118 +1457,154 @@
       gap: 8px
     }
 
-    /* Vitrine editorial */
+    /* Campanha de abertura */
+    .service-line {
+      background: var(--black);
+      color: white;
+      text-align: center;
+      font: 500 clamp(12px, .92vw, 15px)/36px "Inter Tight", sans-serif
+    }
+    #siteHeader:not(.on-light) {
+      top: 36px;
+      left: auto;
+      width: fit-content;
+      max-width: 100%;
+      grid-template-columns: auto auto auto;
+      gap: clamp(18px, 2vw, 32px);
+      padding: 4px 22px;
+      border-bottom-left-radius: 16px;
+      background: var(--off);
+      color: var(--black)
+    }
+    #siteHeader:not(.on-light) .logo { grid-area: 1/1; font-size: 29px }
+    #siteHeader:not(.on-light) .h-link {
+      font: 600 14px "Inter Tight", sans-serif;
+      letter-spacing: 0;
+      text-transform: none
+    }
+    #siteHeader:not(.on-light) .h-right { gap: 8px }
+    @media(min-width:641px) {
+      #siteHeader .h-left a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        min-width: 44px;
+        justify-content: center
+      }
+      #siteHeader .h-left { gap: clamp(14px, 1.5vw, 26px) }
+    }
+    /* Curvas invertidas nos encontros com a fotografia. */
+    :where(#siteHeader:not(.on-light), :is(#catalogGrid,#favoritesGrid) .fav, .campaign-photos figcaption)::before,
+    :where(#siteHeader:not(.on-light), :is(#catalogGrid,#favoritesGrid) .fav, .campaign-photos figcaption)::after {
+      content: "";
+      position: absolute;
+      width: var(--curve);
+      height: var(--curve);
+      pointer-events: none;
+      background: radial-gradient(circle at 0 100%, transparent calc(var(--curve) - 1px), var(--off) var(--curve))
+    }
+    #siteHeader:not(.on-light)::before, :is(#catalogGrid,#favoritesGrid) .fav::before { right: 100%; top: 0 }
+    #siteHeader:not(.on-light)::after, :is(#catalogGrid,#favoritesGrid) .fav::after { right: 0; top: 100% }
+    .campaign-photos figcaption::before, .campaign-photos figcaption::after {
+      background: radial-gradient(circle at 0 0, transparent 17px, var(--sand) 18px)
+    }
+    .campaign-photos figcaption::before { right: 100%; bottom: 0 }
+    .campaign-photos figcaption::after { right: 0; bottom: 100% }
     .hero {
-      height: 100svh;
-      min-height: 650px;
-      max-height: 1100px;
-      padding: 120px 2% 0;
-      justify-content: space-between
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      min-height: clamp(550px, 81svh, 960px);
+      background: var(--black);
+      color: white;
+      padding: 110px 5% 80px
     }
-
-    .hero-art {
-      display: block;
+    .hero-art, .hero-art img, .hero-art::after {
+      position: absolute;
       inset: 0;
-      width: auto;
-      opacity: 1;
-      background: url('imagens/aguas-vivas-hero-frente.webp') center top/cover no-repeat
+      width: 100%;
+      height: 100%
     }
-
-    @media(min-width:801px) {
-      .hero {
-        display: grid;
-        grid-template-columns: 38% 62%;
-        height: auto;
-        min-height: 0;
-        max-height: none;
-        padding: 76px 0 0;
-        background: var(--off);
-        color: var(--black)
-      }
-
-      .hero .hero-art {
-        position: relative;
-        grid-area: 1/2;
-        min-height: 30vw
-      }
-
-      .hero-intro {
-        grid-area: 1/1;
-        padding: 3vw 1.75vw 1.5vw
-      }
-
-      .hero h1#heroTitle {
-        font-size: 7.65vw;
-        line-height: .94;
-        letter-spacing: -.055em;
-        max-width: none
-      }
-
-      .hero .hero-intro p.sub {
-        color: inherit
-      }
-
-      .hero .hero-word {
-        grid-column: 1/-1;
-        margin: 0;
-        padding: .23em 2% 2.6vw;
-        background: var(--black);
-        color: var(--off);
-        font-size: 24vw
-      }
-
-      .hero .hero-meta {
-        grid-column: 1/-1;
-        padding-inline: 2%
-      }
-
-      .hero .hero-intro .kicker {
-        color: var(--red)
-      }
-
-      .site-header#siteHeader:not(.on-light) {
-        color: var(--black);
-        background: var(--off)
-      }
+    .hero-art { z-index: -1; overflow: hidden }
+    .hero-art img {
+      object-fit: cover;
+      object-position: center top;
+      opacity: 0;
+      transition: opacity 1.15s ease-in-out
     }
-
-    .hero> :not(.hero-art) {
-      position: relative
+    .hero-art .current { opacity: 1 }
+    #topo .hero-art img:first-child { opacity: 1 }
+    #topo .hero-art img.hero-jesus { object-position: 67% center }
+    .hero-art::after {
+      content: "";
+      background: linear-gradient(0deg,#0009,transparent 66%),linear-gradient(90deg,#0007,transparent 72%)
     }
-
-    .hero-intro {
-      margin-top: auto
+    .detail-photo .hero-art img.current { object-position: 76% center }
+    #topo .kicker { color: #fff; text-shadow: 0 1px 4px #0008 }
+    .hero h1, .detail-photo h2 {
+      font: 400 clamp(54px, 6.5vw, 122px)/.96 "Archivo Black", sans-serif;
+      letter-spacing: -.055em;
+      max-width: 7ch;
+      margin: 20px 0 14px;
+      overflow-wrap: anywhere
     }
-
-    .hero-intro .kicker {
-      color: var(--red);
-      margin-bottom: 20px
+    .hero .sub { font-size: clamp(13px, 1.1vw, 18px); font-weight: 500; text-wrap: balance }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px }
+    .hero-actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 22px;
+      min-height: 46px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 32px;
+      background: var(--off);
+      color: var(--black);
+      transition: background .2s, color .2s
     }
-
-    .hero h1 {
-      font-family: 'Archivo Black', sans-serif;
-      font-size: clamp(62px, 8.5vw, 150px);
-      line-height: 1;
-      max-width: 7ch
+    .hero-actions .secondary { background: #0002; color: white; border: 1px solid #fffb }
+    @media (hover: hover) {
+      .hero-actions a:hover { background: var(--black); color: white }
+      .hero-actions .secondary:hover { background: var(--off); color: var(--black) }
     }
-
-    .hero p.sub {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--off)
+    .look-controls {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px
     }
-
-    .hero-word {
-      font-size: clamp(100px, 25vw, 450px);
-      margin: max(45px, .24em) 0 22px
+    .look-controls button { width: 54px; height: 44px }
+    .look-controls button { position: relative }
+    .look-controls button::before, .look-progress {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      height: 3px;
+      background: #fff6;
+      pointer-events: none
     }
-
-    .hero-word .r {
-      color: inherit
+    .look-controls button::before { content: "" }
+    .look-progress { display: none; background: white; transform-origin: left }
+    .look-controls [aria-pressed=true] .look-progress { display: block }
+    @media(max-width:800px) {
+      #siteHeader:not(.on-light) { gap: 12px; padding: 4px 12px }
+      .hero { min-height: clamp(570px, 83svh, 790px); padding: 120px 5% 126px }
+      .hero-art img { object-position: 65% top }
+      .hero-art img:last-child { object-position: 78% top }
+      .hero-art::after { background: linear-gradient(0deg,#000e, #0006 42%, transparent 80%) }
+      .hero .sub { max-width: 34ch }
+      .hero-actions { margin-top: 18px; gap: 8px }
+      .hero-actions a { padding: 0 14px; font-size: 14px }
+      .look-controls { left: 4%; transform: none; bottom: 23px; gap: 4px }
+      .look-controls button { width: min(8vw, 48px) }
     }
+    .mobile-icon { display: none }
 
-    .brand-word:after,
-    .hero-word:after,
     .giant:after {
       content: '';
       display: inline-block;
@@ -1704,14 +1612,6 @@
       width: .16em;
       height: .16em;
       margin-left: .06em
-    }
-
-    .hero-meta {
-      flex-direction: row;
-      justify-content: space-between;
-      border-top: 1px solid #333;
-      padding: 12px 0;
-      font-size: 9px
     }
 
     .wrap {
@@ -1750,11 +1650,6 @@
       font-size: 12px
     }
 
-    .campaign {
-      background: var(--off);
-      color: var(--black)
-    }
-
     section.campaign {
       padding: 100px 0
     }
@@ -1779,7 +1674,7 @@
     }
 
     .campaign .kicker {
-      color: var(--red);
+      color: var(--editorial-red);
       margin-bottom: 18px
     }
 
@@ -1788,43 +1683,16 @@
     }
 
 
-    .detail-photo {
-      position: relative;
-      background: #111
-    }
-
-    .detail-photo img {
-      display: block;
-      width: 100%;
-      height: 43vw;
-      object-fit: cover
-    }
-
-    .detail-photo figcaption {
-      position: absolute;
-      bottom: 12px;
-      left: 2%;
-      color: white;
-      background: #111;
-      padding: 4px;
-      font: 10px 'IBM Plex Mono', monospace;
-      text-transform: uppercase
-    }
-
     @media(max-width:800px) {
 
       .campaign .campaign-grid {
         gap: 24px
       }
-
-      .detail-photo img {
-        height: 64vw;
-        object-position: 75% center
-      }
     }
 
     .campaign-photos figure {
-      min-width: 0
+      min-width: 0;
+      position: relative
     }
 
     .campaign-photos img {
@@ -1833,44 +1701,17 @@
     }
 
     .campaign-photos figcaption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      max-width: calc(100% - 36px);
+      border-top-left-radius: 18px;
+      padding: 14px 4px 6px 18px;
+      background: var(--sand);
       font: 10px 'IBM Plex Mono', monospace;
       letter-spacing: .12em;
       color: #595959;
-      margin-top: 8px;
       text-transform: uppercase
-    }
-
-    .collection-story {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #111;
-      color: var(--off)
-    }
-
-    .collection-story img {
-      width: 100%;
-      height: 100%;
-      min-height: 420px;
-      object-fit: cover
-    }
-
-    .collection-copy {
-      padding: 60px 6%;
-      align-self: center
-    }
-
-    .collection-copy h2 {
-      font: clamp(45px, 6vw, 92px)/.88 'Archivo Black', sans-serif;
-      margin: 18px 0
-    }
-
-    .collection-copy p {
-      max-width: 45ch
-    }
-
-    .collection-copy .cta {
-      background: var(--off);
-      color: #111
     }
 
     section.manifesto {
@@ -1879,6 +1720,9 @@
 
     .manifesto-grid {
       display: grid;
+      background: var(--off);
+      border-radius: 0 0 clamp(14px, 1.4vw, 22px) clamp(14px, 1.4vw, 22px);
+      overflow: hidden;
       grid-template-columns: 2fr 1fr
     }
 
@@ -1888,6 +1732,7 @@
     }
 
     .manifesto-copy h2 {
+      margin-top: clamp(20px, .34em, 40px);
       font-size: min(10.8cqw, 140px);
       line-height: .98;
     }
@@ -1899,7 +1744,7 @@
 
     .manifesto-image {
       object-position: 84% center;
-      mask-image: linear-gradient(to right, transparent, black 12%);
+      filter: saturate(.78);
       width: 100%;
       height: 100%;
       min-height: 450px;
@@ -1907,7 +1752,7 @@
     }
 
     .giant {
-      font-size: clamp(90px, 21vw, 350px);
+      font-size: clamp(88px, 12vw, 220px);
       padding-top: max(28px, .24em);
       letter-spacing: -.06em;
       white-space: nowrap;
@@ -1915,41 +1760,13 @@
     }
 
     @media(max-width:800px) {
-      .hero {
-        height: 90svh;
-        min-height: 650px;
-        padding: 100px 5% 0
-      }
-
-      .hero-art {
-        background: linear-gradient(90deg, rgba(0, 0, 0, .85), rgba(0, 0, 0, .15)), url('imagens/aguas-vivas-hero-frente.webp') 62% center/cover
-      }
-
-      .hero h1 {
-        font-size: clamp(55px, 11vw, 90px)
-      }
-
-      .hero-word {
-        font-size: 25vw
-      }
-
-      .hero-meta span:last-child {
-        display: none
-      }
-
       .campaign-grid,
-      .collection-story,
       .manifesto-grid {
         grid-template-columns: 1fr
       }
 
-      .collection-story img {
-        min-height: 260px;
-        max-height: 480px
-      }
 
       .manifesto-image {
-        mask-image: linear-gradient(to bottom, transparent, black 4%);
         min-height: 260px;
         max-height: 420px
       }
@@ -2026,29 +1843,11 @@
       color: #666
     }
 
-    .campaign .kicker {
-      color: var(--red)
-    }
-
     .foot-grid h2 {
       color: #bdbbb5
     }
 
     @media(max-width:640px) {
-      .h-right #bagOpen {
-        display: inline-block;
-        font-size: 0
-      }
-
-      .h-right #bagOpen:before {
-        content: 'Sacola';
-        font-size: 11px
-      }
-
-      .h-right #bagOpen .bag-count {
-        font-size: 11px
-      }
-
       .site-header .h-right {
         gap: 8px
       }
@@ -2097,11 +1896,9 @@
     }
 
     .overlay-full .kicker,
-    .hero-intro .kicker,
-    .manifesto p,
-    .manifesto .ref {
-      color: #fff
-    }
+    .hero .kicker,
+    .manifesto p { color: #393631 }
+    .manifesto .kicker, .manifesto .ref { color: var(--editorial-red) }
 
     .campaign figcaption,
     .filters .lbl,
@@ -2154,9 +1951,6 @@
         font-size: 16px
       }
 
-      .collection-copy h2 {
-        font-size: clamp(29px, 9vw, 52px)
-      }
     }
 
     @media(max-width:420px) {
@@ -2202,8 +1996,12 @@
     }
 
     .filters {
-      gap: 16px 24px;
-      padding-block: 24px
+      container-type: inline-size;
+      gap: 20px clamp(24px, 3vw, 56px);
+      align-items: flex-start;
+      padding-block: 24px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid #cccac4
     }
 
     .filters .lbl,
@@ -2216,11 +2014,15 @@
 
     .filters .grp {
       align-items: flex-start;
-      flex-direction: column
+      min-width: 0;
+      max-width: 100%;
+      flex-direction: column;
+      gap: 10px
     }
 
     .grp>span:last-child {
       display: flex;
+      max-width: 100%;
       gap: 6px;
       flex-wrap: wrap
     }
@@ -2310,27 +2112,27 @@
         padding-bottom: 16px
       }
 
-      #catalogGrid {
+      :is(#catalogGrid,#favoritesGrid) {
         gap: 36px clamp(18px, 1.6vw, 28px);
         margin-top: 22px
       }
 
-      #catalogGrid .prod {
+      :is(#catalogGrid,#favoritesGrid) .prod {
         container-type: inline-size
       }
 
-      #catalogGrid .colors label {
+      :is(#catalogGrid,#favoritesGrid) .colors label {
         width: 44px
       }
 
-      #catalogGrid .color-name {
+      :is(#catalogGrid,#favoritesGrid) .color-name {
         display: block;
         align-self: center;
         font-size: .875rem;
         color: #444
       }
 
-      #catalogGrid summary {
+      :is(#catalogGrid,#favoritesGrid) summary {
         width: auto;
         gap: 7px;
         display: flex;
@@ -2338,85 +2140,85 @@
         font-weight: 600
       }
 
-      #catalogGrid summary::before {
+      :is(#catalogGrid,#favoritesGrid) summary::before {
         content: "Comprar"
       }
 
-      #catalogGrid details[open] summary {
+      :is(#catalogGrid,#favoritesGrid) details[open] summary {
         text-decoration: underline;
         text-underline-offset: 4px
       }
 
-      #catalogGrid .tee:focus-visible {
+      :is(#catalogGrid,#favoritesGrid) .tee:focus-visible {
         outline-offset: 2px
       }
 
-      #catalogGrid .fav:hover {
+      :is(#catalogGrid,#favoritesGrid) .fav:hover {
         color: var(--red)
       }
 
-      #catalogGrid button,
-      #catalogGrid summary {
+      :is(#catalogGrid,#favoritesGrid) button,
+      :is(#catalogGrid,#favoritesGrid) summary {
         scroll-margin-block: 24px
       }
 
-      #catalogGrid .tee {
+      :is(#catalogGrid,#favoritesGrid) .tee {
         aspect-ratio: 1.04
       }
 
-      #catalogGrid .tee svg {
+      :is(#catalogGrid,#favoritesGrid) .tee svg {
         width: 92%;
         transform: translateY(0)
       }
 
-      #catalogGrid .fav {
+      :is(#catalogGrid,#favoritesGrid) .fav {
         inset: 8px 8px auto auto
       }
 
-      #catalogGrid .fav svg,
-      #catalogGrid summary svg {
+      :is(#catalogGrid,#favoritesGrid) .fav svg,
+      :is(#catalogGrid,#favoritesGrid) summary svg {
         width: 21px;
         height: 21px
       }
 
-      #catalogGrid .prod-name {
+      :is(#catalogGrid,#favoritesGrid) .prod-name {
         font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
         margin-top: 14px;
         letter-spacing: -.015em
       }
 
-      #catalogGrid .prod-price {
+      :is(#catalogGrid,#favoritesGrid) .prod-price {
         font-size: clamp(1rem, 1.05vw, 1.125rem);
         margin-block: 4px
       }
     }
 
     @container (max-width:15.75rem) {
-      #catalogGrid summary::before {
+      :is(#catalogGrid,#favoritesGrid) summary::before {
         content: none
       }
 
-      #catalogGrid summary {
+      :is(#catalogGrid,#favoritesGrid) summary {
         width: 44px;
         justify-content: center
       }
     }
 
     @container (max-width:12rem) {
-      #catalogGrid .color-name {
+      :is(#catalogGrid,#favoritesGrid) .color-name {
         display: none
       }
     }
 
     @media(min-width:1160px) {
-      #catalogGrid {
+      :is(#catalogGrid,#favoritesGrid) {
         grid-template-columns: repeat(4, minmax(0, 1fr))
       }
     }
 
     @media(min-width:900px) and (hover:hover) and (prefers-reduced-motion:no-preference) {
-      #catalogGrid .tee:hover svg {
-        transform: scale(1.04)
+      :is(#catalogGrid,#favoritesGrid) .tee:hover svg {
+        transform: scale(1.03)
       }
     }
 
@@ -2439,7 +2241,7 @@
     }
 
     .prod .tee:hover svg {
-      transform: translateY(2%) scale(1.04)
+      transform: translateY(2%) scale(1.03)
     }
 
     .prod .fav {
@@ -2486,6 +2288,8 @@
 
     .prod .colors {
       margin: 0 0 0 -8px;
+      flex-wrap: wrap;
+      padding-right: 46px;
       gap: 0
     }
 
@@ -2626,8 +2430,7 @@
       padding-inline: 5px
     }
 
-    .prod label:hover span,
-    .filters button:hover {
+    .prod label:hover span {
       box-shadow: inset 0 0 0 1px #111
     }
 
@@ -2642,6 +2445,63 @@
     .prod :checked+span .dot,
     .filters [aria-pressed=true] .dot {
       border-color: white
+    }
+
+    .filters .lbl, #filterCount {
+      font: 600 .875rem/20px "Inter Tight", sans-serif;
+      color: #222;
+      margin: 0
+    }
+
+    .filters button[aria-pressed] {
+      font: 600 .875rem/1.25 "Inter Tight", sans-serif;
+      border-radius: 10px;
+      padding-inline: 13px
+    }
+
+    .filters button[aria-pressed=false] {
+      background: transparent;
+      border-color: #aaa8a2
+    }
+
+    .filter-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      margin-left: auto;
+      gap: 10px
+    }
+
+    #filterClear {
+      background: transparent;
+      padding: 0;
+      border: 0;
+      font: 500 .875rem/1.3 "Inter Tight", sans-serif;
+      text-decoration: underline;
+      text-underline-offset: 4px
+    }
+
+    #filterClear:disabled {
+      color: #706e69;
+      cursor: default;
+      text-decoration: none
+    }
+
+    @media (hover:hover) {
+      .filters button[aria-pressed]:hover { border-color: #111 }
+      #filterClear:enabled:hover { color: var(--red) }
+    }
+
+    @container (min-width: 600px) and (max-width: 980px) {
+      .filters .grp, .filter-actions { width: calc(50% - 24px) }
+      .filter-actions { margin-left: 0; align-items: flex-start }
+    }
+
+    @container (max-width: 599.99px) {
+      .filters .grp, .filter-actions { width: 100% }
+      .filters .grp>span:last-child { width: 100% }
+      .filters button[aria-pressed] { flex: 1 0 auto; padding-inline: 6px }
+      .filter-actions { flex-direction: row; align-items: center; justify-content: space-between }
     }
 
     .prod input:focus-visible+span {
@@ -3011,10 +2871,48 @@
       }
     }
 
-    #favoritesTitle {
-      font-size: clamp(1.8rem, 5vw, 3.25rem);
-      overflow-wrap: anywhere
+    #view-favorites .wrap {
+      max-width: 1580px;
+      min-height: 72svh;
+      padding: 96px clamp(16px,4vw,72px) 64px
     }
+    .favorites-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 16px 0;
+      border-bottom: 1px solid
+    }
+    #favoritesTitle {
+      font: 400 clamp(30px, 6vw, 68px)/1 "Archivo Black", sans-serif;
+      letter-spacing: -.045em;
+      text-transform: uppercase
+    }
+    #favoritesStatus { font-size: .9375rem }
+    #view-favorites a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      gap: 10px;
+      font-weight: 600;
+      font-size: .9375rem
+    }
+    #view-favorites a:hover { color: var(--red) }
+    #favoritesEmpty {
+      display: grid;
+      justify-items: center;
+      text-align: center;
+      padding: clamp(48px, 8svh, 100px) 0 24px
+    }
+    #favoritesEmpty svg { color: var(--red); margin-bottom: 20px }
+    #favoritesEmpty h2 { font: 700 clamp(23px, 3vw, 32px)/1.15 "Inter Tight", sans-serif; letter-spacing: -.03em }
+    #favoritesEmpty p { max-width: 40ch; margin: 12px auto 24px; color: #55524d; line-height: 1.5; text-wrap: balance }
+    #favoritesEmpty a { padding: 0 24px; background: #111; color: white; border-radius: 32px }
+    #favoritesEmpty a:hover { background: var(--red); color: white }
+    #favoritesGrid:empty { display: none }
+    body:has(#view-favorites.active) #favoritesOpen svg { fill: var(--red); color: var(--red) }
     .prod .tee svg.product-photo, .co-thumb svg.product-photo {
       clip-path:none;
       width:100%;
@@ -3046,6 +2944,216 @@
       #receiptTitle {font-size:clamp(1.7rem,7.6vw,2.25rem)}
       #receipt .co-summary {padding:16px}
     }
+    #searchIdeas:not(:empty) { padding: 14px 0 6px; display: flex; gap: 6px; flex-wrap: wrap }
+    #searchIdeas p { width: 100%; margin-bottom: 4px; font-weight: 600 }
+    #searchIdeas button {
+      border: 1px solid #bbb;
+      padding: 7px 12px;
+      border-radius: 24px;
+      font-size: 14px;
+      overflow-wrap: anywhere
+    }
+    #searchIdeas button:hover { border-color: var(--black) }
+    .piece-actions .btn { min-height: 46px }
+    .piece-actions .btn.red:hover { background: #a80000 }
+    .piece-price, .co-line { font-variant-numeric: tabular-nums }
+    .thumbs [data-view]:not([hidden]) { display: inline-flex; align-items: center; gap: 6px }
+    .thumbs img { width: 36px; height: 42px; object-fit: contain; background: #e3e1dc; border-radius: 4px }
+    .gallery { padding: 4%; overflow: hidden }
+    :is(#catalogGrid,#favoritesGrid) .tee { border-radius: clamp(14px, 1.4vw, 22px) }
+    #catalogGrid .tee-back {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: inherit;
+      opacity: 0;
+      pointer-events: none
+    }
+    @media (any-hover: hover) {
+      #catalogGrid .tee:hover .tee-back.ready { opacity: 1 }
+    }
+    @media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+      #catalogGrid .tee-back { transition: opacity 240ms ease, transform 250ms ease-out }
+      #catalogGrid .tee:hover .tee-back { transform: scale(1.03) }
+    }
+    :is(#catalogGrid,#favoritesGrid) .fav {
+      --curve: 12px;
+      inset: 0 0 auto auto;
+      background: var(--off);
+      border-radius: 0 0 0 16px
+    }
+    .prod .fav[aria-pressed=true] { color: var(--red) }
+    #bagPanel .drawer {
+      display: flex;
+      flex-direction: column;
+      padding: 16px clamp(16px,5vw,26px) max(24px,env(safe-area-inset-bottom));
+      overscroll-behavior: contain
+    }
+    .bag-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid;
+      padding-bottom: 14px
+    }
+    .bag-heading h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: 400 clamp(26px,7vw,34px)/1 "Archivo Black",sans-serif;
+      letter-spacing: -.045em
+    }
+    #bagDrawerCount { font: 500 14px "Inter Tight",sans-serif; text-transform: none; letter-spacing: 0 }
+    .bag-heading button { display: grid; place-items: center; margin-right: -10px }
+    #bagEmpty {
+      margin: auto 0;
+      padding: 48px 0;
+      text-align: center;
+      display: grid;
+      justify-items: center
+    }
+    #bagEmpty svg { color: var(--red); margin-bottom: 20px }
+    #bagEmpty h3 { font: 700 26px/1.15 "Inter Tight",sans-serif; letter-spacing: -.035em }
+    #bagEmpty p { max-width: 32ch; text-wrap: balance; line-height: 1.5; color: #55524d; margin: 12px auto 24px }
+    #bagEmpty a {
+      display: inline-flex;
+      gap: 12px;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 24px;
+      background: #111;
+      color: white;
+      border-radius: 32px;
+      font-size: 15px;
+      font-weight: 600
+    }
+    #bagEmpty a:hover { background: var(--red) }
+    #bagContent { flex: 1 0 auto; display: flex; flex-direction: column }
+    #bagItems { margin-bottom: auto }
+    .bag-item .thumb { border-radius: 12px; align-self: start }
+    #bagItems [data-rem] { position: static; width: auto; font-size: 14px; text-decoration: underline; text-underline-offset: 3px }
+    #bagContent details { margin-top: 20px; border-top: 1px solid var(--line-l) }
+    #bagContent summary { cursor: pointer; padding: 16px 0; font-weight: 600 }
+    #bagCouponForm { display: flex; gap: 8px }
+    #bagCoupon { min-width: 0; flex: 1; padding: 12px; border: 1px solid #999; background: transparent; font-size: 16px }
+    #bagCouponBtn { width: auto }
+    #bagContent .btn { font: 600 15px "Inter Tight",sans-serif; text-transform: none; letter-spacing: 0 }
+    #bagContent #goCheckout { border-radius: 32px }
+    #bagContent .line { border: 0; text-decoration: underline; text-underline-offset: 4px }
+    #bagContent > .note { text-align: center; text-wrap: balance; line-height: 1.45 }
+    .drawer .btn, #view-checkout .btn, .piece-actions .btn { border-radius: 4px }
+    @media(max-width:640px) {
+      .campaign-photos figcaption { font-size: 9px; letter-spacing: .04em; padding-top: 10px }
+    }
+    .drawer .btn.red:hover, #view-checkout .btn.red:hover { background: #a40000 }
+    .news input::placeholder { color: #bbb }
+    .foot-grid .news { border: 1px solid #777; padding: 4px }
+    .foot-grid .news input { border: none; padding: 8px 14px }
+    .foot-grid .news button { min-height: 42px }
+    .foot-grid .news-caption { font-size: 15px; max-width: 35ch }
+    @media(max-width:460px) {
+      .thumbs [data-view]:not([hidden]) { padding-inline: 4px; gap: 4px; font-size: 14px }
+      .thumbs img { width: 25px; height: 32px }
+      #zoomBtn { font-size: 14px; gap: 4px; padding-inline: 0 }
+    }
+    /* Navegação sobre a campanha no celular */
+    @media(max-width:640px) {
+      .service-line { font-size: clamp(10px, 3vw, 12px); font-weight: 700; line-height: 34px }
+      #siteHeader:not(.on-light) {
+        top: 34px;
+        width: 100%;
+        padding: 6px 8px 6px 5%;
+        gap: 8px;
+        grid-template-columns: 1fr auto auto;
+        background: transparent;
+        color: white;
+        border-radius: 0
+      }
+      #siteHeader:not(.on-light)::before,
+      #siteHeader:not(.on-light)::after,
+      #siteHeader:not(.on-light) .bag-count[data-zero] { display: none }
+      #siteHeader:not(.on-light) .logo { justify-self: start; font-size: 27px }
+      #siteHeader:not(.on-light) .h-left { grid-area: 1/3 }
+      #siteHeader:not(.on-light) .h-right { grid-area: 1/2; gap: 8px }
+      #siteHeader:not(.on-light) :is(#menuOpen,#bagOpen,#searchOpen) {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        font-size: 0;
+        padding: 0;
+        border: 0
+      }
+      #siteHeader:not(.on-light) .mobile-icon { display: block; position: absolute }
+      #siteHeader:not(.on-light) .bag-count { position: absolute; top: 0; right: 0; min-width: 18px; height: 18px }
+      #siteHeader:not(.on-light) :is(.logo,#menuOpen,#bagOpen,#searchOpen):focus-visible { outline-color: white }
+      #siteHeader:not(.on-light) #searchPanel { width: 94vw; right: 3vw }
+      .hero {
+        min-height: clamp(460px, 82svh, 820px);
+        text-align: center;
+        padding: 106px 12px 52px
+      }
+      .hero-art img { object-position: 69% top }
+      #topo .hero-art img.hero-jesus { object-position: 52% center }
+      .detail-photo .hero-art img.current { object-position: 69% center }
+      .hero-art::after { background: linear-gradient(180deg,#000a, transparent 25%, transparent 48%, #000d) }
+      #topo .kicker, .hero .sub { display: none }
+      .detail-photo .kicker { margin-bottom: 10px; font-size: 10px }
+      .hero h1, .detail-photo h2 {
+        max-width: none;
+        margin: 0;
+        font: 700 clamp(14px, 4vw, 20px)/1.25 "Inter Tight", sans-serif;
+        letter-spacing: .16em;
+        text-transform: uppercase
+      }
+      .hero-actions { justify-content: center; gap: 8px; margin-top: 12px }
+      .hero-actions a { padding: 0 clamp(12px, 4vw, 24px); min-height: 44px; font-size: clamp(12px, 3.4vw, 15px) }
+      .hero-actions .secondary { background: #0003; border-color: #fffa }
+      .look-controls { left: 50%; bottom: 3px; transform: translateX(-50%); gap: 6px }
+      .look-controls button { width: 16vw }
+    }
+    .manifesto-copy h2 span { display: block }
+    .prod .sizes label span, #productDetail .sel, .close-x {
+      min-width: 44px;
+      min-height: 44px
+    }
+    #catalogFilters, #bagPanel, #mobileMenu { --ease: cubic-bezier(.22,.68,.26,1) }
+    @media (prefers-reduced-motion: no-preference) {
+      .prod .fav, .prod summary, .cta, .btn, .add-item, #filterClear, .h-link {
+        transition: color 150ms ease, background-color 150ms ease
+      }
+      .prod .fav svg { transition: fill 180ms ease, scale 180ms ease; fill: transparent }
+      .prod .fav[aria-pressed=true] svg { scale: 1.09; fill: currentColor }
+      .prod .tee svg, :is(#catalogGrid,#favoritesGrid) .tee svg { transition: transform 250ms ease-out }
+      #receiptWhats span { transition: translate 180ms ease, background 180ms ease, color 180ms ease }
+      #receiptWhats:hover span { translate: 2px -2px }
+      #bagCount, #bagDrawerCount { transform-origin: center; display: inline-grid; place-items: center }
+      @supports (transition-behavior: allow-discrete) {
+        #bagPanel, #mobileMenu, #catalogFilters {
+          transition: display 280ms allow-discrete, opacity 180ms ease, translate 240ms var(--ease);
+        }
+        #bagPanel .drawer { transition: translate 280ms var(--ease) }
+        #bagPanel:not(.open), #mobileMenu:not(.open), #catalogFilters[hidden] {
+          opacity: 0;
+          pointer-events: none
+        }
+        #bagPanel:not(.open) .drawer { translate: 100% 0 }
+        #mobileMenu:not(.open) { translate: 0 -24px }
+        #catalogFilters[hidden] { translate: 0 -8px }
+        @starting-style {
+          #bagPanel.open { opacity: 0 }
+          #bagPanel.open .drawer { translate: 100% 0 }
+          #mobileMenu.open { opacity: 0; translate: 0 -24px }
+          #catalogFilters:not([hidden]) { opacity: 0; translate: 0 -8px }
+        }
+      }
+      @media (hover:hover) {
+        :is(#catalogGrid,#favoritesGrid) .tee:hover svg.product-photo, .prod .tee:hover svg.product-photo { transform: scale(1.03) }
+      }
+    }
     </style>
     <link rel="stylesheet" href="painel.css">
 </head>
@@ -3056,7 +3164,7 @@
   <!-- Header: transparent, absolute, scrolls away with the page -->
   <header class="site-header" id="siteHeader">
     <nav class="h-left" aria-label="Navegação principal">
-      <button class="menu-btn" id="menuOpen" aria-haspopup="dialog">Menu</button>
+      <button class="menu-btn" id="menuOpen" aria-haspopup="dialog">Menu<svg class="mobile-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h20M2 16h20"/></svg></button>
       <a class="h-link" href="#colecoes" data-nav="home">Coleções</a>
       <a class="h-link" href="#catalogo" data-nav="home">Loja</a>
       <a class="h-link" href="#manifesto" data-nav="home">Manifesto</a>
@@ -3084,6 +3192,7 @@
             </svg>
           </button>
         </div>
+        <div id="searchIdeas"></div>
         <p id="searchStatus" role="status"></p>
         <div id="searchResults"></div>
       </form>
@@ -3093,7 +3202,10 @@
           <path d="M12 21 3.5 12C-2 5 7-1 12 6c5-7 14-1 8.5 6Z" />
         </svg>
       </button>
-      <button class="h-link" id="bagOpen">Sacola<span class="bag-count" id="bagCount">0</span></button>
+      <button class="h-link" id="bagOpen" aria-label="Sacola" aria-haspopup="dialog" aria-controls="bagPanel">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16l-1 14H5L4 7ZM9 8V5a3 3 0 0 1 6 0v3"/></svg>
+        <span class="bag-count" data-zero id="bagCount">0</span>
+      </button>
     </nav>
   </header>
 
@@ -3116,30 +3228,45 @@
   <main>
     <!-- ============ HOME VIEW ============ -->
     <div class="view active" id="view-home">
-      <section class="hero" id="topo" aria-label="Apresentação">
-        <div class="hero-art" aria-hidden="true" id="heroArt"></div>
+      <p class="service-line">Retirada grátis · Entrega local a combinar pelo WhatsApp</p>
+      <section class="hero" id="topo" aria-label="Campanha da coleção">
+        <div class="hero-art" aria-hidden="true">
+          <img class="current" src="imagens/eden-banner-aguas-vivas-estudio-azul-v1.webp" fetchpriority="high" alt="">
+          <img class="hero-jesus" src="imagens/eden-foto-hero-loja-arara-frente-costas-v1.webp" alt="">
+        </div>
         <div class="hero-intro">
           <p class="kicker">Moda urbana cristã — 001</p>
           <h1 id="heroTitle">VISTA A SUA FÉ.</h1>
           <p class="sub" id="heroSub">MAIS QUE UMA ESTAMPA. UMA IDENTIDADE ETERNA.</p>
-          <a class="cta" href="#catalogo">Explorar coleção ↗</a>
+          <div class="hero-actions">
+            <a href="#catalogo">Ver camisetas</a>
+            <a class="secondary" href="#colecoes">Conhecer a coleção</a>
+          </div>
         </div>
-        <div class="hero-word" aria-hidden="true">ÉD<span class="r">E</span>N</div>
-        <div class="hero-meta">
-          <span>CRIADOS COM PROPÓSITO.</span>
-          <span>FÉ. PROPÓSITO. IDENTIDADE.</span>
-          <span>NÃO SOMOS DESTE MUNDO.</span>
+        <div class="look-controls" role="group" aria-label="Fotos da campanha">
+          <button type="button" aria-label="Camiseta branca de frente" aria-pressed="true"></button>
+          <button type="button" aria-label="Camiseta Jesus, frente e costas" aria-pressed="false"></button>
         </div>
       </section>
 
-      <div class="marquee">
-        <div class="marquee-window">
-          <div class="marquee-track" id="marqueeTrack"><span id="marqueeText"></span></div>
+      <section class="block campaign" aria-label="Campanha editorial">
+        <div class="wrap campaign-grid campaign-photos">
+          <div>
+            <p class="kicker">Campanha — 001</p>
+            <h2>A FÉ<br>NÃO É UMA<br><span class="r">TENDÊNCIA.</span></h2>
+            <p style="margin-top:20px;max-width:46ch">É sobre quem somos, aquilo em que acreditamos e o propósito que
+              carregamos.</p>
+            <a class="cta ghost" href="#catalogo">Conhecer a coleção ↗</a>
+          </div>
+          <figure><img src="imagens/aguas-vivas-campanha-dupla.webp"
+              alt="Camiseta branca Águas Vivas de frente e de costas" loading="lazy">
+            <figcaption>Fig. 01 — Águas Vivas, frente e costas</figcaption>
+          </figure>
         </div>
-      </div>
+      </section>
 
       <section class="block wrap" id="catalogo" aria-label="Catálogo">
-        <div class="sec-head" id="colecoes">
+        <div class="sec-head">
           <div>
             <p class="kicker" id="dropLabel">COLEÇÃO 001 / O COMEÇO</p>
             <h2>Camisetas</h2>
@@ -3162,61 +3289,45 @@
           </div>
           <div class="grp" role="group" aria-label="Modelagem"><span class="lbl">Modelagem</span><span
               id="filterFits"></span></div>
-          <button class="fbtn" id="filterClear">Limpar filtros</button>
-          <span class="note" id="filterCount" role="status" style="margin-left:auto"></span>
+          <div class="filter-actions">
+            <span id="filterCount" role="status"></span>
+            <button type="button" id="filterClear">Limpar filtros</button>
+          </div>
         </div>
         <div class="grid" id="catalogGrid"></div>
         <p class="empty" id="catalogEmpty" hidden>Nenhuma peça encontrada com esses filtros. <button class="prod-link"
             id="filterClear2">Limpar filtros</button></p>
       </section>
 
-      <section class="block campaign" aria-label="Campanha editorial">
-        <div class="wrap campaign-grid campaign-photos">
-          <div>
-            <p class="kicker">Campanha — 001</p>
-            <h2>A FÉ<br>NÃO É UMA<br><span class="r">TENDÊNCIA.</span></h2>
-            <p style="margin-top:20px;max-width:46ch">É sobre quem somos, aquilo em que acreditamos e o propósito que
-              carregamos.</p>
-            <a class="cta ghost" href="#catalogo">Conhecer a coleção ↗</a>
+      <section class="hero detail-photo" id="colecoes" aria-labelledby="detailTitle">
+        <div class="hero-art">
+          <img class="current" src="imagens/rodape-detalhe-costas.webp" loading="lazy"
+            alt="Detalhe da estampa azul nas costas da camiseta branca Águas Vivas">
+        </div>
+        <div>
+          <p class="kicker" style="color:#fff">Coleção 001 — O Começo</p>
+          <h2 id="detailTitle">ÁGUAS VIVAS</h2>
+          <div class="hero-actions">
+            <a href="#catalogo" id="detailShop">Ver camisetas</a>
           </div>
-          <figure><img src="imagens/aguas-vivas-campanha-dupla.webp"
-              alt="Camiseta branca Águas Vivas de frente e de costas" loading="lazy">
-            <figcaption>Fig. 01 — Águas Vivas, frente e costas</figcaption>
-          </figure>
         </div>
       </section>
 
-      <section class="collection-story" aria-label="Coleção O Começo">
-        <img src="imagens/aguas-vivas-trio-secao.webp"
-          alt="Três modelos mostram a frente e as costas da camiseta branca Águas Vivas e a frente da versão preta"
-          loading="lazy">
-        <div class="collection-copy">
-          <p class="kicker" style="color:var(--red)">Coleção — 001</p>
-          <h2>O<br>COMEÇO</h2>
-          <p>Águas Vivas. Um começo. A fé expressa em cada detalhe.</p><a class="cta"
-            href="#catalogo">Ver a coleção ↗</a>
-        </div>
-      </section>
 
       <section class="block manifesto" id="manifesto" aria-label="Manifesto">
         <div class="manifesto-grid">
           <div class="manifesto-copy">
-            <p class="kicker" style="color:#fff">04 / Manifesto</p>
-            <h2>NÃO SOMOS<br>DESTE MUNDO.</h2>
+            <p class="kicker">04 / Manifesto</p>
+            <h2><span>NÃO SOMOS</span> <span>DESTE MUNDO.</span></h2>
             <p>Antes de qualquer tendência, existe um propósito. Vestimos o que cremos sem pedir licença ao mundo, sem
               diluir a fé para caber em uma vitrine. Cada estampa é um lembrete: fomos feitos à imagem de Deus, criados
               com propósito, chamados para viver de volta à essência — fé, propósito e identidade, todos os dias, em
               cada lugar.</p>
             <p class="ref">GÊNESIS 1:27 &nbsp;·&nbsp; CRIADOS COM PROPÓSITO.</p>
-          </div><img class="manifesto-image" src="imagens/manifesto-costas-preta.webp"
+          </div><img class="manifesto-image" src="imagens/eden-manifesto-aguas-vivas-offwhite-v2.webp"
             alt="Costas da camiseta preta Águas Vivas sobre fundo vermelho" loading="lazy">
         </div>
       </section>
-      <figure class="detail-photo">
-        <img src="imagens/rodape-detalhe-costas.webp" alt="Detalhe da estampa azul Águas Vivas na camiseta branca"
-          loading="lazy">
-        <figcaption>Águas Vivas — Detalhe das costas</figcaption>
-      </figure>
     </div>
 
     <!-- ============ PRODUCT VIEW ============ -->
@@ -3352,10 +3463,20 @@
     </div>
 
     <div class="view" id="view-favorites" aria-labelledby="favoritesTitle">
-      <section class="wrap checkout">
-        <a class="co-link" href="#catalogo" data-nav="home">← Voltar ao catálogo</a>
-        <h1 id="favoritesTitle">Favoritos</h1>
-        <p id="favoritesStatus" role="status"></p>
+      <section class="wrap">
+        <a href="#catalogo" data-nav="home">← Voltar ao catálogo</a>
+        <div class="favorites-heading">
+          <h1 id="favoritesTitle">Favoritos</h1>
+          <p id="favoritesStatus" role="status"></p>
+        </div>
+        <div id="favoritesEmpty" hidden>
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+            <path d="M12 21 3.5 12C-2 5 7-1 12 6c5-7 14-1 8.5 6Z"/>
+          </svg>
+          <h2>Nenhuma peça salva ainda</h2>
+          <p>Toque no coração de uma camiseta para guardá-la nos favoritos deste navegador.</p>
+          <a href="#catalogo" data-nav="home">Explorar camisetas <span aria-hidden="true">↗</span></a>
+        </div>
         <div class="grid" id="favoritesGrid"></div>
       </section>
     </div>
@@ -3445,21 +3566,33 @@
   <div class="panel" id="bagPanel" role="dialog" aria-modal="true" aria-label="Sacola">
     <div class="scrim" data-close-bag></div>
     <aside class="drawer">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <h2>Sacola <span class="mono" id="bagDrawerCount" style="font-size:12px"></span></h2>
-        <button class="close-x" data-close-bag>Fechar ×</button>
+      <div class="bag-heading">
+        <h2>Sacola <span id="bagDrawerCount"></span></h2>
+        <button class="close-x" data-close-bag aria-label="Fechar sacola">
+          <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button>
       </div>
-      <div id="bagItems" style="margin-top:8px"></div>
-      <div class="field" style="margin-top:18px"><label for="bagCoupon">Cupom de desconto</label>
-        <div style="display:flex;gap:8px"><input id="bagCoupon" placeholder="Ex.: EDEN10"
-            style="flex:1;padding:12px;border:1px solid #111;background:#fff"><button class="btn" id="bagCouponBtn"
-            style="width:auto">Aplicar</button></div>
-        <p class="note" id="bagCouponMsg" role="status"></p>
+      <div id="bagEmpty">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l1 14H3ZM9 10V5a3 3 0 0 1 6 0v5"/></svg>
+        <h3>Sua sacola está vazia</h3>
+        <p>Explore a coleção e escolha sua primeira camiseta.</p>
+        <a href="#catalogo" data-nav="home">Explorar camisetas <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="totals" id="bagTotals" role="status"></div>
-      <button class="btn red" id="goCheckout" style="margin-top:18px">Finalizar compra</button>
-      <button class="btn line" data-close-bag style="margin-top:10px">Continuar comprando</button>
-      <p class="note" style="margin-top:12px">Retirada grátis ou entrega local com taxa a combinar pelo WhatsApp.</p>
+      <div id="bagContent" hidden>
+        <div id="bagItems"></div>
+        <details>
+          <summary>Cupom de desconto</summary>
+          <form id="bagCouponForm">
+            <input id="bagCoupon" aria-label="Código do cupom" placeholder="Código do cupom">
+            <button class="btn" id="bagCouponBtn" type="submit">Aplicar</button>
+          </form>
+          <p class="note" id="bagCouponMsg" role="status"></p>
+        </details>
+        <div class="totals" id="bagTotals" role="status"></div>
+        <button class="btn red" id="goCheckout" style="margin-top:18px">Finalizar compra</button>
+        <button class="btn line" data-close-bag style="margin-top:10px">Continuar comprando</button>
+        <p class="note" style="margin-top:12px">Retirada grátis ou entrega local com taxa a combinar pelo WhatsApp.</p>
+      </div>
     </aside>
   </div>
 
@@ -3491,6 +3624,7 @@
         </div>
         <div>
           <h2>Novidades por e-mail</h2>
+          <p class="news-caption">Receba avisos de novas coleções e reposições da ÉDEN.</p>
           <form class="news" id="newsForm"><input id="newsEmail" type="email" required placeholder="Seu e-mail"
               aria-label="E-mail para receber novidades"><button type="submit">Assinar</button></form>
           <p class="note" role="status" id="newsMsg" style="color:#a9a69e;margin-top:8px"></p>
@@ -3507,9 +3641,17 @@
   <script>
     "use strict";
     const DEFAULT_SETTINGS = { dropLabel: "COLEÇÃO 001 — O COMEÇO", freeAboveCents: 19900, heroSub: "MAIS QUE UMA ESTAMPA. UMA IDENTIDADE ETERNA.", heroTitle: "VISTA A SUA FÉ.", marquee: "O Senhor Deus plantou um jardim no Éden, a leste, e ali pôs o ser humano que formou" };
-    const SIZES = ["P", "M", "G", "GG", "XG"], COLORS = ["Preto", "Off-white"], FITS = ["Oversized", "Boxy", "Regular"];
+    const SIZES = ["P", "M", "G", "GG", "XG"], FITS = ["Oversized", "Boxy", "Regular"];
+    const palette = new Map(Object.entries({
+      Preto:"#111111", "Off-white":"#f1f0ec", "Branco cru":"#eae0cb", Branco:"#ffffff", "Preto estonado":"#393738",
+      Chumbo:"#484b50", "Cinza mescla":"#a6a6a5", "Azul marinho":"#172843", "Azul royal":"#244cc1",
+      "Azul claro":"#a4c9e4", Marrom:"#603d2b", Caramelo:"#ac7040", Bege:"#d6bea1", Areia:"#e3d6bd",
+      "Verde militar":"#50583c", "Verde musgo":"#354c39", Vinho:"#702233", Vermelho:"#bd2026",
+      Terracota:"#b45d40", Mostarda:"#cc9326", "Rosa antigo":"#ce9399", Lilás:"#b69cd5"
+    }));
+    const swatch = c => `<i class="dot" aria-hidden="true" style="background-color:${palette.get(c) || "#aaa"}"></i>`;
     // Os códigos originais continuam identificando as fotos e as variações no estoque.
-    const colorLabel = value => value === "Off-white" ? "Branco cru" : value;
+    const colorLabel = value => value === "Off-white" ? "Off-White" : value;
     const fitNames = new Map([["Oversized","Ampla"],["Boxy","Quadrada"],["Regular","Tradicional"]]);
     const fitLabel = value => fitNames.get(value) ?? value;
     const collectionLabel = value => value?.replace(/^DROP 001\s*[-—/–]\s*THE BEGINNING$/i, "COLEÇÃO 001 — O COMEÇO");
@@ -3541,6 +3683,36 @@
     const stockOf = (p, color, size) => { const v = p.variants.find(v => v.color === color && v.size === size); return v ? v.stock : 0 };
     const getProduct = id => products.find(p => p.id === Number(id));
     const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const runningEffects = new Set();
+    function motion(element, frames, duration, delay = 0) {
+      if (reducedMotion.matches || !element?.animate) return;
+      const effect = element.animate(frames, {
+        duration, delay, easing: "cubic-bezier(.22,.68,.26,1)", fill: "backwards"
+      });
+      runningEffects.add(effect);
+      effect.onfinish = effect.oncancel = () => runningEffects.delete(effect);
+    }
+    reducedMotion.addEventListener("change", () => {
+      if (reducedMotion.matches) runningEffects.forEach(effect => effect.cancel());
+    });
+    function revealOnce(section, selector) {
+      if (!section || reducedMotion.matches || !window.IntersectionObserver) return;
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        const visible = [...section.querySelectorAll(selector)].filter(node => node.getClientRects().length);
+        visible.forEach((node, index) => {
+          motion(node, [{opacity: 0, translate: "0 12px"}, {opacity: 1, translate: "0 0"}],
+            260, Math.min(index, 3) * 55);
+        });
+      });
+      observer.observe(section);
+    }
+    revealOnce($("#topo"), ".hero-intro > *");
+    revealOnce($(".detail-photo"), ".hero-art, .kicker, h2, .hero-actions");
+    revealOnce($(".manifesto-copy"), "h2 span, p:not(.kicker)");
+    revealOnce($("#receipt"), ".receipt-status, #receiptTitle, .receipt-number");
     function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3200) }
     /* ===== Original SVG tee art per printKey ===== */
     function printArt(p, view, dark) {
@@ -3572,7 +3744,7 @@
       const localProducts = ["kingdom", "saved-by-grace", "faith-over-fear", "the-good-shepherd", "it-is-finished", "new-creation"];
       const photo=productPhotos(p)[color+":"+view];
       const caption=esc(colorLabel(color))+" · "+(view==="back"?"Costas":"Frente");
-      if (photo || (p.imageUrl && !localProducts.includes(p.slug))) {
+      if (photo || (Object.keys(productPhotos(p)).length && !localProducts.includes(p.slug))) {
         const image=photo
           ? `<image href="${esc(photo)}" width="400" height="420" preserveAspectRatio="xMidYMid meet"/>`
           : `<text x="200" y="200" text-anchor="middle" fill="#555">Foto indisponível</text><text x="200" y="226" text-anchor="middle" fill="#555">${caption}</text>`;
@@ -3582,7 +3754,7 @@
         const side = view === "back" ? "back" : "front", colorFile = color === "Preto" ? "preto" : "off-white";
         return `<svg viewBox="0 0 400 420" role="img" aria-label="Camiseta ${esc(p.name)} — ${esc(colorLabel(color))} — ${side === "back" ? "costas" : "frente"}"><image href="imagens/${p.slug}-${colorFile}-${side}.svg" width="400" height="420"/></svg>`;
       }
-      const isBlack = color === "Preto", g = isBlack ? "#1b1b1b" : "#ece9e2", seam = isBlack ? "#2c2c2c" : "#d5d1c8", dark = isBlack;
+      const g = palette.get(color) || "#ece9e2", dark = parseInt(g.slice(1,3),16) < 150, seam = dark ? "#ffffff40" : "#0002";
       const body = `<path d="M120 60 L80 90 L55 165 L105 185 L115 150 L115 360 L285 360 L285 150 L295 185 L345 165 L320 90 L280 60 Q240 88 200 88 Q160 88 120 60 Z" fill="${g}" stroke="${seam}" stroke-width="2"/>
   <path d="M160 62 Q200 92 240 62 Q200 78 160 62" fill="none" stroke="${seam}" stroke-width="2"/>`;
       const art = printArt(p,view,dark);
@@ -3607,13 +3779,28 @@
     $("#filterToggle").onclick = () => {
       const panel = $("#catalogFilters");
       panel.hidden = !panel.hidden;
+      panel.inert = panel.hidden;
       $("#filterToggle").setAttribute("aria-expanded", !panel.hidden);
     };
+    $("#catalogFilters").addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      event.stopPropagation();
+      $("#filterToggle").click();
+      $("#filterToggle").focus();
+    });
+    function availableColors(p, size = null) {
+      return p.colors.filter(c => size ? stockOf(p,c,size) > 0 : hasStock(p,c));
+    }
     function renderFilters() {
+      const available = new Set(products.filter(p => p.active && (!filters.fit || p.fit === filters.fit))
+        .flatMap(p => availableColors(p, filters.size)));
+      if (!available.has(filters.color)) filters.color = null;
       const count = [filters.size, filters.color, filters.fit].filter(Boolean).length;
+      $("#filterClear").disabled = !count && !filters.query;
       $("#filterToggle span").textContent = count ? "Filtros (" + count + ")" : "Filtros";
       $("#filterSizes").innerHTML = SIZES.map(s => `<button class="fbtn" data-fsize="${s}" aria-pressed="${filters.size === s}">${s}</button>`).join("");
-      $("#filterColors").innerHTML = COLORS.map(c => `<button class="color-btn" data-fcolor="${c}" aria-pressed="${filters.color === c}"><span class="dot ${c === "Preto" ? "preto" : "off-white"}"></span>${colorLabel(c)}</button>`).join("");
+      $("#filterColors").parentElement.hidden = !available.size;
+      $("#filterColors").innerHTML = [...available].map(c => `<button class="color-btn" data-fcolor="${esc(c)}" aria-pressed="${filters.color === c}">${swatch(c)}${esc(colorLabel(c))}</button>`).join("");
       $("#filterFits").innerHTML = FITS.map(f => `<button class="fbtn" data-ffit="${f}" aria-pressed="${filters.fit === f}">${fitLabel(f)}</button>`).join("");
       $$("[data-fsize]").forEach(b => b.onclick = () => { filters.size = filters.size === b.dataset.fsize ? null : b.dataset.fsize; renderFilters(); renderCatalog() });
       $$("[data-fcolor]").forEach(b => b.onclick = () => { filters.color = filters.color === b.dataset.fcolor ? null : b.dataset.fcolor; renderFilters(); renderCatalog() });
@@ -3622,33 +3809,45 @@
     function filteredProducts() {
       return products.filter(p => p.active).filter(p => {
         if (filters.fit && p.fit !== filters.fit) return false;
-        if (filters.color && !hasStock(p, filters.color)) return false;
-        if (filters.size && !p.variants.some(v => v.size === filters.size && (filters.color ? v.color === filters.color : true) && v.stock > 0)) return false;
+        const colors = availableColors(p, filters.size);
+        if (filters.color && !colors.includes(filters.color)) return false;
+        if (filters.size && !colors.length) return false;
         if (filters.query) { const q = filters.query.toLowerCase(); if (!(p.name + " " + p.bibleRef + " " + p.fit + " " + fitLabel(p.fit) + " " + p.meaning).toLowerCase().includes(q)) return false }
         return true;
       }).sort((a, b) => a.sort - b.sort);
     }
+    function cardPhoto(p, color, group) {
+      const front = teeSVG(p, color, "front", false);
+      if (group !== "catalogGrid" || !matchMedia("(any-hover: hover)").matches) return front;
+      const back = productPhotos(p)[color + ":back"];
+      return back ? front + `<img class="tee-back" src="${esc(back)}" loading="lazy" alt="">` : front;
+    }
+    $("#catalogGrid").addEventListener("load", event => {
+      if (event.target.matches(".tee-back")) event.target.classList.add("ready");
+    }, true);
     function productCard(p, group) {
       const heading = group === "favoritesGrid" ? "h2" : "h3";
-      const color = (p.colors.includes(filters.color) && filters.color) || p.colors.find(c => stockOf(p, c, filters.size || "M")) || p.colors[0];
+      const sizeFilter = group === "catalogGrid" ? filters.size : null;
+      const colors = availableColors(p, sizeFilter);
+      const color = colors.includes(filters.color) ? filters.color : colors[0] || p.colors[0];
       const name = esc(p.name);
       return `<article class="prod" data-product="${p.id}" aria-label="${name}">
-        <button class="tee" data-open="${p.id}" aria-label="Ver detalhes de ${name}">${teeSVG(p, color, "front", false)}</button>
+        <button class="tee" data-open="${p.id}" aria-label="Ver detalhes de ${name}">${cardPhoto(p, color, group)}</button>
         <button class="fav" data-fav="${p.id}" aria-pressed="${favs.includes(p.id)}" aria-label="Favoritar ${name}">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21 3.5 12C-2 5 7-1 12 6c5-7 14-1 8.5 6Z"/></svg>
         </button>
         <${heading} class="prod-name"><button data-open="${p.id}">${name}</button></${heading}>
-        <p class="prod-price">${money(p.priceCents)}${p.variants.some(v=>v.stock>0)?"":" · Esgotado"}</p>
-        <fieldset class="colors"><legend class="sr-only">Cor</legend>
-          ${p.colors.map(c => `<label title="${esc(colorLabel(c))}"><input type="radio" name="color-${group}-${p.id}" aria-label="${esc(colorLabel(c))}" value="${esc(c)}" ${color === c ? "checked" : ""}>
-            <i class="dot ${c === "Preto" ? "preto" : "off-white"}"></i></label>`).join("")}
+        <p class="prod-price">${money(p.priceCents)}${colors.length?"":" · Esgotado"}</p>
+        <fieldset class="colors" ${colors.length?"":"hidden"}><legend class="sr-only">Cor</legend>
+          ${colors.map(c => `<label title="${esc(colorLabel(c))}"><input type="radio" name="color-${group}-${p.id}" aria-label="${esc(colorLabel(c))}" value="${esc(c)}" ${color === c ? "checked" : ""}>
+            ${swatch(c)}</label>`).join("")}
           <output class="color-name" aria-hidden="true">${esc(colorLabel(color))}</output>
         </fieldset>
-        <details name="quick-${group}">
+        <details name="quick-${group}" ${colors.length?"":"hidden"}>
           <summary aria-label="Comprar ${name}" title="Escolher tamanho">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16l1 14H3ZM9 8V5a3 3 0 0 1 6 0v3M9 14h6m-3-3v6"/></svg>
           </summary>
-          <fieldset class="sizes"><legend>Tamanho</legend>${sizeOptions(p, color, filters.size, group)}</fieldset>
+          <fieldset class="sizes"><legend>Tamanho</legend>${sizeOptions(p, color, sizeFilter, group)}</fieldset>
         <p class="availability" role="status">${availability(p, color)}</p>
         <button class="add-item" aria-label="Adicionar à sacola — ${name}" ${!hasStock(p, color) ? "disabled" : ""}>Adicionar à sacola</button>
         </details>
@@ -3684,9 +3883,9 @@
         const p = getProduct(card.dataset.product);
         const color = card.querySelector(".colors :checked").value;
         if (event.target.closest(".colors")) {
-          const size = card.querySelector(".sizes :checked")?.value || filters.size;
+          const size = card.querySelector(".sizes :checked")?.value || (grid.id === "catalogGrid" ? filters.size : null);
           card.querySelector(".color-name").textContent = colorLabel(color);
-          card.querySelector(".tee").innerHTML = teeSVG(p, color, "front", false);
+          card.querySelector(".tee").innerHTML = cardPhoto(p, color, grid.id);
           card.querySelector(".sizes").innerHTML = sizeOptions(p, color, size, grid.id);
           card.querySelector(".add-item").disabled = !hasStock(p, color);
         }
@@ -3697,7 +3896,7 @@
         if (!button) return;
         const card = button.closest(".prod");
         const id = Number(card.dataset.product);
-        const color = card.querySelector(".colors :checked").value;
+        const color = card.querySelector(".colors :checked")?.value;
         const size = card.querySelector(".sizes :checked")?.value;
         if (button.hasAttribute("data-open")) {
           return openProduct(id, color, size);
@@ -3723,7 +3922,7 @@
         const index = $$("#favoritesGrid [data-fav]").indexOf(document.activeElement);
         renderFavorites();
         const buttons = $$("#favoritesGrid [data-fav]");
-        (buttons[index] || buttons.at(-1) || $("#view-favorites a")).focus();
+        (buttons[index] || buttons.at(-1) || $("#favoritesEmpty a")).focus();
       }
       toast(favs.includes(id) ? "Adicionado aos favoritos." : "Removido dos favoritos.")
     }
@@ -3742,8 +3941,12 @@
     function updateBagUI() {
       $("#goCheckout").disabled = !cart.length;
       if ($("#view-checkout").classList.contains("active")) renderCheckout();
-      $("#bagCount").textContent = cartCount();
-      $("#bagDrawerCount").textContent = cartCount() ? `(${cartCount()} ${cartCount() === 1 ? "item" : "itens"})` : "";
+      const count = cartCount();
+      const label = count === 1 ? "1 item" : count + " itens";
+      $("#bagCount").textContent = count;
+      $("#bagCount").toggleAttribute("data-zero", !count);
+      $("#bagOpen").setAttribute("aria-label", count ? "Sacola, " + label : "Sacola vazia");
+      $("#bagDrawerCount").textContent = count ? "(" + label + ")" : "";
       renderBag();
     }
     function addToCart(id, size, color, qty, showBag = true) {
@@ -3755,15 +3958,25 @@
       if (ex) ex.qty += qty; else cart.push({ key, id, color, size, qty });
       saveCart();
       updateBagUI();
+      for (const counter of [$("#bagCount"), $("#bagDrawerCount")]) {
+        motion(counter, [{scale: "1"}, {scale: "1.18"}, {scale: "1"}], 220, counter.id === "bagCount" ? 0 : 120);
+      }
       if (showBag) {
-        toast(p.name + " (" + size + " / " + colorLabel(color) + ") na sacola.");
         openBag();
       }
       return true;
     }
     function renderBag() {
       const box = $("#bagItems"); if (!box) return;
-      if (!cart.length) { box.innerHTML = '<p class="empty">Sua sacola está vazia.</p>'; $("#bagTotals").innerHTML = ""; return }
+      $("#bagEmpty").hidden = !!cart.length;
+      $("#bagContent").hidden = !cart.length;
+      if (!cart.length) {
+        box.replaceChildren();
+        $("#bagTotals").replaceChildren();
+        $("#bagContent details").open = false;
+        if ($("#bagPanel").classList.contains("open")) $("#bagEmpty a").focus();
+        return;
+      }
       box.innerHTML = cart.map(i => {
         const p = getProduct(i.id); if (!p) return ""; return `<div class="bag-item">
     <div class="thumb">${teeSVG(p, i.color, "front", false)}</div>
@@ -3782,8 +3995,8 @@
     }
     function changeQty(key, d) { const i = cart.find(x => x.key === key); if (!i) return; const p = getProduct(i.id); const st = stockOf(p, i.color, i.size); i.qty += d; if (i.qty > st) { i.qty = st; toast("Limite de estoque: " + st + ".") } if (i.qty <= 0) cart = cart.filter(x => x.key !== key); saveCart(); updateBagUI() }
     let activeDialog = null, dialogOpener = null;
-    function openDialog(panel) { if (activeDialog) closeDialog(false); dialogOpener = document.activeElement; activeDialog = panel; for (const el of $$("body > :is(header,main,footer,.skip)")) el.inert = true; panel.classList.add("open"); panel.querySelector('button, input, a[href]')?.focus() }
-    function closeDialog(restore = true) { if (!activeDialog) return; activeDialog.classList.remove("open"); activeDialog = null; for (const el of $$("body > :is(header,main,footer,.skip)")) el.inert = false; if (restore && dialogOpener?.isConnected) { if (dialogOpener === $("#coEdit") && !cart.length) $("#coEmpty a").focus(); else dialogOpener.focus() } }
+    function openDialog(panel) { if (activeDialog) closeDialog(false); dialogOpener = document.activeElement; activeDialog = panel; panel.inert = false; for (const el of $$("body > :is(header,main,footer,.skip)")) el.inert = true; panel.classList.add("open"); panel.querySelector('button, input, a[href]')?.focus() }
+    function closeDialog(restore = true) { if (!activeDialog) return; activeDialog.inert = true; activeDialog.classList.remove("open"); activeDialog = null; for (const el of $$("body > :is(header,main,footer,.skip)")) el.inert = false; if (restore && dialogOpener?.isConnected) { if (dialogOpener === $("#coEdit") && !cart.length) $("#coEmpty a").focus(); else dialogOpener.focus() } }
     function openBag() { $("#goCheckout").textContent = $("#view-checkout").classList.contains("active") ? "Voltar à compra" : "Finalizar compra"; openDialog($("#bagPanel")) }
     function closeBag() { if (activeDialog === $("#bagPanel")) closeDialog() }
   </script>
@@ -3792,9 +4005,10 @@
     "use strict";
     /* ===== Product detail ===== */
     let detail = { id: null, color: null, size: null, view: "front", qty: 1 };
-    function openProduct(id, color = filters.color, size = filters.size) {
+    function openProduct(id, color = filters.color, size = filters.size, view = "front") {
       const p = getProduct(id); if (!p) return;
-      detail = { id, color: p.colors.includes(color) ? color : p.colors[0], size: size || "M", view: "front", qty: 1 };
+      const colors = availableColors(p);
+      detail = { id, color: colors.includes(color) ? color : colors[0] || p.colors[0], size: size || "M", view, qty: 1 };
       renderDetail(); showView("product"); window.scrollTo({ top: 0, behavior: "instant" });
     }
     // Crop the repeated caption in illustration coordinates, independent of screen ratio.
@@ -3812,7 +4026,8 @@
       return svg;
     }
 
-    function openPhoto(p) {
+    function openPhoto(p, event) {
+      const source = event.currentTarget.getBoundingClientRect();
       const viewer = $("#photoViewer"), area = $("#photoArea");
       const photo = displayPiece(area, p);
       let scale = 1;
@@ -3837,9 +4052,15 @@
       };
       viewer.showModal();
       resize(area.clientWidth < 480 ? 1.5 : 1);
+      const bounds = area.getBoundingClientRect();
+      const x = event.detail ? event.clientX : source.left + source.width / 2;
+      const y = event.detail ? event.clientY : source.top + source.height / 2;
+      area.style.transformOrigin = (x - bounds.left) + "px " + (y - bounds.top) + "px";
+      motion(area, [{opacity: .45, scale: ".85"}, {opacity: 1, scale: "1"}], 240);
     }
     function renderDetail() {
       const p = getProduct(detail.id); if (!p) return;
+      const colors = availableColors(p);
       if (!stockOf(p, detail.color, detail.size)) {
         detail.size = SIZES.find(size => stockOf(p, detail.color, size)) || detail.size;
       }
@@ -3863,8 +4084,8 @@
             </button>
           </div>
           <div class="variants">
-            <fieldset><legend>Cor</legend>
-              <div class="sel-row">${p.colors.map(c => `<button class="sel" data-dcolor="${esc(c)}"><i class="dot ${c === "Preto" ? "preto" : "off-white"}"></i>${esc(colorLabel(c))}</button>`).join("")}</div>
+            <fieldset ${colors.length?"":"hidden"}><legend>Cor</legend>
+              <div class="sel-row">${colors.map(c => `<button class="sel" data-dcolor="${esc(c)}">${swatch(c)}${esc(colorLabel(c))}</button>`).join("")}</div>
             </fieldset>
             <div class="piece-line">
               <span id="sizeLabel">Tamanho</span>
@@ -3898,9 +4119,23 @@
 
       function updateImage() {
         const gallery = $("#detailGallery");
+        const photos = productPhotos(p);
+        const source = side => photos[detail.color + ":" + side];
+        const hasPhotos = source("front") || source("back");
+        if (hasPhotos && !source(detail.view)) detail.view = source("front") ? "front" : "back";
+        $$("#productDetail [data-view]").forEach(button => {
+          const url = source(button.dataset.view);
+          button.hidden = !!hasPhotos && !url;
+          button.setAttribute("aria-pressed", button.dataset.view === detail.view);
+          const thumb = button.querySelector("img");
+          if (!url) { thumb?.remove(); return; }
+          const image = thumb || new Image();
+          image.alt = "";
+          image.src = url;
+          if (!thumb) button.prepend(image);
+        });
         displayPiece(gallery, p);
         gallery.setAttribute("aria-label", "Ampliar " + gallery.querySelector("svg").getAttribute("aria-label"));
-        $$("#productDetail [data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === detail.view));
       }
 
       function updateSelection() {
@@ -3935,7 +4170,7 @@
       $$("[data-dsize]").forEach(b => b.onclick = () => { detail.size = b.dataset.dsize; updateSelection() });
       $("#qtyDec").onclick = () => { detail.qty--; updateSelection() };
       $("#qtyInc").onclick = () => { detail.qty++; updateSelection() };
-      $("#detailGallery").onclick = $("#zoomBtn").onclick = () => openPhoto(p);
+      $("#detailGallery").onclick = $("#zoomBtn").onclick = event => openPhoto(p, event);
       $("#sizeGuideBtn").onclick = () => { $("#sizeGuide").hidden = !$("#sizeGuide").hidden; $("#sizeGuideBtn").setAttribute("aria-expanded", !$("#sizeGuide").hidden) };
       $("#detailAdd").onclick = () => addToCart(p.id, detail.size, detail.color, detail.qty);
       $("#detailBuy").onclick = () => { if (addToCart(p.id, detail.size, detail.color, detail.qty, false)) showView("checkout") };
@@ -3969,17 +4204,44 @@
     });
     /* ===== Search ===== */
     function normalizeSearch(value) { return value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") }
+    let recentSearches = [];
+    function showSearchIdeas(q, hasResults) {
+      const box = $("#searchIdeas");
+      box.replaceChildren();
+      if (q && hasResults) return;
+      const recent = !q && recentSearches.length;
+      const terms = recent ? recentSearches : [...new Set(products.filter(p => p.active)
+        .flatMap(p => [p.name, fitLabel(p.fit), ...availableColors(p).map(colorLabel)]))].filter(Boolean).slice(0, 5);
+      if (!terms.length) return;
+      const label = document.createElement("p");
+      label.textContent = recent ? "Buscas recentes" : q ? "Tente também" : "Explore a loja";
+      box.append(label);
+      for (const term of terms) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = term;
+        button.onclick = () => {
+          const input = $("#searchInput");
+          input.value = term;
+          input.focus();
+          doSearch();
+        };
+        box.append(button);
+      }
+    }
+
     function doSearch() {
       const q = normalizeSearch($("#searchInput").value);
       const list = products.filter(p => p.active && (!q || normalizeSearch(
-        [p.name, p.bibleRef, p.fit, fitLabel(p.fit), p.meaning, p.description, ...p.colors, ...p.colors.map(colorLabel)].join(" ")
+        [p.name, p.bibleRef, p.fit, fitLabel(p.fit), p.meaning, p.description, ...availableColors(p), ...availableColors(p).map(colorLabel)].join(" ")
       ).includes(q))).sort((a, b) => a.sort - b.sort);
+      showSearchIdeas(q, list.length);
       $("#searchStatus").textContent = !list.length ? "Nenhuma peça encontrada" :
         !q ? "Sugestões" : list.length === 1 ? "1 resultado" : list.length + " resultados";
       const results = $("#searchResults");
       results.innerHTML = (q ? list : list.slice(0, 3)).map(p => `
         <button type="button" data-sres="${p.id}">
-          <span aria-hidden="true">${teeSVG(p, p.colors[0], "front", false)}</span>
+          <span aria-hidden="true">${teeSVG(p, availableColors(p)[0] || p.colors[0], "front", false)}</span>
           <span><strong>${esc(p.name)}</strong><small>${esc(fitLabel(p.fit))}</small></span>
           <span>${money(p.priceCents)}</span>
         </button>`).join("");
@@ -4011,6 +4273,9 @@
         const item = event.target.closest("[data-sres]");
         if (!item) return;
         setOpen(false);
+        const term = input.value.trim().slice(0, 60);
+        if (term) recentSearches = [term, ...recentSearches.filter(t => t !== term)].slice(0, 4);
+        input.value = "";
         openProduct(Number(item.dataset.sres), null, null);
       };
       panel.onkeydown = event => {
@@ -4166,8 +4431,8 @@
     }
     function renderFavorites() {
       const list = products.filter(p => p.active && favs.includes(p.id));
-      $("#favoritesStatus").textContent = list.length ? "Peças salvas neste navegador." :
-        "Nenhum favorito ainda. Toque no coração de uma peça para salvá-la neste navegador.";
+      $("#favoritesStatus").textContent = list.length === 1 ? "1 peça" : list.length + " peças";
+      $("#favoritesEmpty").hidden = list.length > 0;
       $("#favoritesGrid").innerHTML = list.map(p => productCard(p, "favoritesGrid")).join("");
       bindCards($("#favoritesGrid"));
     }
@@ -4215,7 +4480,7 @@
         $("#showForm").onsubmit = e => {
           e.preventDefault();
           adminAction(()=>api("settings?id=eq.1","PATCH",{hero_title:$("#shTitle").value,hero_sub:$("#shSub").value,
-            drop_label:$("#shDrop").value,marquee:$("#shMarquee").value}));
+            drop_label:$("#shDrop").value}));
         };
       }
       if (adminTab === "report") renderReport(box);
@@ -4224,8 +4489,9 @@
       return !active ? "Oculto no catálogo" : stocked ? "Visível no catálogo" : "Visível no catálogo como esgotado";
     }
     function editProductForm(id) {
-      const p = id ? structuredClone(getProduct(id)) : { id: Date.now(), slug: "novo-"+Date.now(), name: "", category: "Camisetas", collection: settings.dropLabel, fit: "Oversized", description: "", meaning: "", bibleRef: "", priceCents: 9990, compareAtCents: null, colors: ["Preto", "Off-white"], printKey: "kingdom", imageUrl: null, active: true, sort: products.length + 1, variants: SIZES.flatMap(s => COLORS.map(c => ({ color: c, size: s, stock: 0 }))) };
+      const p = id ? structuredClone(getProduct(id)) : { id: Date.now(), slug: "novo-"+Date.now(), name: "", category: "Camisetas", collection: settings.dropLabel, fit: "Oversized", description: "", meaning: "", bibleRef: "", priceCents: 9990, compareAtCents: null, colors: ["Preto", "Off-white"], printKey: "kingdom", imageUrl: null, active: true, sort: products.length + 1, variants: [] };
       const isNew = !id;
+      const choices = [...new Set([...p.colors, ...palette.keys()])];
       $("#prodForm").innerHTML = `<form id="pForm" style="border:1px solid #111;padding:18px;margin-top:16px">
     <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:22px;text-transform:uppercase;margin-bottom:12px">${isNew ? "Novo produto" : "Editar — " + esc(p.name)}</h2>
     <div class="form-grid">
@@ -4238,24 +4504,51 @@
     </div>
     <div class="field"><label for="pfDesc">Descrição</label><textarea id="pfDesc" rows="2">${esc(p.description)}</textarea></div>
     <div class="field"><label for="pfMeaning">Significado da estampa</label><textarea id="pfMeaning" rows="2">${esc(p.meaning)}</textarea></div>
+    <h3>Cores da camiseta</h3>
+    <p class="co-note">Selecione as cores desta peça. Para retirar uma cor cadastrada, zere o estoque dela primeiro.</p>
+    <div id="pfColors" role="group" aria-label="Cores da camiseta">${choices.map(c=>`<label>
+      <input type="checkbox" value="${esc(c)}" ${p.colors.includes(c)?"checked":""}>${swatch(c)}${esc(colorLabel(c))}
+    </label>`).join("")}</div>
+    <p id="pfSummary" role="status"></p>
     <h3>Fotos por cor e lado</h3>
     <p class="co-note">A frente aparece no catálogo. Envie uma foto por opção em JPG, PNG ou WebP de até 5 MB.</p>
     <div id="pfPhotos"></div>
     <div class="field"><label><input type="checkbox" id="pfActive" ${p.active ? "checked" : ""}> Exibir no catálogo da loja</label>
       <p class="co-note" id="pfHint" role="status"></p></div>
     <h3 style="margin:10px 0">Estoque por cor / tamanho</h3>
-    <div class="stock-grid">${COLORS.map(c => SIZES.map(s => { const v = p.variants.find(v => v.color === c && v.size === s); return `<div class="field"><label>${colorLabel(c)} / ${s}<input type="number" min="0" data-stock="${c}|${s}" value="${v ? v.stock : 0}"></label></div>` }).join("")).join("")}</div>
+    ${choices.map(c => `<fieldset class="pf-stock" data-pf-group="${esc(c)}"><legend>${swatch(c)} ${esc(colorLabel(c))}</legend>
+      <div class="stock-grid">${SIZES.map(s=>`<label>${s}<input aria-label="${esc(colorLabel(c))} / ${s}" type="number" min="0" required data-stock="${esc(c)}|${s}" value="${stockOf(p,c,s)}"></label>`).join("")}</div>
+    </fieldset>`).join("")}
     <div class="dash-actions"><button class="btn" type="submit">Salvar produto</button>
     <button class="btn line" id="cancelProduct" type="button">Cancelar</button></div></form>`;
-      const savePhotos=photoEditor(p);
+      const savePhotos=photoEditor(p, choices);
+      const selectedColors=()=>$$("#pfColors input:checked").map(el=>el.value);
+      $("#pfColors").onchange=event=>{
+        const el=event.target;
+        const stocked=$$("#pForm [data-stock]").some(n=>n.dataset.stock.startsWith(el.value+"|") && Number(n.value)>0);
+        if (!el.checked && (stocked || !selectedColors().length)) {
+          el.checked=true;
+          toast(stocked?"Zere o estoque dessa cor antes de retirá-la.":"Escolha pelo menos uma cor.");
+        }
+        updateVisibility();
+      };
       $("#cancelProduct").onclick=()=>openSection("products");
       const updateVisibility=()=>{
         const active=$("#pfActive").checked;
-        const stocked=$$("#pForm [data-stock]").some(el=>Number(el.value)>0);
+        const selected=selectedColors();
+        for(const group of $$("#pForm [data-pf-group]")){
+          group.hidden=!selected.includes(group.dataset.pfGroup);
+          if(group.tagName==="FIELDSET") group.disabled=group.hidden;
+        }
+        const units=$$("#pForm [data-stock]:enabled").reduce((sum,el)=>sum+Number(el.value),0);
+        const missing=$$("#pfPhotos .photo-slot:not([hidden]) img[hidden]").length;
+        $("#pfSummary").textContent=[selected.length===1?"1 cor":selected.length+" cores", units+" un. em estoque", missing?missing+(missing===1?" foto pendente":" fotos pendentes"):"Fotos completas"].join(" · ");
+        const stocked=units>0;
         $("#pfHint").textContent=productVisibility(active,stocked)+".";
         $("#pForm button[type=submit]").textContent=active?"Salvar e exibir na loja":"Salvar como oculto";
       };
       $("#pForm").oninput=updateVisibility;
+      new MutationObserver(updateVisibility).observe($("#pfPhotos"),{subtree:true,attributes:true,attributeFilter:["src"]});
       updateVisibility();
       $("#adminContent").scrollLeft=0;
       $("#prodForm").scrollIntoView({block:"center",behavior:"instant"});
@@ -4265,7 +4558,14 @@
         p.name = $("#pfName").value.trim(); p.slug = $("#pfSlug").value.trim() || p.slug; p.priceCents = Math.max(0, Number($("#pfPrice").value) || 0);
         p.fit = $("#pfFit").value; p.bibleRef = $("#pfBible").value; p.printKey = $("#pfPrint").value;
         p.description = $("#pfDesc").value; p.meaning = $("#pfMeaning").value; p.active = $("#pfActive").checked;
-        const prior=getProduct(id); p.variants = $$("#pForm [data-stock]").map(inp => { const [color, size] = inp.dataset.stock.split("|"); return { color, size, previous: prior ? stockOf(prior,color,size) : 0, stock: Math.max(0, Number(inp.value) || 0) } });
+        p.colors=selectedColors();
+        if (!p.colors.length) return toast("Escolha pelo menos uma cor.");
+        const prior=getProduct(id);
+        p.variants = $$("#pForm [data-stock]").flatMap(inp => {
+          const [color,size]=inp.dataset.stock.split("|");
+          if(!p.colors.includes(color) && !prior?.colors.includes(color)) return [];
+          return [{ color,size,previous:prior?stockOf(prior,color,size):0,stock:Number(inp.value) || 0 }];
+        });
         adminAction(async()=>{
           p.imageUrl=await savePhotos();
           if(isNew) delete p.id;
@@ -4275,38 +4575,62 @@
     }
     /* FIM PRIVADO */
     /* ===== Init / events ===== */
-    const track = $("#marqueeTrack"), message = $("#marqueeText");
-    // Repetir uma frase além da largura visível evita lacunas no reinício.
-    function fitMarquee() {
-      const width = message.getBoundingClientRect().width;
-      if (!width) return;
-      const copies = Math.ceil(track.parentElement.clientWidth / width) + 1;
-      while (track.childElementCount > copies) track.lastElementChild.remove();
-      while (track.childElementCount < copies) {
-        const copy = document.createElement("span");
-        copy.setAttribute("aria-hidden", "true");
-        copy.textContent = message.textContent;
-        track.append(copy);
+    function setupLooks() {
+      const controls = $$(".look-controls [aria-pressed]");
+      const photos = $$("#topo .hero-art img");
+      const item = products.find(p => p.active && normalizeSearch(p.name) === "aguas vivas");
+      const detailShop = $("#detailShop");
+      const white = item && availableColors(item).find(c => c === "Off-white");
+      detailShop.textContent = white ? "Ver camiseta" : "Ver camisetas";
+      detailShop.onclick = white ? event => {
+        event.preventDefault();
+        openProduct(item.id, white, null, productPhotos(item)[white + ":back"] ? "back" : "front");
+      } : null;
+      function display(index) {
+        controls.forEach((control, i) => {
+          control.setAttribute("aria-pressed", i === index);
+          photos[i].classList.toggle("current", i === index);
+        });
       }
-      track.style.setProperty("--shift", -width + "px");
-      track.style.setProperty("--duration", width / 55 + "s");
+      const hero = $("#topo");
+      const interval = 9000;
+      const bars = controls.map(button => {
+        const bar = document.createElement("span");
+        bar.className = "look-progress";
+        button.append(bar);
+        return bar;
+      });
+      let current = 0, timer, progress, visible = false;
+      function schedule() {
+        clearTimeout(timer);
+        progress?.cancel();
+        if (!visible || document.hidden) return;
+        if (!reducedMotion.matches) {
+          progress = bars[current].animate(
+            [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+            { duration: interval, easing: "linear", fill: "forwards" }
+          );
+        }
+        timer = setTimeout(() => selectSlide((current + 1) % controls.length), interval);
+      }
+      function selectSlide(index) {
+        current = index;
+        display(index);
+        schedule();
+      }
+      controls.forEach((button, i) => button.onclick = () => selectSlide(i));
+      document.addEventListener("visibilitychange", schedule);
+      reducedMotion.addEventListener("change", schedule);
+      new IntersectionObserver(([entry]) => {
+        visible = entry.intersectionRatio >= .25;
+        schedule();
+      }, {threshold: .25}).observe(hero);
+      display(current);
     }
-    const marqueeObserver = new ResizeObserver(fitMarquee);
-    marqueeObserver.observe(track.parentElement);
-    marqueeObserver.observe(message);
 
     function applySettings() {
       $("#heroTitle").textContent = settings.heroTitle; $("#heroSub").textContent = settings.heroSub;
       $("#dropLabel").textContent = settings.dropLabel;
-      const phrase = settings.marquee.trim();
-      if (!phrase || phrase === "EDEN ✳ FAITH OVER FEAR ✳ CREATED WITH PURPOSE ✳ GENESIS 1:27 ✳" ||
-          phrase === "EDEN ✳ FEITOS À SUA IMAGEM ✳ VESTIMOS A NOSSA FÉ ✳ GÊNESIS 1:27") {
-        settings.marquee = DEFAULT_SETTINGS.marquee;
-      }
-      message.textContent = settings.marquee.trim().replace(/✳\s*$/, "").trim();
-      track.replaceChildren(message);
-      fitMarquee();
-
     }
     async function init() {
       try {
@@ -4323,7 +4647,8 @@
       }
       if (products.length || onlineCatalog) reconcileCart();
       validateCoupon();
-      applySettings(); renderFilters(); renderCatalog(); updateBagUI();
+      applySettings(); setupLooks(); renderFilters(); renderCatalog(); updateBagUI();
+      revealOnce($("#catalogGrid"), ".prod");
 
       $("#menuOpen").onclick = () => openDialog($("#mobileMenu"));
       $("#menuClose").onclick = () => closeDialog();
@@ -4333,7 +4658,10 @@
       document.addEventListener("keydown", e => { if (!activeDialog) return; if (e.key === "Escape") { e.preventDefault(); closeDialog(); return } if (e.key === "Tab") { const items = [...activeDialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el => el.getClientRects().length); if (!items.length) { e.preventDefault(); return } const first = items[0], last = items[items.length - 1]; if (e.shiftKey && (document.activeElement === first || !activeDialog.contains(document.activeElement))) { e.preventDefault(); last.focus() } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() } } });
       $("#filterClear").onclick = () => { filters.size = filters.color = filters.fit = filters.query = null; renderFilters(); renderCatalog() };
       $("#filterClear2").onclick = () => { filters.size = filters.color = filters.fit = null; renderFilters(); renderCatalog() };
-      $("#bagCouponBtn").onclick = () => applyCoupon($("#bagCoupon").value, $("#bagCouponMsg"));
+      $("#bagCouponForm").onsubmit = event => {
+        event.preventDefault();
+        applyCoupon($("#bagCoupon").value, $("#bagCouponMsg"));
+      };
       $("#coCouponForm").onsubmit = event => {
         event.preventDefault();
         applyCoupon($("#coCoupon").value, $("#coCouponMsg"));

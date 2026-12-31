@@ -300,8 +300,12 @@ function boardTable(box,metrics,tabs,columns,rows,extra=""){
   select(listFilter);
 }
 function boardProduct(p){
+  const photos=productPhotos(p);
+  const missing=p.colors.reduce((n,c)=>n+Number(!photos[c+":front"])+Number(!photos[c+":back"]),0);
   return `<div class="dash-product">${teeSVG(p,p.colors[0],"front",false)}
-    <div><strong>${esc(p.name)}</strong><small>${[fitLabel(p.fit),p.bibleRef].filter(Boolean).map(esc).join(" · ")}</small></div></div>`;
+    <div><strong>${esc(p.name)}</strong><small>${[fitLabel(p.fit),p.bibleRef].filter(Boolean).map(esc).join(" · ")}</small>
+    <div class="dash-colors">${p.colors.map(c=>`<span title="${esc(colorLabel(c))}">${swatch(c)}${p.variants.filter(v=>v.color===c).reduce((n,v)=>n+v.stock,0)}<span class="sr-only"> ${esc(colorLabel(c))}</span></span>`).join("")}</div>
+    <small>${missing ? missing+(missing===1?" foto pendente":" fotos pendentes") : "Fotos completas"}</small></div></div>`;
 }
 function renderProducts(box){
   const stock=products.map(p=>p.variants.reduce((sum,v)=>sum+v.stock,0));
@@ -364,15 +368,22 @@ function renderShowcase(box){
   const active=products.filter(p=>p.active);
   box.innerHTML=statsBar([["store","Produtos na loja",active.length],["products","Com estoque",active.filter(p=>p.variants.some(v=>v.stock>0)).length],["customers","Assinantes",newsletter.length]])+
   `<div class="show-grid"><form id="showForm" class="board-form"><h3>Conteúdo da vitrine</h3>
-    ${[["shTitle","Título da capa",settings.heroTitle],["shSub","Subtítulo da capa",settings.heroSub],["shDrop","Nome da coleção",settings.dropLabel],["shMarquee","Texto da faixa animada",settings.marquee]].map(([id,label,value])=>`<div class="field"><label for="${id}">${label}</label>${id==="shMarquee"?`<textarea id="${id}" rows="3">${esc(value)}</textarea>`:`<input id="${id}" value="${esc(value)}">`}</div>`).join("")}
+    ${[["shTitle","Título da capa",settings.heroTitle],["shSub","Subtítulo da capa",settings.heroSub],["shDrop","Nome da coleção",settings.dropLabel]].map(([id,label,value])=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" value="${esc(value)}"></div>`).join("")}
     <button class="btn" type="submit">Salvar vitrine</button></form>
     <section class="board-form"><h3>Prévia da vitrine</h3>
-    <div class="show-preview"><div><strong></strong><p></p></div><b>ÉDEN<span>.</span></b></div>
-    <div class="show-strip"></div><div class="show-collection"></div></section></div>`;
+    <div class="show-preview"><img alt=""><div><strong></strong><p></p></div></div>
+    <div class="show-slides">${$$("#topo .hero-art img").map((_,i)=>`<button type="button">Banner ${i+1}</button>`).join("")}</div>
+    <div class="show-collection"></div></section></div>`;
+  const slides=$$(".show-slides button");
+  function showBanner(index){
+    $(".show-preview img").src=$$("#topo .hero-art img")[index].src;
+    slides.forEach((b,i)=>b.setAttribute("aria-pressed",i===index));
+  }
+  slides.forEach((b,i)=>b.onclick=()=>showBanner(i));
+  showBanner(0);
   function preview(){
     $(".show-preview strong").textContent=$("#shTitle").value;
     $(".show-preview p").textContent=$("#shSub").value;
-    $(".show-strip").textContent=$("#shMarquee").value;
     $(".show-collection").textContent=$("#shDrop").value;
   }
   $("#showForm").oninput=preview;
